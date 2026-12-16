@@ -34,7 +34,7 @@ var RU={"Boshqaruv":"Управление","Admin panelga kirish":"Вход в �
  "Xavfsizlik: admin parolini almashtirish":"Безопасность: смена пароля администратора","Parolni almashtirish":"Сменить пароль","Joriy parol":"Текущий пароль","Yangi parol (kamida 8 belgi)":"Новый пароль (не меньше 8 символов)","Yangi parolni takrorlang":"Повторите новый пароль",
  "Yangi parollar mos emas":"Новые пароли не совпадают","Parol almashtirildi":"Пароль изменён","Eski kod bekor qilindi. Yangi kod:":"Старый код отменён. Новый код:",
  "Sayt manzili":"Адрес сайта","Demo rejimda parol tekshirilmaydi.":"В демо-режиме пароль не проверяется.",
- "Ochiladigan sinflar:":"Открыть классы:","Kamida bitta sinfni belgilang":"Отметьте хотя бы один класс","Barcha sinflar":"Все классы","Sinflar yangilandi":"Классы обновлены",
+ "Ochiladigan sinflar:":"Открыть классы:","Ochiladigan fan va sinflar:":"Открыть предметы и классы:","Kamida bitta sinfni belgilang":"Отметьте хотя бы один класс","Barcha sinflar":"Все классы","Barcha fan va sinflar":"Все предметы и классы","Sinflar yangilandi":"Классы обновлены",
  "Interaktiv darsliklar":"Интерактивные учебники","Sinfni yopish/ochish":"Закрыть/открыть класс"};
 function t(s){return lang==="ru"&&RU[s]!==undefined?RU[s]:s}
 function applyLang(){document.documentElement.lang=lang;$$("[data-t]").forEach(function(e){e.textContent=t(e.dataset.t)});
@@ -43,8 +43,8 @@ function applyLang(){document.documentElement.lang=lang;$$("[data-t]").forEach(f
  $("#aLang").textContent=lang==="ru"?"UZ":"RU";document.title=t("Admin panel")+" · "+t("Interaktiv darsliklar");drawAddGrades()}
 var GR=window.ADM_GRADES||[{id:"11",uz:"11-sinf",ru:"11 класс"}];
 function gName(id){var g=GR.filter(function(x){return x.id===id})[0];return g?(lang==="ru"?g.ru:g.uz):id}
-var addSel={};GR.forEach(function(g){addSel[g.id]=true});
-function drawAddGrades(){var box=$("#addG");if(!box)return;box.innerHTML='<span>'+t("Ochiladigan sinflar:")+'</span>'+GR.map(function(g){return '<label class="gchk'+(addSel[g.id]?" on":"")+'"><input type="checkbox" data-ag="'+g.id+'"'+(addSel[g.id]?" checked":"")+'><b>'+esc(gName(g.id))+'</b><small>'+esc(lang==="ru"?g.book.ru:g.book.uz)+'</small></label>'}).join("");
+var addSel={};GR.forEach(function(g){addSel[g.id]=!g.subj});
+function drawAddGrades(){var box=$("#addG");if(!box)return;box.innerHTML='<span>'+t("Ochiladigan fan va sinflar:")+'</span>'+GR.map(function(g){return '<label class="gchk'+(addSel[g.id]?" on":"")+'"><input type="checkbox" data-ag="'+g.id+'"'+(addSel[g.id]?" checked":"")+'><b>'+esc(gName(g.id))+'</b><small>'+esc(lang==="ru"?g.book.ru:g.book.uz)+'</small></label>'}).join("");
  $$("[data-ag]",box).forEach(function(c){c.onchange=function(){addSel[c.dataset.ag]=c.checked;c.parentNode.classList.toggle("on",c.checked)}})}
 function selGrades(){return GR.map(function(g){return g.id}).filter(function(id){return addSel[id]})}
 document.addEventListener("click",function(e){var b=e.target.closest("[data-lang]");if(b){lang=b.dataset.lang;ls("tb-lang",lang);applyLang()}});
@@ -118,7 +118,7 @@ function start(api,email,opts){A=api;opts=opts||{};gate(null);$("#aWho").textCon
   A.password(o,n).then(function(){$("#pwF").reset();$("#aDefPw").hidden=true;toast(t("Parol almashtirildi"))}).catch(function(err){toast(t("Xato: ")+(err&&err.message||err),1)})};
  A.list().then(function(l){S.list=l;draw()}).catch(function(e){$("#eList").innerHTML='<p class="note" style="color:var(--down)">'+esc(t("Ro‘yxatni yuklab bo‘lmadi: ")+(e&&e.message||e))+'</p>'});
  A.videos().then(function(v){S.videos=v||{};drawVideos()}).catch(function(){drawVideos()})}
-function gradeChips(x){if(x.admin)return '<div class="gchips"><span class="gc on all">'+t("Barcha sinflar")+'</span></div>';var gs=x.grades||["11"];
+function gradeChips(x){if(x.admin)return '<div class="gchips"><span class="gc on all">'+t("Barcha fan va sinflar")+'</span></div>';var gs=x.grades||["11"];
  return '<div class="gchips">'+GR.map(function(g){var on=gs.indexOf(g.id)>=0;return '<button class="gc'+(on?" on":"")+'" data-gt="'+g.id+'" data-ge="'+esc(x.email)+'" aria-pressed="'+on+'" title="'+esc(t("Sinfni yopish/ochish"))+'">'+(on?"✓ ":"+ ")+esc(gName(g.id))+'</button>'}).join("")+'</div>'}
 function draw(){var q=($("#eQ").value||"").toLowerCase(),all=S.list||[];
  var rows=ADM.map(function(a){return {email:a,note:t("Administrator"),admin:true}}).concat(all.filter(function(x){return ADM.indexOf(x.email)<0}));

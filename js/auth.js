@@ -31,11 +31,21 @@ window.TBAuth={
  getVideos:function(){return api("/videos")},
  signOut:function(){ls("tb-token",null);location.reload()}
 };
-function enter(me){var gs=me.grades||[],G=window.TBGrade;
+var ECON=["8","9","11"];
+function subjGate(me,econ){TB.gate("none");var g=$("gSubject");g.hidden=false;
+ Array.prototype.forEach.call(g.querySelectorAll("[data-subj]"),function(b){b.onclick=function(){var s=b.getAttribute("data-subj");ss("tb-subj",s);if(s==="fizika"){location.href="fizika.html";return}g.hidden=true;enter(me)}})}
+function enter(me){var all=me.grades||[],G=window.TBGrade,admin=me.role==="admin",
+  gs=all.filter(function(g){return ECON.indexOf(g)>=0}),phys=admin||all.indexOf("f10")>=0;
+ if(!admin&&!all.length){TB.gate("gDenied",me.email);return}
+ /* fan tanlash: faqat fizika berilgan bo‘lsa — darhol fizikaga; ikkalasi bo‘lsa — tanlash oynasi */
+ if(!admin&&!gs.length&&phys){location.replace("fizika.html");return}
+ if(phys&&(admin||gs.length)){var pick=ss("tb-subj");
+  if(pick==="fizika"){location.replace("fizika.html");return}
+  if(pick!=="iqtisod"){subjGate(me);return}
+  if(!$("subjFab")){var f=document.createElement("button");f.id="subjFab";f.type="button";f.textContent=T("Fanlar");f.onclick=function(){ss("tb-subj",null);subjGate(me)};document.body.appendChild(f)}}
  /* joriy sinf ruxsat etilmagan bo‘lsa — ruxsat berilgan birinchi sinfga o‘tamiz */
- if(me.role!=="admin"&&G&&gs.length&&gs.indexOf(G.cur)<0){var ord=window.TB_GRADE_ORDER||gs,first=ord.filter(function(g){return gs.indexOf(g)>=0})[0]||gs[0];if(G.set(first))return}
- if(me.role!=="admin"&&!gs.length){TB.gate("gDenied",me.email);return}
- TB.gate("gLoading");TB.start({email:me.email,name:"",isAdmin:me.role==="admin",grades:gs})}
+ if(!admin&&G&&gs.length&&gs.indexOf(G.cur)<0){var ord=window.TB_GRADE_ORDER||gs,first=ord.filter(function(g){return gs.indexOf(g)>=0})[0]||gs[0];if(G.set(first))return}
+ TB.gate("gLoading");TB.start({email:me.email,name:"",isAdmin:admin,grades:gs})}
 function showLogin(err){TB.gate("gLogin",err||"");setTimeout(function(){var e=$("lgE");if(e&&!e.value)try{e.focus()}catch(x){}},50)}
 
 var form=$("lgF");

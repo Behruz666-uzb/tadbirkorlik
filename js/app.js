@@ -528,5 +528,5 @@ TB.start=function(user){TB.user=user;if(booted)return;booted=true;
  var go=function(){addEventListener("hashchange",route);route()};
  if(window.TBAuth&&TBAuth.getVideos)TBAuth.getVideos().then(function(v){TB.videos=v||{}}).catch(function(){}).then(go);else go()};
 if(TBL.applyStatic)TBL.applyStatic();
-TB.gate=function(which,info){["gLoading","gLogin","gDenied","gSetup"].forEach(function(id){var g=$("#"+id);if(g)g.hidden=id!==which});if(which==="gDenied")$("#deniedEmail").textContent=info||"";if(which==="gLogin")$("#loginErr").textContent=info||""};
+TB.gate=function(which,info){["gLoading","gLogin","gDenied","gSetup","gSubject"].forEach(function(id){var g=$("#"+id);if(g)g.hidden=id!==which});if(which==="gDenied")$("#deniedEmail").textContent=info||"";if(which==="gLogin")$("#loginErr").textContent=info||""};
 })();

@@ -24,6 +24,8 @@ if (isAdmin) {
   console.log("Admin sayti yig‘ildi (" + (site || "TB_SITE=admin") + ")");
 } else {
   cpSync("index.html", "dist/index.html");
+  cpSync("fizika.html", "dist/fizika.html");
+  cpSync("sw.js", "dist/sw.js");
   cpSync("css", "dist/css", { recursive: true });
   cpSync("js", "dist/js", { recursive: true });
   if (process.env.TB_INCLUDE_ADMIN === "1" && existsSync("admin")) cpSync("admin", "dist/admin", { recursive: true });

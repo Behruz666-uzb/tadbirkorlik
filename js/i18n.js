@@ -25,7 +25,7 @@ var RU={
 "Kim javob beradi?":"Кто отвечает?","Tanlash":"Выбрать","O‘quvchilar soni (jurnal raqami)":"Число учеников (номер в журнале)",
 "yoki ismlar (har biri yangi qatorda)":"или имена (каждое с новой строки)","Kartani aylantirish":"Перевернуть карточку",
 "Bosing: javobni ko‘rish":"Нажмите, чтобы увидеть ответ","Javob":"Ответ","‹ Oldingi":"‹ Назад","✗ Bilmadi":"✗ Не знал","✓ Bildi":"✓ Знал","Keyingi ›":"Далее ›",
-"Menyu":"Меню","8–11-sinflar · Interaktiv darsliklar":"8–11 классы · Интерактивные учебники","Iqtisodiy bilim va tadbirkorlik":"Экономические знания и предпринимательство","11-sinf":"11 класс","Tadbirkorlik asoslari":"Основы предпринимательства",
+"Menyu":"Меню","8–11-sinflar · Interaktiv darsliklar":"8–11 классы · Интерактивные учебники","Interaktiv darsliklar · Iqtisodiyot · Fizika":"Интерактивные учебники · Экономика · Физика","Interaktiv darsliklar":"Интерактивные учебники","Fanni tanlang":"Выберите предмет","Iqtisodiyot":"Экономика","Fizika":"Физика","Fanlar":"Предметы","Iqtisodiy bilim va tadbirkorlik":"Экономические знания и предпринимательство","11-sinf":"11 класс","Tadbirkorlik asoslari":"Основы предпринимательства",
 "Rang":"Цвет","Qalinlik":"Толщина","O‘chirg‘ich":"Ластик","Tozalash":"Очистить",
 /* --- boblar va bo‘limlar --- */
 "Tadbirkorlik, uning turlari va shakllari":"Предпринимательство, его виды и формы",
