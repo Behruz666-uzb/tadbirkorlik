@@ -1,7 +1,7 @@
 /* Fizika darsliklari uchun oflayn rejim (faqat fizika fayllari keshlanadi; Iqtisod sahifalariga tegmaydi).
    Strategiya: avval tarmoq, internet bo‘lmasa — keshdagi nusxa. /api so‘rovlari keshlanmaydi. */
-var CACHE="phys-v1";
-var CORE=["fizika.html","css/phys.css","js/config.js","js/phys/courses.js","js/phys/i18n.js","js/phys/ui.js","js/phys/sims.js","js/phys/games.js","js/phys/films.js","js/phys/app.js"];
+var CACHE="phys-v2";
+var CORE=["fizika.html","css/phys.css","js/config.js","js/phys/courses.js","js/phys/i18n.js","js/phys/ui.js","js/phys/sims.js","js/phys/sims2.js","js/phys/games.js","js/phys/games2.js","js/phys/films.js","js/phys/app.js"];
 self.addEventListener("install",function(e){e.waitUntil(caches.open(CACHE).then(function(c){return c.addAll(CORE)}).catch(function(){}).then(function(){return self.skipWaiting()}))});
 self.addEventListener("activate",function(e){e.waitUntil(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k.indexOf("phys-")===0&&k!==CACHE}).map(function(k){return caches.delete(k)}))}).then(function(){return self.clients.claim()}))});
 function mine(u){if(u.origin===self.location.origin){var p=u.pathname;return /\/(fizika\.html|css\/phys\.css|js\/config\.js|js\/phys\/|js\/f\d+\/)/.test(p)}

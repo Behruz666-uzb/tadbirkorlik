@@ -67,7 +67,7 @@ G.estimate={t:"Taxmin qil",ic:"timer",c:"#4ade80",run:function(host,d){
    host.innerHTML='<div class="g-top"><h3>'+(d.title||tr("Taxmin qil"))+'</h3>'+turnTag()+'<div class="g-stat"><span>'+tr("Raund")+' <b>'+(i+1)+'</b>/'+R.length+'</span><span>'+tr("Ochko")+' <b>'+pts+'</b></span></div></div>'+
    '<div class="est"><div class="est-art" id="eArt"></div><div><div class="est-q">'+r.q+'</div><div class="est-v" id="eV"></div><input type="range" id="eS" min="'+r.min+'" max="'+r.max+'" step="'+r.step+'" value="'+v+'"><button class="pbtn gold big" id="eGo" style="width:100%;margin-top:.6rem">'+ic("check")+tr("Tekshirish")+'</button><div id="eR"></div></div></div>';
    var s=$("#eS",host);function sv(){$("#eV",host).textContent=num(+s.value)+" "+r.unit}s.oninput=sv;sv();
-   if(r.art&&ART[r.art])anim=ART[r.art]($("#eArt",host),r);
+   if(r.art&&ART[r.art])anim=ART[r.art]($("#eArt",host),r);else if(r.svg){var ea=$("#eArt",host);ea.innerHTML=r.svg;ea.style.color="var(--text)"}
    $("#eGo",host).onclick=function(){var g=+s.value,e=Math.abs(g-r.ans)/Math.abs(r.ans||1),p=e<=.05?3:e<=.15?2:e<=.3?1:0;pts+=p;if(p)U.teams.add(undefined,p);(p>=2?U.ok:p?U.flip:U.no)();
     s.disabled=true;this.disabled=true;var pos=Math.max(0,Math.min(100,100-e*250));
     $("#eR",host).innerHTML='<div class="meter"><i style="left:'+pos+'%"></i></div><div class="est-r"><b>'+tr(p>=3?"Juda yaqin!":p>=1?"Yaqin":"Uzoq")+'</b> (+'+p+') — '+tr("Haqiqiy qiymat")+': <b>'+num(r.ans)+' '+r.unit+'</b>'+(r.why?'<br>'+r.why:'')+'</div><button class="pbtn" id="eN" style="margin-top:.8rem">'+tr("Keyingi")+ic("next")+'</button>';

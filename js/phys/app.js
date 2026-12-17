@@ -11,7 +11,9 @@ var C=window.TB_CONFIG||{},API=(C.apiBase||"")+"/api";
 var PH=window.PH;
 var COURSE=null,cleanup=[];
 PH.onCleanup=function(f){cleanup.push(f)};
-PH.add=function(t){PH.topics[t.lang==="ru"?"ru":"uz"][t.n]=t};
+PH.add=function(t){if(t.bi)t.lang=PL.ru?"ru":"uz";PH.topics[t.lang==="ru"?"ru":"uz"][t.n]=t};
+/* ikki tilli mavzu fayllari uchun: L("o‘zbekcha","ruscha") — joriy tildagi matnni qaytaradi */
+window.L=PH.L=function(u,r){return PL.ru&&r!==undefined?r:u};
 
 /* ---------- mavzuni yuklash (faqat ochilganda) ---------- */
 var loading={};
@@ -19,7 +21,7 @@ function loadScript(src){return new Promise(function(res,rej){var s=document.cre
 function topic(n){return (RU&&PH.topics.ru[n])||PH.topics.uz[n]||PH.topics.ru[n]||null}
 function loadTopic(n){if(topic(n))return Promise.resolve(topic(n));if(loading[n])return loading[n];
  var f=COURSE.dir+"/t"+U.pad(n)+".js",fr=COURSE.dir+"/ru/t"+U.pad(n)+".js";
- loading[n]=loadScript(f).then(function(){return RU?loadScript(fr).catch(function(){}):null}).then(function(){return topic(n)}).catch(function(e){loading[n]=null;throw e});
+ loading[n]=loadScript(f).then(function(){return RU&&!PH.topics.ru[n]?loadScript(fr).catch(function(){}):null}).then(function(){return topic(n)}).catch(function(e){loading[n]=null;throw e});
  return loading[n]}
 function ready(n){return COURSE.ready.indexOf(n)>=0}
 function kindOf(n){return COURSE.kinds.charAt(n-1)||"n"}

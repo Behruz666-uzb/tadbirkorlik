@@ -24,6 +24,7 @@ function player(host,scenes,fd,style){var i=0,t=0,on=false,started=false,raf=0,l
  $$("[data-j]",host).forEach(function(b){b.onclick=function(){i=+b.dataset.j;t=0;if(!started){started=true;$("#fBig",host).hidden=true}render();cap();bar()}});
  $$(".fscene",host)[0].innerHTML=scenes[0].svg;$$(".fscene",host)[0].classList.add("on");cap();bar();btn();raf=requestAnimationFrame(loop);
  return function(){cancelAnimationFrame(raf)}}
+F._player=player;
 var VB='viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"';
 
 /* =========================================================
@@ -70,17 +71,17 @@ function sepia(inner,year,place){return '<svg '+VB+'><defs><radialGradient id="v
  '<filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" result="n"/><feColorMatrix in="n" values="0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .12 0 0 0 .16 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>'+
  '<linearGradient id="sgold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3d27a"/><stop offset="1" stop-color="#a87b1d"/></linearGradient>'+
  '<radialGradient id="sflame"><stop offset="0" stop-color="#fff7d6"/><stop offset=".5" stop-color="#fbbf24"/><stop offset="1" stop-color="#f59e0b" stop-opacity="0"/></radialGradient>'+
- '<style>.tl{font-family:"Special Elite",Georgia,serif}.pv{transform-box:view-box}'+
+ '<style>.ftl{font-family:"Special Elite",Georgia,serif}.fpv{transform-box:view-box}'+
  '.kb{animation:kb 16s ease-out both}.beat{animation:bt 1s ease-in-out infinite;transform-box:fill-box;transform-origin:center}.gear{animation:gr 8s linear infinite;transform-box:fill-box;transform-origin:center}.gearR{animation:gr 8s linear infinite reverse;transform-box:fill-box;transform-origin:center}'+
  '.fade{animation:fd 1.2s ease both}.d1{animation-delay:.8s}.d2{animation-delay:1.8s}.d3{animation-delay:3s}.flk{animation:flk 1.8s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}'+
  '@keyframes kb{from{transform:scale(1.04)}to{transform:scale(1)}}@keyframes bt{0%,100%{transform:scale(1)}12%{transform:scale(1.28)}}@keyframes gr{to{transform:rotate(360deg)}}@keyframes fd{from{opacity:0;transform:translateY(16px)}}@keyframes flk{to{transform:scaleY(.86) scaleX(1.06)}}'+
  '@keyframes swg{from{transform:rotate(calc(var(--a) * -1))}to{transform:rotate(var(--a))}}@keyframes spin{to{transform:rotate(360deg)}}</style></defs>'+
  '<rect width="1600" height="900" fill="#ead7b0"/><g class="kb" style="transform-origin:800px 400px">'+inner+'</g><rect width="1600" height="900" fill="#ead7b0" filter="url(#rough)"/><rect width="1600" height="900" fill="url(#vg)"/>'+
- (year?'<g><rect x="60" y="50" width="'+(year.length*34+80)+'" height="86" fill="#3b2410" opacity=".88" transform="rotate(-2 60 50)"/><text x="96" y="112" class="tl" font-size="54" fill="#f5e6c8" transform="rotate(-2 60 50)">'+year+'</text></g>':'')+
- (place?'<g><rect x="'+(1540-place.length*23-50)+'" y="52" width="'+(place.length*23+50)+'" height="66" fill="#f5e6c8" stroke="#3b2410" stroke-width="3" transform="rotate(1.5 1540 52)"/><text x="1515" y="98" text-anchor="end" class="tl" font-size="38" fill="#3b2410" transform="rotate(1.5 1540 52)">'+place+'</text></g>':'')+'</svg>'}
+ (year?'<g><rect x="60" y="50" width="'+(year.length*34+80)+'" height="86" fill="#3b2410" opacity=".88" transform="rotate(-2 60 50)"/><text x="96" y="112" class="ftl" font-size="54" fill="#f5e6c8" transform="rotate(-2 60 50)">'+year+'</text></g>':'')+
+ (place?'<g><rect x="'+(1540-place.length*23-50)+'" y="52" width="'+(place.length*23+50)+'" height="66" fill="#f5e6c8" stroke="#3b2410" stroke-width="3" transform="rotate(1.5 1540 52)"/><text x="1515" y="98" text-anchor="end" class="ftl" font-size="38" fill="#3b2410" transform="rotate(1.5 1540 52)">'+place+'</text></g>':'')+'</svg>'}
 var INK="#3b2410",PAPER="#f5e6c8";
 /* tebranuvchi guruh: osilish nuqtasi (x,y), amplituda a (gradus), yarim davr t (s) */
-function swing(x,y,a,t,inner){return '<g class="pv" style="transform-origin:'+x+'px '+y+'px;--a:'+a+'deg;animation:swg '+t+'s ease-in-out infinite alternate">'+inner+'</g>'}
+function swing(x,y,a,t,inner){return '<g class="fpv" style="transform-origin:'+x+'px '+y+'px;--a:'+a+'deg;animation:swg '+t+'s ease-in-out infinite alternate">'+inner+'</g>'}
 function chandelier(x,y,len){var by=y+len;return '<path d="M'+x+' '+y+'V'+by+'" stroke="'+INK+'" stroke-width="4"/><g transform="translate('+x+' '+by+')"><path d="M-110 0h220l-34 34h-152z" fill="url(#sgold)" stroke="'+INK+'" stroke-width="4"/><path d="M-80 34q80 40 160 0" fill="none" stroke="'+INK+'" stroke-width="3"/>'+
  [-85,-42,0,42,85].map(function(d){return '<rect x="'+(d-7)+'" y="-40" width="14" height="40" rx="3" fill="'+PAPER+'" stroke="'+INK+'" stroke-width="3"/><ellipse cx="'+d+'" cy="-52" rx="9" ry="15" fill="url(#sflame)" class="flk"/>'}).join("")+'</g>'}
 function chibi(seat){/* arg‘imchoqdagi bola: o‘tirgan holda, sodda va silliq */return '<g transform="translate(0 '+seat+')"><rect x="-26" y="-70" width="52" height="62" rx="20" fill="#9a3412" stroke="'+INK+'" stroke-width="4"/><circle cx="0" cy="-96" r="26" fill="#e8c39e" stroke="'+INK+'" stroke-width="4"/><path d="M-26 -102a26 26 0 0152 0q-10 -10 -26 -8t-26 8z" fill="'+INK+'"/><circle cx="9" cy="-96" r="3.5" fill="'+INK+'"/><path d="M2 -84q7 6 14 0" stroke="'+INK+'" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M-20 -8l30 4 6 46" stroke="#1e3a8a" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M-22 -60l-14 -40M22 -60l14 -40" stroke="#e8c39e" stroke-width="10" stroke-linecap="round"/></g>'}
@@ -91,16 +92,16 @@ F.pendulum=function(host,fd){var R=PL.ru;
   {svg:sepia('<rect width="1600" height="900" fill="#e2c995"/>'+arch+
     '<rect y="680" width="1600" height="220" fill="#c7aa72"/><path d="M0 680H1600" stroke="'+INK+'" stroke-width="5"/>'+swing(800,40,14,1.6,chandelier(800,40,380))+
     '<g transform="translate(330 680)"><path d="M-120 0q10-150 90-180q40-14 80 0q80 30 90 180z" fill="'+INK+'"/><circle cx="10" cy="-230" r="56" fill="'+INK+'"/><path d="M60 -150q60 10 110 -40" stroke="'+INK+'" stroke-width="30" stroke-linecap="round" fill="none"/></g>'+
-    '<g class="fade d1"><rect x="1040" y="430" width="380" height="170" rx="14" fill="'+PAPER+'" stroke="'+INK+'" stroke-width="4"/><g transform="translate(1110 515)"><g class="beat"><path d="M0 30L-40-6a24 24 0 0140-30 24 24 0 0140 30z" fill="#b91c1c"/></g></g><text x="1180" y="500" class="tl" font-size="34" fill="'+INK+'">'+(R?"пульс":"puls")+'</text><text x="1180" y="560" class="tl" font-size="46" fill="#7c2d12">1, 2, 3…</text></g>',"1583",R?"Пиза":"Piza")},
+    '<g class="fade d1"><rect x="1040" y="430" width="380" height="170" rx="14" fill="'+PAPER+'" stroke="'+INK+'" stroke-width="4"/><g transform="translate(1110 515)"><g class="beat"><path d="M0 30L-40-6a24 24 0 0140-30 24 24 0 0140 30z" fill="#b91c1c"/></g></g><text x="1180" y="500" class="ftl" font-size="34" fill="'+INK+'">'+(R?"пульс":"puls")+'</text><text x="1180" y="560" class="ftl" font-size="46" fill="#7c2d12">1, 2, 3…</text></g>',"1583",R?"Пиза":"Piza")},
   /* 2. Kichik va katta amplituda — davr bir xil */
   {svg:sepia('<rect width="1600" height="900" fill="#e2c995"/><path d="M120 120H1480" stroke="'+INK+'" stroke-width="12" stroke-linecap="round"/>'+swing(480,120,6,1.6,chandelier(480,120,330))+swing(1120,120,24,1.6,chandelier(1120,120,330))+
-    '<g class="fade d1"><text x="480" y="600" text-anchor="middle" class="tl" font-size="44" fill="'+INK+'">A '+(R?"малая":"kichik")+'</text><text x="1120" y="600" text-anchor="middle" class="tl" font-size="44" fill="'+INK+'">A '+(R?"большая":"katta")+'</text></g>'+
-    '<g class="fade d2"><rect x="680" y="250" width="240" height="96" rx="12" fill="'+PAPER+'" stroke="#7c2d12" stroke-width="4"/><text x="800" y="316" text-anchor="middle" class="tl" font-size="56" fill="#7c2d12">T₁ = T₂</text></g>',"",R?"Галилео Галилей":"Galileo Galiley")},
+    '<g class="fade d1"><text x="480" y="600" text-anchor="middle" class="ftl" font-size="44" fill="'+INK+'">A '+(R?"малая":"kichik")+'</text><text x="1120" y="600" text-anchor="middle" class="ftl" font-size="44" fill="'+INK+'">A '+(R?"большая":"katta")+'</text></g>'+
+    '<g class="fade d2"><rect x="680" y="250" width="240" height="96" rx="12" fill="'+PAPER+'" stroke="#7c2d12" stroke-width="4"/><text x="800" y="316" text-anchor="middle" class="ftl" font-size="56" fill="#7c2d12">T₁ = T₂</text></g>',"",R?"Галилео Галилей":"Galileo Galiley")},
   /* 3. Gyuygensning mayatnikli soati, 1656 */
   {svg:sepia('<rect width="1600" height="900" fill="#e2c995"/><rect y="680" width="1600" height="220" fill="#c7aa72"/><path d="M0 680H1600" stroke="'+INK+'" stroke-width="5"/>'+
     '<path d="M630 680V110q0-70 170-80q170 10 170 80V680z" fill="#8a5a2b" stroke="'+INK+'" stroke-width="7"/><circle cx="800" cy="200" r="128" fill="'+PAPER+'" stroke="'+INK+'" stroke-width="7"/>'+
     [0,1,2,3,4,5,6,7,8,9,10,11].map(function(k){var a=k*Math.PI/6,big=k%3===0;return '<line x1="'+(800+(big?96:104)*Math.sin(a))+'" y1="'+(200-(big?96:104)*Math.cos(a))+'" x2="'+(800+116*Math.sin(a))+'" y2="'+(200-116*Math.cos(a))+'" stroke="'+INK+'" stroke-width="'+(big?7:4)+'"/>'}).join("")+
-    /* soat millari soat markazi atrofida aylanadi */'<g class="pv" style="transform-origin:800px 200px;animation:spin 120s linear infinite"><path d="M800 200L800 136" stroke="'+INK+'" stroke-width="10" stroke-linecap="round"/></g><g class="pv" style="transform-origin:800px 200px;animation:spin 10s linear infinite"><path d="M800 214L800 108" stroke="'+INK+'" stroke-width="6" stroke-linecap="round"/></g><circle cx="800" cy="200" r="11" fill="'+INK+'"/>'+
+    /* soat millari soat markazi atrofida aylanadi */'<g class="fpv" style="transform-origin:800px 200px;animation:spin 120s linear infinite"><path d="M800 200L800 136" stroke="'+INK+'" stroke-width="10" stroke-linecap="round"/></g><g class="fpv" style="transform-origin:800px 200px;animation:spin 10s linear infinite"><path d="M800 214L800 108" stroke="'+INK+'" stroke-width="6" stroke-linecap="round"/></g><circle cx="800" cy="200" r="11" fill="'+INK+'"/>'+
     '<rect x="680" y="350" width="240" height="310" rx="10" fill="#5a381d" stroke="'+INK+'" stroke-width="5"/>'+swing(800,350,12,1,'<path d="M800 350V590" stroke="#b8860b" stroke-width="7"/><circle cx="800" cy="610" r="34" fill="url(#sgold)" stroke="'+INK+'" stroke-width="4"/>')+
     '<g transform="translate(450 330)"><g class="gear"><circle r="74" fill="none" stroke="'+INK+'" stroke-width="18" stroke-dasharray="16 12"/><circle r="48" fill="none" stroke="'+INK+'" stroke-width="6"/><circle r="14" fill="'+INK+'"/></g></g><g transform="translate(1110 470)"><g class="gearR"><circle r="54" fill="none" stroke="'+INK+'" stroke-width="15" stroke-dasharray="13 10"/><circle r="11" fill="'+INK+'"/></g></g>'+
     '<g class="fade d2"><rect x="1080" y="230" width="380" height="130" rx="10" fill="'+PAPER+'" stroke="'+INK+'" stroke-width="4" transform="rotate(2 1270 295)"/><text x="1270" y="316" text-anchor="middle" font-family="Lora,serif" font-style="italic" font-weight="700" font-size="54" fill="#7c2d12" transform="rotate(2 1270 295)">T = 2π√(l/g)</text></g>',"1656",R?"Христиан Гюйгенс":"Xristian Gyuygens")},
@@ -109,9 +110,9 @@ F.pendulum=function(host,fd){var R=PL.ru;
     '<path d="M180 80H1420" stroke="'+INK+'" stroke-width="18" stroke-linecap="round"/><path d="M200 80L150 640M1400 80L1450 640M800 80V640" stroke="'+INK+'" stroke-width="12"/>'+
     swing(500,80,16,1.3,'<path d="M455 80V500M545 80V500" stroke="'+INK+'" stroke-width="4"/><rect x="440" y="496" width="120" height="16" rx="4" fill="#8a5a2b" stroke="'+INK+'" stroke-width="3"/><g transform="translate(500 504)">'+chibi(0)+'</g>')+
     swing(1100,80,16,.75,'<path d="M1055 80V300M1145 80V300" stroke="'+INK+'" stroke-width="4"/><rect x="1040" y="296" width="120" height="16" rx="4" fill="#8a5a2b" stroke="'+INK+'" stroke-width="3"/><g transform="translate(1100 304)">'+chibi(0)+'</g>')+
-    '<g class="fade d2"><text x="500" y="620" text-anchor="middle" class="tl" font-size="40" fill="'+INK+'">l '+(R?"длинная":"uzun")+' → T '+(R?"больше":"katta")+'</text><text x="1100" y="620" text-anchor="middle" class="tl" font-size="40" fill="'+INK+'">l '+(R?"короткая":"qisqa")+' → T '+(R?"меньше":"kichik")+'</text></g>',"",R?"Сегодня":"Bugun")},
+    '<g class="fade d2"><text x="500" y="620" text-anchor="middle" class="ftl" font-size="40" fill="'+INK+'">l '+(R?"длинная":"uzun")+' → T '+(R?"больше":"katta")+'</text><text x="1100" y="620" text-anchor="middle" class="ftl" font-size="40" fill="'+INK+'">l '+(R?"короткая":"qisqa")+' → T '+(R?"меньше":"kichik")+'</text></g>',"",R?"Сегодня":"Bugun")},
   /* 5. Oyda va Yerda — bir xil mayatnik */
-  {svg:'<svg '+VB+'><defs><style>.pv{transform-box:view-box}@keyframes swg{from{transform:rotate(calc(var(--a) * -1))}to{transform:rotate(var(--a))}}.fade{animation:fd 1.2s ease both}.d1{animation-delay:.8s}@keyframes fd{from{opacity:0;transform:translateY(16px)}}</style></defs><rect width="1600" height="900" fill="#0b1026"/>'+
+  {svg:'<svg '+VB+'><defs><style>.fpv{transform-box:view-box}@keyframes swg{from{transform:rotate(calc(var(--a) * -1))}to{transform:rotate(var(--a))}}.fade{animation:fd 1.2s ease both}.d1{animation-delay:.8s}@keyframes fd{from{opacity:0;transform:translateY(16px)}}</style></defs><rect width="1600" height="900" fill="#0b1026"/>'+
     [[120,80],[300,210],[520,60],[700,150],[980,90],[1200,230],[1460,70],[1530,320],[90,380],[640,300],[1320,420]].map(function(p){return '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="3" fill="#fff" opacity=".8"/>'}).join("")+
     '<path d="M0 560q200-30 400-10t400-10V900H0z" fill="#9ca3af"/><circle cx="180" cy="640" r="34" fill="#6b7280"/><circle cx="560" cy="700" r="22" fill="#6b7280"/>'+
     '<path d="M800 560q200-30 400 0t400-10V900H800z" fill="#4d7c0f"/><path d="M800 560V900" stroke="#1e293b" stroke-width="6"/>'+
@@ -192,4 +193,166 @@ F.battery=function(host,fd){var R=PL.ru;
  ];
  S[0].sfx=function(){U.tone(98,1.4,"sine",0,.07);U.tone(147,1.2,"sine",.6,.05)};S[3].sfx=function(){U.tone(523,.12,"triangle",2.6,.06);U.tone(784,.3,"triangle",2.75,.06)};S[4].sfx=function(){U.no()};
  return player(host,S,fd,"noir")};
+})();
+
+/* =========================================================
+   RETRO KOSMIK PLAKAT: Nyuton to‘pidan Voyajergacha (3-mavzu)
+   Tekis geometrik shakllar, cheklangan rang palitrasi, silliq orbitalar.
+   ========================================================= */
+(function(){var F=PH.FILMS,U=PU,VB='viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"';
+var NAVY="#14213d",CREAM="#f4ecd8",RED="#d1495b",MUST="#edae49",TEAL="#00798c",INKY="#0b1426";
+function poster(inner,tag){return '<svg '+VB+'><defs><pattern id="ht2" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="1.6" fill="'+CREAM+'" opacity=".18"/></pattern>'+
+ '<style>.rp{font-family:"Exo 2",sans-serif;font-weight:900;letter-spacing:3px}.orb{transform-box:view-box}.fadeP{animation:fp 1.2s ease both}.d1{animation-delay:.7s}.d2{animation-delay:1.6s}.d3{animation-delay:2.6s}.tw{animation:tw 2.2s ease-in-out infinite alternate}.flm{animation:flm .18s steps(2) infinite}.blink{animation:bl 1s steps(2) infinite}'+
+ '@keyframes fp{from{opacity:0;transform:translateY(18px)}}@keyframes tw{from{opacity:.25}to{opacity:1}}@keyframes flm{50%{transform:scaleY(.8)}}@keyframes bl{50%{opacity:.15}}@keyframes rot{to{transform:rotate(360deg)}}@keyframes rise{from{transform:translateY(0)}to{transform:translateY(-520px)}}</style></defs>'+
+ '<rect width="1600" height="900" fill="'+NAVY+'"/><rect width="1600" height="900" fill="url(#ht2)"/>'+[[120,90],[340,210],[560,70],[900,140],[1180,60],[1420,200],[1520,90],[260,420],[1460,420],[760,40]].map(function(p,i){return '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+(i%3?2.5:4)+'" fill="'+CREAM+'" class="tw" style="animation-delay:'+(i*.3)+'s"/>'}).join("")+inner+
+ (tag?'<g><rect x="60" y="50" width="'+(tag.length*30+70)+'" height="84" fill="'+RED+'"/><text x="95" y="108" class="rp" font-size="48" fill="'+CREAM+'">'+tag+'</text></g>':'')+'</svg>'}
+function earth(cx,cy,r){return '<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="'+TEAL+'"/><path d="M'+(cx-r*.6)+' '+(cy-r*.3)+'q'+(r*.3)+'-'+(r*.3)+' '+(r*.6)+'-'+(r*.05)+'t'+(r*.4)+' '+(r*.25)+'q-'+(r*.2)+' '+(r*.3)+'-'+(r*.6)+' '+(r*.15)+'z M'+(cx+r*.1)+' '+(cy+r*.35)+'q'+(r*.3)+'-'+(r*.1)+' '+(r*.5)+' '+(r*.1)+'q-'+(r*.1)+' '+(r*.3)+'-'+(r*.45)+' '+(r*.2)+'z" fill="'+MUST+'" opacity=".85"/><circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="none" stroke="'+CREAM+'" stroke-width="5"/>'}
+/* orbita bo‘ylab aylanuvchi jism: markaz, radius, davr (s) */
+function orbiter(cx,cy,r,T,inner,ry){ry=ry||r;return '<g class="orb" style="transform-origin:'+cx+'px '+cy+'px;animation:rot '+T+'s linear infinite"><g transform="translate('+(cx+r)+' '+cy+')">'+inner+'</g></g>'}
+function sputnik(s){s=s||1;return '<g transform="scale('+s+')"><circle r="20" fill="'+CREAM+'"/><path d="M-14 10l-50 40M-6 16l-30 56M14 10l50 40M6 16l30 56" stroke="'+CREAM+'" stroke-width="3"/></g>'}
+function rocket(x,y,s,flame){return '<g transform="translate('+x+' '+y+') scale('+s+')"><path d="M0 -150q34 40 34 110v90h-68v-90q0-70 34-110z" fill="'+CREAM+'"/><path d="M-34 10l-36 60v24l36-20zM34 10l36 60v24l-36-20z" fill="'+RED+'"/><circle cy="-60" r="16" fill="'+TEAL+'" stroke="'+INKY+'" stroke-width="5"/><path d="M-34 50h68" stroke="'+RED+'" stroke-width="12"/>'+(flame?'<g class="flm" style="transform-box:fill-box;transform-origin:50% 0"><path d="M-26 52q26 120 52 0z" fill="'+MUST+'"/><path d="M-12 52q12 70 24 0z" fill="'+CREAM+'"/></g>':'')+'</g>'}
+F.space=function(host,fd){var R=PL.ru;
+ var S=[
+  /* 1. Nyuton to‘pi */
+  {svg:poster(earth(800,1060,560)+'<path d="M770 506l30-40 30 40z" fill="'+INKY+'"/><rect x="790" y="452" width="56" height="20" rx="6" fill="'+CREAM+'" transform="rotate(-4 800 462)"/>'+
+    ['M846 460q120 10 180 160','M846 460q240 0 360 260','M846 460q420 -10 560 380'].map(function(d,i){return '<path d="'+d+'" fill="none" stroke="'+MUST+'" stroke-width="5" stroke-dasharray="14 12" class="fadeP d'+(i+1)+'"/>'}).join("")+
+    '<g class="fadeP d3"><circle cx="800" cy="1060" r="610" fill="none" stroke="'+RED+'" stroke-width="5" stroke-dasharray="20 14"/></g>'+
+    '<g class="fadeP d1"><rect x="1080" y="200" width="420" height="120" fill="'+CREAM+'"/><text x="1290" y="275" text-anchor="middle" class="rp" font-size="40" fill="'+NAVY+'">I. NEWTON · 1687</text></g>',R?"ПУШКА НЬЮТОНА":"NYUTON TO‘PI")},
+  /* 2. Sputnik-1 */
+  {svg:poster(earth(800,470,190)+'<circle cx="800" cy="470" r="300" fill="none" stroke="'+CREAM+'" stroke-width="3" stroke-dasharray="6 12" opacity=".6"/>'+orbiter(800,470,300,9,sputnik(1.1))+
+    '<g class="fadeP d1"><text x="1230" y="300" class="rp" font-size="64" fill="'+MUST+'">7,9</text><text x="1230" y="350" class="rp" font-size="30" fill="'+CREAM+'">'+(R?"КМ/С":"KM/S")+'</text></g><g class="blink"><text x="400" y="300" class="rp" font-size="34" fill="'+CREAM+'">BIP · BIP</text></g>',R?"4 ОКТЯБРЯ 1957":"1957-YIL 4-OKTABR")},
+  /* 3. Gagarin, Vostok-1 */
+  {svg:poster('<g style="animation:rise 6s ease-in both">'+rocket(800,640,1.5,true)+'</g><rect y="760" width="1600" height="140" fill="'+INKY+'"/><path d="M640 760V560h30v200M930 760V560h30v200" stroke="'+RED+'" stroke-width="10"/>'+
+    '<g class="fadeP d2"><rect x="1080" y="200" width="420" height="200" fill="'+CREAM+'"/><text x="1290" y="270" text-anchor="middle" class="rp" font-size="38" fill="'+NAVY+'">«VOSTOK-1»</text><text x="1290" y="340" text-anchor="middle" class="rp" font-size="46" fill="'+RED+'">108 '+(R?"МИН":"MIN")+'</text></g>',R?"12 АПРЕЛЯ 1961":"1961-YIL 12-APREL")},
+  /* 4. Ikkinchi va uchinchi kosmik tezlik */
+  {svg:poster('<circle cx="260" cy="470" r="90" fill="'+MUST+'"/><circle cx="260" cy="470" r="120" fill="'+MUST+'" opacity=".2"/>'+
+    '<ellipse cx="600" cy="470" rx="340" ry="200" fill="none" stroke="'+CREAM+'" stroke-width="3" stroke-dasharray="6 12" opacity=".5"/><circle cx="940" cy="470" r="34" fill="'+TEAL+'"/>'+
+    '<path d="M940 470C1100 420 1300 300 1560 160" fill="none" stroke="'+RED+'" stroke-width="6" stroke-dasharray="18 12" class="fadeP d1"/><g class="fadeP d2"><g transform="translate(1380 250) rotate(-30)">'+sputnik(.9)+'</g></g>'+
+    '<g class="fadeP d1"><text x="1000" y="620" class="rp" font-size="46" fill="'+MUST+'">11,2 '+(R?"КМ/С":"KM/S")+'</text></g><g class="fadeP d3"><text x="1000" y="680" class="rp" font-size="46" fill="'+RED+'">16,7 '+(R?"КМ/С":"KM/S")+'</text></g>',R?"ВОЯДЖЕР · 1977":"VOYAJER · 1977")},
+  /* 5. Uch tezlik */
+  {svg:poster([[7.9,TEAL,R?"СПУТНИК ЗЕМЛИ":"YER YO‘LDOSHI"],[11.2,MUST,R?"СПУТНИК СОЛНЦА":"QUYOSH YO‘LDOSHI"],[16.7,RED,R?"ПОКИДАЕТ СИСТЕМУ":"TIZIMNI TARK ETADI"]].map(function(c,i){var x=180+i*440;return '<g class="fadeP d'+(i+1)+'"><rect x="'+x+'" y="200" width="360" height="400" fill="'+c[1]+'"/><text x="'+(x+180)+'" y="380" text-anchor="middle" class="rp" font-size="110" fill="'+CREAM+'">'+(""+c[0]).replace(".",",")+'</text><text x="'+(x+180)+'" y="440" text-anchor="middle" class="rp" font-size="34" fill="'+CREAM+'">'+(R?"КМ/С":"KM/S")+'</text><text x="'+(x+180)+'" y="540" text-anchor="middle" class="rp" font-size="26" fill="'+INKY+'">'+c[2]+'</text></g>'}).join(""),R?"ТРИ КОСМИЧЕСКИЕ":"UCH KOSMIK TEZLIK")}
+ ];
+ S[1].sfx=function(){[0,.5,1,1.5].forEach(function(t){U.tone(880,.12,"sine",t,.05)})};S[2].sfx=function(){U.tone(70,2,"sawtooth",0,.05)};
+ return PH.FILMS._player(host,S,fd,"space")};
+})();
+
+/* =========================================================
+   QOG‘OZ APLIKATSIYA (paper cut-out): «Og‘irlik qayerga yo‘qoladi?» (5-mavzu)
+   Qatlamli qog‘oz shakllar, yumshoq soyalar, pastel ranglar.
+   ========================================================= */
+(function(){var F=PH.FILMS,U=PU,VB='viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"';
+var BG="#f6efe4",INK="#3d3a4b",PEACH="#f4a582",MINT="#8fd3c1",SKY="#9cc9e6",LIL="#b8a6d9",SUN="#f7d06b",ROSE="#e8807f";
+function paper(inner,label){return '<svg '+VB+'><defs><filter id="ps" x="-10%" y="-10%" width="130%" height="140%"><feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="#3d3a4b" flood-opacity=".22"/></filter>'+
+ '<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="2"/><feColorMatrix values="0 0 0 0 .3 0 0 0 0 .25 0 0 0 0 .2 0 0 0 .07 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>'+
+ '<style>.pp{filter:url(#ps)}.cap2{font-family:"Exo 2",sans-serif;font-weight:800}.fpv{transform-box:view-box}.fin{animation:pf 1s ease both}.d1{animation-delay:.6s}.d2{animation-delay:1.4s}.d3{animation-delay:2.4s}'+
+ '@keyframes pf{from{opacity:0;transform:translateY(20px)}}@keyframes bob{50%{transform:translateY(-14px)}}@keyframes spinS{to{transform:rotate(360deg)}}@keyframes upd{0%,100%{transform:translateY(40px)}50%{transform:translateY(-40px)}}@keyframes dnd{0%,100%{transform:translateY(-40px)}50%{transform:translateY(40px)}}@keyframes drift{0%{transform:translate(0,0) rotate(-6deg)}50%{transform:translate(40px,-24px) rotate(8deg)}100%{transform:translate(0,0) rotate(-6deg)}}</style></defs>'+
+ '<rect width="1600" height="900" fill="'+BG+'"/>'+inner+'<rect width="1600" height="900" fill="'+BG+'" filter="url(#grain)"/>'+
+ (label?'<g class="pp"><rect x="70" y="60" width="'+(label.length*22+60)+'" height="70" rx="35" fill="#fff"/><text x="100" y="106" class="cap2" font-size="34" fill="'+INK+'">'+label+'</text></g>':'')+'</svg>'}
+function person(x,y,s,col){return '<g transform="translate('+x+' '+y+') scale('+s+')"><rect x="-30" y="-180" width="60" height="96" rx="26" fill="'+(col||LIL)+'"/><rect x="-26" y="-90" width="22" height="90" rx="10" fill="'+INK+'"/><rect x="4" y="-90" width="22" height="90" rx="10" fill="'+INK+'"/><circle cy="-212" r="32" fill="#f1c7a3"/><path d="M-32 -218a32 32 0 0164 0q-14-20-32-16t-32 16z" fill="'+INK+'"/><circle cx="11" cy="-212" r="4" fill="'+INK+'"/></g>'}
+function lift(dir,num){var anim=dir>0?"upd":"dnd";return '<rect x="560" y="0" width="480" height="900" fill="#e9dfcf"/><rect x="560" y="0" width="16" height="900" fill="#d6c7b0"/><rect x="1024" y="0" width="16" height="900" fill="#d6c7b0"/>'+
+ '<g class="fpv" style="animation:'+anim+' 5s ease-in-out infinite"><line x1="800" y1="-200" x2="800" y2="150" stroke="'+INK+'" stroke-width="6"/><g class="pp"><rect x="620" y="150" width="360" height="470" rx="26" fill="#fff"/></g><rect x="640" y="170" width="320" height="430" rx="18" fill="'+SKY+'" opacity=".35"/>'+
+ '<rect x="720" y="560" width="160" height="30" rx="10" fill="'+INK+'"/><rect x="750" y="566" width="100" height="18" rx="4" fill="#20232f"/><text x="800" y="582" text-anchor="middle" font-family="JetBrains Mono" font-weight="700" font-size="17" fill="'+MINT+'">'+num+' kg</text>'+person(800,558,.95,dir>0?PEACH:MINT)+'</g>'+
+ '<g class="pp fin d1"><circle cx="1260" cy="330" r="90" fill="#fff"/><path d="M1260 '+(dir>0?280:380)+'l-40 '+(dir>0?60:-60)+'h80z" fill="'+(dir>0?ROSE:MINT)+'"/></g>'}
+F.paper=function(host,fd){var R=PL.ru;
+ var S=[
+  {svg:paper('<rect x="0" y="640" width="1600" height="260" fill="#e3d6c1"/>'+lift(1,72)+'<g class="pp fin d2"><rect x="150" y="300" width="330" height="140" rx="24" fill="#fff"/><text x="315" y="385" text-anchor="middle" class="cap2" font-size="54" fill="'+ROSE+'">P &gt; mg</text></g>',R?"Лифт: вверх":"Lift: yuqoriga")},
+  {svg:paper('<rect x="0" y="640" width="1600" height="260" fill="#e3d6c1"/>'+lift(-1,48)+'<g class="pp fin d2"><rect x="150" y="300" width="330" height="140" rx="24" fill="#fff"/><text x="315" y="385" text-anchor="middle" class="cap2" font-size="54" fill="#3e9c86">P &lt; mg</text></g>',R?"Лифт: вниз":"Lift: pastga")},
+  {svg:paper('<circle cx="1320" cy="190" r="80" fill="'+SUN+'" class="pp"/><g class="pp"><path d="M0 640Q800 240 1600 640V900H0Z" fill="'+MINT+'"/></g><path d="M0 640Q800 240 1600 640" fill="none" stroke="#fff" stroke-width="8" stroke-dasharray="40 30"/>'+
+    '<g style="offset-path:path(\'M0 620Q800 220 1600 620\');offset-rotate:auto;animation:mv 7s linear infinite"><g class="pp" transform="translate(0 -30)"><rect x="-80" y="-40" width="160" height="52" rx="18" fill="'+ROSE+'"/><path d="M-50 -40l20-30h64l26 30z" fill="'+ROSE+'"/><path d="M-24 -66h34v24h-48z" fill="#fff" opacity=".8"/><circle cx="-46" cy="14" r="18" fill="'+INK+'"/><circle cx="46" cy="14" r="18" fill="'+INK+'"/></g></g>'+
+    '<style>@keyframes mv{from{offset-distance:0%}to{offset-distance:100%}}</style><g class="pp fin d2"><rect x="620" y="160" width="360" height="120" rx="24" fill="#fff"/><text x="800" y="238" text-anchor="middle" class="cap2" font-size="44" fill="'+INK+'">P = m(g − υ²/R)</text></g>',R?"Выпуклый мост":"Qavariq ko‘prik")},
+  {svg:paper('<circle cx="800" cy="380" r="250" fill="none" stroke="#fff" stroke-width="10" stroke-dasharray="30 24"/><g class="fpv" style="transform-origin:800px 380px;animation:spinS 6s linear infinite"><g transform="translate(800 130)" class="pp"><path d="M-90 0h150q30 0 30 16t-30 16h-150z" fill="'+PEACH+'"/><path d="M-20 0l-40-50h30l50 50zM-20 32l-40 50h30l50-50z" fill="'+ROSE+'"/><circle cx="40" cy="12" r="10" fill="#fff"/></g></g>'+
+    '<g class="pp fin d2"><rect x="1120" y="560" width="380" height="120" rx="24" fill="#fff"/><text x="1310" y="638" text-anchor="middle" class="cap2" font-size="44" fill="'+ROSE+'">P = m(g + υ²/R)</text></g><g class="pp fin d1"><rect x="110" y="560" width="300" height="110" rx="24" fill="#fff"/><text x="260" y="630" text-anchor="middle" class="cap2" font-size="40" fill="'+INK+'">1913</text></g>',R?"Петля Нестерова":"Nesterov halqasi")},
+  {svg:paper('<rect width="1600" height="900" fill="#2b2d42"/>'+[[200,120],[420,300],[1300,140],[1480,360],[640,90],[980,200],[1180,520],[300,560]].map(function(p){return '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="4" fill="#fff" opacity=".8"/>'}).join("")+
+    '<g class="pp"><rect x="420" y="160" width="760" height="420" rx="60" fill="#d9dce8"/></g><rect x="470" y="210" width="660" height="320" rx="40" fill="#c4c9dc"/>'+
+    '<g style="animation:drift 7s ease-in-out infinite;transform-origin:700px 380px" class="fpv"><g transform="translate(700 380) rotate(-20)" class="pp"><rect x="-70" y="-40" width="40" height="120" rx="16" fill="#cfd4e3"/><rect x="-50" y="-60" width="100" height="140" rx="40" fill="#fff"/><path d="M-50 -20l-70 -40M50 -20l70 -50" stroke="#fff" stroke-width="30" stroke-linecap="round"/><path d="M-26 70l-20 90M26 70l30 86" stroke="#fff" stroke-width="34" stroke-linecap="round"/><circle cy="-100" r="56" fill="#fff"/><path d="M-36 -104a36 30 0 0172 0v6a36 26 0 01-72 0z" fill="#2b2d42"/><path d="M-20 -112q14-10 30-4" stroke="#9cc9e6" stroke-width="6" fill="none" stroke-linecap="round"/><rect x="-24" y="-20" width="48" height="30" rx="8" fill="#e8807f"/></g></g>'+
+    '<g style="animation:bob 3s ease-in-out infinite" class="fpv"><circle cx="1000" cy="320" r="34" fill="'+SKY+'" class="pp"/><circle cx="990" cy="310" r="10" fill="#fff" opacity=".7"/></g>'+
+    '<g class="pp fin d2"><rect x="1240" y="620" width="300" height="100" rx="24" fill="#fff"/><text x="1390" y="687" text-anchor="middle" class="cap2" font-size="48" fill="'+INK+'">P = 0</text></g>',R?"Невесомость":"Vaznsizlik")}
+ ];
+ S[0].sfx=function(){U.tone(330,.2,"sine",0,.05);U.tone(440,.25,"sine",.2,.05)};S[4].sfx=function(){U.tone(523,.6,"sine",0,.04);U.tone(659,.8,"sine",.4,.04)};
+ return F._player(host,S,fd,"paper")};
+})();
+
+/* =========================================================
+   PAPIRUS (Qadimgi Misr freskasi): «Piramidalar va qiya tekislik» (8-mavzu)
+   Tekis profil shakllar, oxra-ko‘k palitra, ierogliflarga o‘xshash bezaklar.
+   ========================================================= */
+(function(){var F=PH.FILMS,U=PU,VB='viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"';
+var PAP="#e9d3a5",OCH="#c8893b",RUST="#9c4a2f",LAP="#1f4e79",TURQ="#2a9d8f",INK="#2b1d14",SAND="#d9b46a";
+function papyrus(inner,title){return '<svg '+VB+'><defs><pattern id="fib" width="60" height="900" patternUnits="userSpaceOnUse"><path d="M10 0V900M34 0V900M50 0V900" stroke="#c9ad78" stroke-width="2" opacity=".35"/></pattern><pattern id="fib2" width="900" height="44" patternUnits="userSpaceOnUse"><path d="M0 14H900M0 36H900" stroke="#c9ad78" stroke-width="2" opacity=".25"/></pattern>'+
+ '<style>.eg{font-family:"Special Elite",Georgia,serif}.fadeE{animation:fe 1.2s ease both}.d1{animation-delay:.7s}.d2{animation-delay:1.6s}.d3{animation-delay:2.6s}@keyframes fe{from{opacity:0;transform:translateY(14px)}}.sway{animation:sw2 2.4s ease-in-out infinite alternate}@keyframes sw2{to{transform:translateX(-6px)}}</style></defs>'+
+ '<rect width="1600" height="900" fill="'+PAP+'"/><rect width="1600" height="900" fill="url(#fib)"/><rect width="1600" height="900" fill="url(#fib2)"/>'+
+ '<rect x="0" y="0" width="1600" height="26" fill="'+LAP+'"/><rect x="0" y="26" width="1600" height="10" fill="'+OCH+'"/>'+Array.apply(null,Array(32)).map(function(_,i){return '<rect x="'+(i*50+12)+'" y="6" width="26" height="14" rx="3" fill="'+(i%2?TURQ:OCH)+'"/>'}).join("")+inner+
+ (title?'<g><rect x="60" y="64" width="'+(title.length*27+60)+'" height="78" fill="'+LAP+'"/><rect x="66" y="70" width="'+(title.length*27+48)+'" height="66" fill="none" stroke="'+OCH+'" stroke-width="3"/><text x="92" y="116" class="eg" font-size="40" fill="'+PAP+'">'+title+'</text></g>':'')+'</svg>'}
+/* profil holatidagi ishchi (statik, faqat yengil tebranadi) */
+function worker(x,y,s,col){return '<g transform="translate('+x+' '+y+') scale('+s+')"><g class="sway"><path d="M-6 -170q-34 0-34 -34t34 -34q30 0 34 30z" fill="'+INK+'"/><circle cx="-6" cy="-200" r="30" fill="'+RUST+'"/><path d="M-30 -214q20 -26 48 -10l2 16h-48z" fill="'+INK+'"/><circle cx="10" cy="-204" r="4" fill="'+INK+'"/>'+
+ '<path d="M-24 -166h40l14 76h-64z" fill="'+RUST+'"/><path d="M-30 -90h66l-6 34h-54z" fill="'+(col||"#f4f1e6")+'"/><path d="M-20 -56l-30 56M14 -56l26 56" stroke="'+RUST+'" stroke-width="16" stroke-linecap="round"/><path d="M12 -150l70 26" stroke="'+RUST+'" stroke-width="14" stroke-linecap="round"/></g></g>'}
+function block(x,y,w,h,a){return '<g transform="translate('+x+' '+y+') rotate('+(-a)+')"><rect x="'+(-w/2)+'" y="'+(-h)+'" width="'+w+'" height="'+h+'" fill="'+SAND+'" stroke="'+INK+'" stroke-width="4"/><path d="M'+(-w/2+10)+' '+(-h/2)+'h'+(w-20)+'" stroke="'+INK+'" stroke-width="2" opacity=".4"/></g>'}
+F.papyrus=function(host,fd){var R=PL.ru,ang=Math.atan2(300,900)*180/Math.PI;
+ var ramp='<path d="M300 680L1200 380V680Z" fill="'+OCH+'" stroke="'+INK+'" stroke-width="5"/>'+Array.apply(null,Array(8)).map(function(_,i){var x=360+i*110;return '<path d="M'+x+' '+(680-(x-300)/3)+'v'+((x-300)/3)+'" stroke="'+INK+'" stroke-width="2" opacity=".35"/>'}).join("");
+ var S=[
+  {svg:papyrus('<path d="M820 680L1180 200L1540 680Z" fill="'+SAND+'" stroke="'+INK+'" stroke-width="5"/>'+Array.apply(null,Array(9)).map(function(_,i){var y=240+i*50,w=(y-200)*.75;return '<path d="M'+(1180-w)+' '+y+'H'+(1180+w)+'" stroke="'+INK+'" stroke-width="2" opacity=".45"/>'}).join("")+
+    '<circle cx="380" cy="230" r="80" fill="'+OCH+'"/><circle cx="380" cy="230" r="100" fill="none" stroke="'+OCH+'" stroke-width="4" stroke-dasharray="6 12"/><path d="M0 680H1600" stroke="'+INK+'" stroke-width="5"/><g class="fadeE d1"><text x="400" y="520" text-anchor="middle" class="eg" font-size="54" fill="'+INK+'">~2560 '+(R?"до н. э.":"m. av.")+'</text></g>',R?"ПИРАМИДА ХЕОПСА":"XEOPS PIRAMIDASI")},
+  {svg:papyrus(ramp+'<g style="offset-path:path(\'M380 652L1080 418\');animation:mvR 9s ease-in-out infinite;offset-rotate:0deg">'+block(0,0,150,110,ang)+'</g><style>@keyframes mvR{0%{offset-distance:0%}80%,100%{offset-distance:100%}}</style>'+
+    worker(1150,404,.6)+worker(1230,378,.6,"#e8e2cf")+'<path d="M1080 330L1300 270" stroke="'+INK+'" stroke-width="5"/>'+'<path d="M0 680H1600" stroke="'+INK+'" stroke-width="5"/>'+
+    '<g class="fadeE d2"><rect x="120" y="190" width="460" height="130" fill="'+LAP+'"/><text x="350" y="272" text-anchor="middle" class="eg" font-size="46" fill="'+PAP+'">F &lt; mg</text></g>',R?"НАКЛОННАЯ ПЛОСКОСТЬ":"QIYA TEKISLIK")},
+  {svg:papyrus(ramp+'<g transform="translate(700 547)">'+block(0,0,170,120,ang)+'</g>'+
+    '<g class="fadeE d1"><path d="M700 480v150" stroke="'+LAP+'" stroke-width="8"/><path d="M700 650l-14-24h28z" fill="'+LAP+'"/><text x="716" y="640" class="eg" font-size="40" fill="'+LAP+'">mg</text></g>'+
+    '<g class="fadeE d2"><path d="M700 480l-120 40" stroke="'+RUST+'" stroke-width="8"/><path d="M566 526l24-14 4 20z" fill="'+RUST+'"/><text x="440" y="500" class="eg" font-size="36" fill="'+RUST+'">mg·sinα</text></g>'+
+    '<g class="fadeE d3"><path d="M700 480l48 140" stroke="'+TURQ+'" stroke-width="8"/><path d="M754 636l-20-18 18-8z" fill="'+TURQ+'"/><text x="780" y="640" class="eg" font-size="36" fill="'+TURQ+'">mg·cosα</text></g><path d="M0 680H1600" stroke="'+INK+'" stroke-width="5"/>',R?"РАЗЛОЖЕНИЕ СИЛЫ":"KUCHNI AJRATISH")},
+  {svg:papyrus('<path d="M0 600H1600" stroke="'+INK+'" stroke-width="5"/><rect x="0" y="600" width="1600" height="300" fill="'+SAND+'" opacity=".6"/>'+
+    '<g style="animation:mvS 8s linear infinite"><path d="M300 560h360q30 0 30 20v20h-420z" fill="'+RUST+'" stroke="'+INK+'" stroke-width="4"/>'+block(480,560,220,170,0)+'</g><style>@keyframes mvS{0%{transform:translateX(-120px)}100%{transform:translateX(260px)}}</style>'+
+    worker(1060,600,.7)+worker(1170,600,.7,"#e8e2cf")+'<path d="M690 520L1120 460" stroke="'+INK+'" stroke-width="5"/>'+
+    '<g transform="translate(860 600)"><path d="M0 0q30-70 70-70" stroke="'+LAP+'" stroke-width="6" fill="none"/><g class="fadeE d1"><path d="M60 -90q-12 20 0 30q12-10 0-30z" fill="'+TURQ+'"/><path d="M90 -110q-12 20 0 30q12-10 0-30z" fill="'+TURQ+'"/></g></g>'+
+    '<g class="fadeE d2"><rect x="120" y="190" width="520" height="130" fill="'+LAP+'"/><text x="380" y="272" text-anchor="middle" class="eg" font-size="46" fill="'+PAP+'">μ ↓ → F ↓</text></g>',R?"МОКРЫЙ ПЕСОК":"HO‘L QUM")},
+  {svg:papyrus('<path d="M0 680H1600" stroke="'+INK+'" stroke-width="5"/><path d="M300 680L1000 480H1300V680Z" fill="#9aa5b1" stroke="'+INK+'" stroke-width="5"/><path d="M1000 480V390M1300 480V390" stroke="'+INK+'" stroke-width="5"/><path d="M1000 400H1300" stroke="'+INK+'" stroke-width="5"/>'+
+    '<g class="fadeE d1"><circle cx="650" cy="520" r="44" fill="none" stroke="'+LAP+'" stroke-width="10"/><path d="M650 470l40-60h40" stroke="'+LAP+'" stroke-width="10" fill="none"/><circle cx="650" cy="520" r="8" fill="'+LAP+'"/></g>'+
+    '<g class="fadeE d2"><rect x="120" y="190" width="560" height="150" fill="'+LAP+'"/><text x="400" y="262" text-anchor="middle" class="eg" font-size="34" fill="'+PAP+'">'+(R?"Выигрыш в силе —":"Kuchdan yutamiz —")+'</text><text x="400" y="312" text-anchor="middle" class="eg" font-size="34" fill="'+OCH+'">'+(R?"проигрыш в пути":"yo‘ldan yutqazamiz")+'</text></g>',R?"СЕГОДНЯ":"BUGUN")}
+ ];
+ S[0].sfx=function(){U.tone(220,.8,"triangle",0,.05);U.tone(330,.9,"triangle",.4,.04)};
+ return F._player(host,S,fd,"papyrus")};
+})();
+
+/* =========================================================
+   CHIZMA (blueprint): «Arximeddan Buxoro minorasigacha» (13-mavzu)
+   To‘q ko‘k fon, oq ingichka chiziqlar, o‘lcham strelkalari, texnik yozuvlar.
+   ========================================================= */
+(function(){var F=PH.FILMS,U=PU,VB='viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"';
+var BLU="#0d3b66",LN="#e8f1fb",AC="#f4d35e",RD="#ee6c4d";
+function bp(inner,title){return '<svg class="bpS" '+VB+'><defs><pattern id="bg1" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#5b8cc0" stroke-width="1" opacity=".35"/></pattern><pattern id="bg2" width="200" height="200" patternUnits="userSpaceOnUse"><path d="M200 0H0V200" fill="none" stroke="#7aa6d6" stroke-width="2" opacity=".35"/></pattern>'+
+ '<style>.bpS path{fill:none}.bt{font-family:"JetBrains Mono",monospace;font-weight:700}.draw{stroke-dasharray:3000;stroke-dashoffset:3000;animation:dr 3s ease forwards}.fadeB{animation:fb 1s ease both}.d1{animation-delay:.8s}.d2{animation-delay:1.8s}.d3{animation-delay:2.8s}.fpv{transform-box:view-box}'+
+ '@keyframes dr{to{stroke-dashoffset:0}}@keyframes fb{from{opacity:0}}@keyframes tilt{0%,15%{transform:rotate(-9deg)}55%,100%{transform:rotate(0deg)}}@keyframes lift{0%{transform:translateY(0)}100%{transform:translateY(-120px)}}@keyframes pull{0%{transform:translateY(0)}100%{transform:translateY(240px)}}@keyframes cr{to{transform:rotate(-720deg)}}</style></defs>'+
+ '<rect width="1600" height="900" fill="'+BLU+'"/><rect width="1600" height="900" fill="url(#bg1)"/><rect width="1600" height="900" fill="url(#bg2)"/><rect x="30" y="30" width="1540" height="840" fill="none" stroke="'+LN+'" stroke-width="3"/>'+inner+
+ (title?'<g><rect x="1180" y="30" width="390" height="110" fill="none" stroke="'+LN+'" stroke-width="3"/><text x="1200" y="74" class="bt" font-size="24" fill="'+LN+'">'+title[0]+'</text><text x="1200" y="116" class="bt" font-size="22" fill="'+AC+'">'+title[1]+'</text></g>':'')+'</svg>'}
+var SW='stroke="'+LN+'" stroke-width="4" fill="none"';
+F.blueprint=function(host,fd){var R=PL.ru;
+ var S=[
+  /* 1. Arximed va Yerni ko‘taruvchi richag */
+  {svg:bp('<circle cx="1220" cy="520" r="150" '+SW+' class="draw"/><path d="M1080 470q140-60 280 0M1100 580q120 40 240 0" stroke="'+LN+'" stroke-width="2" fill="none" opacity=".6"/>'+
+    '<path d="M180 640L1080 520" '+SW+' stroke-width="6" class="draw"/><path d="M880 548l-30 70h60z" '+SW+'/><path d="M800 680H960" '+SW+'/>'+
+    '<g class="fadeB d2"><text x="200" y="250" class="bt" font-size="40" fill="'+LN+'">«'+(R?"ДАЙТЕ МНЕ ТОЧКУ ОПОРЫ —":"MENGA TAYANCH NUQTASINI BERING —")+'</text><text x="200" y="305" class="bt" font-size="40" fill="'+AC+'">'+(R?"И Я СДВИНУ ЗЕМЛЮ»":"YERNI QO‘ZG‘ATAMAN»")+'</text></g>'+
+    '<g class="fadeB d3"><path d="M200 700H870" stroke="'+AC+'" stroke-width="2"/><path d="M200 690v20M870 690v20" stroke="'+AC+'" stroke-width="2"/><text x="535" y="740" text-anchor="middle" class="bt" font-size="26" fill="'+AC+'">l₁ → ∞</text></g>',[R?"АРХИМЕД":"ARXIMED",R?"III в. до н. э.":"mil. av. III asr"])},
+  /* 2. F₁l₁ = F₂l₂ */
+  {svg:bp('<path d="M800 470l-50 110h100z" '+SW+'/><path d="M680 600H920" '+SW+'/>'+
+    '<g class="fpv" style="transform-origin:800px 470px;animation:tilt 4s ease-in-out both"><path d="M300 470H1300" stroke="'+LN+'" stroke-width="8"/>'+
+    '<path d="M400 470v80" '+SW+'/><rect x="350" y="550" width="100" height="100" '+SW+'/><text x="400" y="612" text-anchor="middle" class="bt" font-size="34" fill="'+AC+'">2F</text>'+
+    '<path d="M1200 470v80" '+SW+'/><rect x="1160" y="550" width="80" height="80" '+SW+'/><text x="1200" y="602" text-anchor="middle" class="bt" font-size="30" fill="'+AC+'">F</text></g>'+
+    '<g class="fadeB d2"><path d="M400 400H800M800 400H1200" stroke="'+AC+'" stroke-width="2"/><path d="M400 390v20M800 390v20M1200 390v20" stroke="'+AC+'" stroke-width="2"/><text x="600" y="384" text-anchor="middle" class="bt" font-size="28" fill="'+AC+'">l</text><text x="1000" y="384" text-anchor="middle" class="bt" font-size="28" fill="'+AC+'">2l</text></g>'+
+    '<g class="fadeB d3"><text x="800" y="220" text-anchor="middle" class="bt" font-size="64" fill="'+LN+'">F₁·l₁ = F₂·l₂</text></g>',[R?"ПРАВИЛО РЫЧАГА":"RICHAG QOIDASI","M₁ = M₂"])},
+  /* 3. Polispast: kema tortish afsonasi */
+  {svg:bp('<path d="M200 120H1000" '+SW+'/>'+[340,520].map(function(x){return '<circle cx="'+x+'" cy="170" r="44" '+SW+'/><circle cx="'+x+'" cy="170" r="6" fill="'+LN+'"/>'}).join("")+
+    '<g class="fpv" style="animation:lift 5s ease-in-out infinite alternate">'+[340,520].map(function(x){return '<circle cx="'+x+'" cy="420" r="40" '+SW+'/>'}).join("")+'<path d="M300 420V170M380 420V170M480 420V170M560 420V170" stroke="'+LN+'" stroke-width="2.5"/><path d="M320 470H540" '+SW+'/><path d="M430 470V530" '+SW+'/><path d="M330 530h200l-30 60H360z" '+SW+'/><text x="430" y="575" text-anchor="middle" class="bt" font-size="26" fill="'+AC+'">P</text></g>'+
+    '<path d="M564 170L760 230V520" stroke="'+RD+'" stroke-width="3"/><g class="fpv" style="animation:pull 5s ease-in-out infinite alternate"><path d="M740 520h40" stroke="'+RD+'" stroke-width="6"/></g>'+
+    '<g class="fadeB d2"><text x="900" y="430" class="bt" font-size="54" fill="'+LN+'">F = P / 2ⁿ</text><text x="900" y="490" class="bt" font-size="30" fill="'+AC+'">n = 2 → F = P/4</text></g>',[R?"ПОЛИСПАСТ":"POLISPAST",R?"корабль «Сиракузия»":"«Sirakuziya» kemasi"])},
+  /* 4. Buxoro, Minorai Kalon (1127) va chig‘iriq */
+  {svg:bp('<path d="M1080 820L1120 210H1300L1340 820Z" '+SW+' class="draw"/><path d="M1110 210h220l-20-60h-180z" '+SW+'/>'+[300,420,540,660].map(function(y){return '<path d="M'+(1120-((y-210)*.066))+' '+y+'H'+(1300+((y-210)*.066))+'" stroke="'+LN+'" stroke-width="2" opacity=".6"/>'}).join("")+
+    '<path d="M1180 150V60H860" stroke="'+LN+'" stroke-width="3"/><circle cx="860" cy="60" r="20" '+SW+'/><path d="M860 80V700" stroke="'+LN+'" stroke-width="2"/>'+
+    '<g transform="translate(560 640)"><circle r="70" '+SW+'/><circle r="24" '+SW+'/><g class="fpv" style="transform-origin:560px 640px;animation:cr 8s linear infinite"><path d="M0 0L130 -40" stroke="'+AC+'" stroke-width="6"/></g></g><path d="M584 616L860 640" stroke="'+LN+'" stroke-width="2"/>'+
+    '<g class="fadeB d2"><text x="200" y="300" class="bt" font-size="40" fill="'+LN+'">'+(R?"ВОРОТ":"CHIG‘IRIQ")+': n = R / r</text><text x="200" y="360" class="bt" font-size="28" fill="'+AC+'">R = 130 · r = 24 → n ≈ 5</text></g>',[R?"БУХАРА · 1127":"BUXORO · 1127",R?"Минарет Калян":"Minorai Kalon"])},
+  /* 5. Oltin qoida */
+  {svg:bp('<g class="fadeB"><text x="800" y="260" text-anchor="middle" class="bt" font-size="54" fill="'+LN+'">'+(R?"ЗОЛОТОЕ ПРАВИЛО МЕХАНИКИ":"MEXANIKANING OLTIN QOIDASI")+'</text></g>'+
+    '<g class="fadeB d1"><text x="800" y="380" text-anchor="middle" class="bt" font-size="44" fill="'+AC+'">F ↓ ×n  ⇔  s ↑ ×n</text></g><g class="fadeB d2"><text x="800" y="480" text-anchor="middle" class="bt" font-size="44" fill="'+RD+'">A = F·s = const</text></g>'+
+    '<g class="fadeB d3">'+[[300,R?"РЫЧАГ":"RICHAG"],[640,R?"БЛОК":"BLOK"],[960,R?"ВОРОТ":"CHIG‘IRIQ"],[1280,R?"КЛИН":"PONA"]].map(function(c){return '<rect x="'+(c[0]-120)+'" y="560" width="240" height="90" '+SW+'/><text x="'+c[0]+'" y="618" text-anchor="middle" class="bt" font-size="28" fill="'+LN+'">'+c[1]+'</text>'}).join("")+'</g>',null)}
+ ];
+ S[0].sfx=function(){U.tone(196,.6,"sine",0,.05);U.tone(294,.8,"sine",.5,.05)};
+ return F._player(host,S,fd,"blueprint")};
 })();
