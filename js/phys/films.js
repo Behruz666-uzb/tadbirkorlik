@@ -356,3 +356,118 @@ F.blueprint=function(host,fd){var R=PL.ru;
  S[0].sfx=function(){U.tone(196,.6,"sine",0,.05);U.tone(294,.8,"sine",.5,.05)};
  return F._player(host,S,fd,"blueprint")};
 })();
+
+/* =========================================================
+   KINOXRONIKA (1940-yillar hujjatli filmi): «Takoma ko‘prigi va rezonans» (15-mavzu)
+   Oq-qora, plyonka donadorligi, miltillash, art-deko titr kartalari.
+   ========================================================= */
+(function(){var F=PH.FILMS,U=PU,VB='viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"';
+var BK="#151515",GR="#8a8a8a",LG="#d9d9d9",WH="#f2f2f2";
+function reel(inner,card){return '<svg class="nrS" '+VB+'><defs><filter id="nrg"><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="1" seed="3"><animate attributeName="seed" values="1;5;9;3;7" dur=".5s" repeatCount="indefinite"/></feTurbulence><feColorMatrix values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .22 0"/></filter>'+
+ '<radialGradient id="nrv" cx=".5" cy=".5" r=".72"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".85"/></radialGradient>'+
+ '<style>.nrS .rt{font-family:"Bangers","Exo 2",sans-serif;letter-spacing:4px}.nrS .fl{animation:nfk .12s steps(2) infinite}.nrS .ap{animation:nap 1s ease both}.nrS .d1{animation-delay:.8s}.nrS .d2{animation-delay:1.8s}.nrS .fpv{transform-box:view-box}'+
+ '@keyframes nfk{50%{opacity:.93}}@keyframes nap{from{opacity:0}}@keyframes twist{0%,100%{transform:skewY(0)}25%{transform:skewY(3deg)}75%{transform:skewY(-3deg)}}@keyframes fall{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(520px) rotate(18deg)}}@keyframes sw5{from{transform:rotate(-8deg)}to{transform:rotate(8deg)}}@keyframes sw6{0%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}100%{transform:rotate(-6deg)}}@keyframes grow{from{transform:rotate(-4deg)}to{transform:rotate(-30deg)}}@keyframes march{to{transform:translateX(-80px)}}@keyframes wv{from{transform:translateY(-34px)}to{transform:translateY(34px)}}</style></defs>'+
+ '<g class="fl"><rect width="1600" height="900" fill="'+GR+'"/>'+(card?'<rect width="1600" height="900" fill="'+BK+'"/><rect x="200" y="160" width="1200" height="480" fill="none" stroke="'+LG+'" stroke-width="6"/><rect x="220" y="180" width="1160" height="440" fill="none" stroke="'+LG+'" stroke-width="2"/>'+
+ [[200,160],[1400,160],[200,640],[1400,640]].map(function(p){return '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="22" fill="'+BK+'" stroke="'+LG+'" stroke-width="4"/>'}).join("")+card.map(function(l,i){return '<text x="800" y="'+(320+i*90)+'" text-anchor="middle" class="rt ap'+(i?" d"+Math.min(i,2):"")+'" font-size="'+(i?52:72)+'" fill="'+WH+'">'+l+'</text>'}).join(""):inner)+'</g>'+
+ '<rect width="1600" height="900" filter="url(#nrg)"/><rect width="1600" height="900" fill="url(#nrv)"/><path d="M380 0V900" stroke="#fff" stroke-width="2" opacity=".12" class="fl"/></svg>'}
+function bridge(cls){var deck='';for(var i=0;i<24;i++)deck+='<rect x="'+(200+i*50)+'" y="430" width="46" height="26" fill="'+LG+'"'+(cls?' class="fpv" style="animation:wv 1.3s ease-in-out '+(-i*.11).toFixed(2)+'s infinite alternate"':'')+'/>';
+ return '<rect x="0" y="560" width="1600" height="340" fill="#5c5c5c"/><path d="M0 600q200-20 400 0t400 0t400 0t400 0" stroke="'+LG+'" stroke-width="3" fill="none" opacity=".5"/>'+
+ '<rect x="380" y="150" width="40" height="420" fill="'+BK+'"/><rect x="1180" y="150" width="40" height="420" fill="'+BK+'"/><path d="M0 300Q400 150 400 150Q800 440 1200 150Q1600 300 1600 300" fill="none" stroke="'+BK+'" stroke-width="8"/>'+
+ '<g>'+deck+'</g>'}
+F.reel=function(host,fd){var R=PL.ru;
+ var S=[
+  {svg:reel(null,[R?"7 НОЯБРЯ 1940":"1940-YIL 7-NOYABR",R?"Мост Такома-Нэрроуз, США":"Takoma ko‘prigi, AQSh",R?"ветер 65 км/ч":"shamol 65 km/h"])},
+  {svg:reel(bridge("w")+
+    [200,320,460].map(function(y,i){return '<path d="M-200 '+y+'h300" stroke="'+WH+'" stroke-width="4" opacity=".6" style="animation:march '+(1+i*.3)+'s linear infinite reverse"/>'}).join("")+'')},
+  {svg:reel('<rect x="0" y="560" width="1600" height="340" fill="#5c5c5c"/><rect x="380" y="150" width="40" height="420" fill="'+BK+'"/><rect x="1180" y="150" width="40" height="420" fill="'+BK+'"/>'+
+    [0,1,2,3,4,5].map(function(i){return '<g class="fpv" style="transform-origin:'+(500+i*110)+'px 443px;animation:fall '+(1.6+i*.25)+'s ease-in '+(i*.3)+'s both"><rect x="'+(450+i*110)+'" y="430" width="100" height="26" fill="'+LG+'"/></g>'}).join("")+
+    '<rect x="200" y="430" width="200" height="26" fill="'+LG+'"/><rect x="1200" y="430" width="200" height="26" fill="'+LG+'"/>')},
+  {svg:reel('<rect x="0" y="700" width="1600" height="200" fill="#5c5c5c"/><path d="M600 120H1000" stroke="'+BK+'" stroke-width="16"/>'+
+    '<g class="fpv" style="transform-origin:800px 120px;animation:sw5 1.2s ease-in-out infinite alternate"><g style="animation:grow 8s ease-out both;transform-origin:800px 120px" class="fpv"><path d="M770 120V520M830 120V520" stroke="'+BK+'" stroke-width="6"/><rect x="750" y="516" width="100" height="18" fill="'+BK+'"/><circle cx="800" cy="460" r="34" fill="'+BK+'"/><rect x="776" y="490" width="48" height="30" fill="'+BK+'"/></g></g>'+
+    '<g class="ap d1"><text x="800" y="80" text-anchor="middle" class="rt" font-size="58" fill="'+WH+'">'+(R?"ТОЛЧОК — В ТАКТ!":"TURTKI — O‘Z VAQTIDA!")+'</text></g>')},
+  {svg:reel(null,[R?"ν ВНЕШН. = ν СОБСТВ.":"ν TASHQI = ν XUSUSIY",R?"→ РЕЗОНАНС":"→ REZONANS",R?"солдаты на мосту сбивают шаг":"askarlar ko‘prikda qadamni buzadi"])}
+ ];
+ S[1].sfx=function(){U.tone(60,2.5,"sawtooth",0,.04)};S[2].sfx=function(){U.tone(90,.4,"square",0,.07);U.tone(60,.8,"square",.4,.07)};
+ return F._player(host,S,fd,"reel")};
+})();
+
+/* =========================================================
+   NEON (sintveyv): «Eshitilmas tovushlar dunyosi» (19-mavzu)
+   Qora fon, yorqin neon chiziqlar, porlash, ritmik to‘lqinlar.
+   ========================================================= */
+(function(){var F=PH.FILMS,U=PU,VB='viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"';
+var MAG="#ff3cac",CYN="#2bd2ff",VIO="#784ba0",YEL="#fffb7d",GRN="#2bff88";
+function neon(inner,title){return '<svg class="neS" '+VB+'><defs><filter id="glw" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>'+
+ '<linearGradient id="nsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b0420"/><stop offset="1" stop-color="#1a0b2e"/></linearGradient>'+
+ '<style>.neS .nt{font-family:"Exo 2",sans-serif;font-weight:900;letter-spacing:4px}.neS .gl{filter:url(#glw)}.neS .ring{animation:rg 2.2s ease-out infinite;transform-box:fill-box;transform-origin:center;opacity:0}.neS .r2{animation-delay:.7s}.neS .r3{animation-delay:1.4s}.neS .ap{animation:ap2 1s ease both}.neS .d1{animation-delay:.8s}.neS .d2{animation-delay:1.8s}.neS .fpv{transform-box:view-box}'+
+ '@keyframes rg{0%{transform:scale(.2);opacity:1}100%{transform:scale(2.4);opacity:0}}@keyframes ap2{from{opacity:0;transform:translateY(16px)}}@keyframes flap{50%{transform:scaleY(.6)}}@keyframes fly{0%{transform:translate(0,0)}50%{transform:translate(60px,-30px)}100%{transform:translate(0,0)}}@keyframes scan{from{stroke-dashoffset:0}to{stroke-dashoffset:-200}}</style></defs>'+
+ '<rect width="1600" height="900" fill="url(#nsky)"/>'+Array.apply(null,Array(13)).map(function(_,i){return '<path d="M'+(i*133)+' 900L800 560" stroke="'+VIO+'" stroke-width="2" opacity=".5"/>'}).join("")+[620,660,710,770,850].map(function(y){return '<path d="M0 '+y+'H1600" stroke="'+VIO+'" stroke-width="2" opacity=".45"/>'}).join("")+
+ inner+(title?'<text x="80" y="120" class="nt gl" font-size="54" fill="'+MAG+'">'+title+'</text>':'')+'</svg>'}
+function rings(cx,cy,col,r){return [0,1,2].map(function(i){return '<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="none" stroke="'+col+'" stroke-width="5" class="ring gl'+(i?" r"+(i+1):"")+'"/>'}).join("")}
+F.neon=function(host,fd){var R=PL.ru;
+ var S=[
+  /* 1. Eshitish diapazoni */
+  {svg:neon('<path d="M100 420'+(function(){var d="";for(var x=100;x<=1500;x+=6){var f=1+(x-100)/1400*14,y=420-80*Math.sin((x-100)/1400*2*Math.PI*f*1.5);d+="L"+x+" "+y.toFixed(1)}return d})()+'" fill="none" stroke="'+CYN+'" stroke-width="5" class="gl"/>'+
+    '<g class="ap d1"><rect x="420" y="250" width="760" height="340" fill="none" stroke="'+GRN+'" stroke-width="4" stroke-dasharray="14 10" class="gl"/><text x="800" y="240" text-anchor="middle" class="nt" font-size="34" fill="'+GRN+'">17 – 20 000 Hz</text></g>'+
+    '<g class="ap d2"><text x="200" y="640" text-anchor="middle" class="nt gl" font-size="38" fill="'+YEL+'">'+(R?"ИНФРА":"INFRA")+'</text><text x="1400" y="640" text-anchor="middle" class="nt gl" font-size="38" fill="'+MAG+'">'+(R?"УЛЬТРА":"ULTRA")+'</text></g>',R?"ЧТО МЫ СЛЫШИМ?":"NIMANI ESHITAMIZ?")},
+  /* 2. Ko‘rshapalak exolokatsiyasi */
+  {svg:neon('<g class="fpv" style="animation:fly 4s ease-in-out infinite"><g transform="translate(400 380)" class="gl"><path d="M0 0q-60-70-150-30q40 10 50 40q30-20 50 10q20-30 50-20z" fill="'+VIO+'" stroke="'+MAG+'" stroke-width="4"/><path d="M0 0q60-70 150-30q-40 10-50 40q-30-20-50 10q-20-30-50-20z" fill="'+VIO+'" stroke="'+MAG+'" stroke-width="4"/><circle r="22" fill="'+VIO+'" stroke="'+MAG+'" stroke-width="4"/></g></g>'+
+    rings(450,380,CYN,60)+'<g transform="translate(1150 380)" class="gl"><circle r="22" fill="'+YEL+'"/><path d="M-10 -20l-20-16M10 -20l20-16" stroke="'+YEL+'" stroke-width="4"/></g>'+rings(1150,380,MAG,30)+
+    '<g class="ap d1"><text x="800" y="230" text-anchor="middle" class="nt" font-size="40" fill="'+CYN+'">s = υt / 2</text></g>',R?"ЭХОЛОКАЦИЯ":"EXOLOKATSIYA")},
+  /* 3. Dengiz: exolot */
+  {svg:neon('<rect y="300" width="1600" height="600" fill="#06213a" opacity=".85"/><path d="M0 300q100-20 200 0t200 0t200 0t200 0t200 0t200 0t200 0t200 0" stroke="'+CYN+'" stroke-width="4" fill="none" class="gl"/>'+
+    '<path d="M640 270h320l-40 50H680z" fill="'+VIO+'" stroke="'+MAG+'" stroke-width="4" class="gl"/><path d="M800 320V660" stroke="'+GRN+'" stroke-width="5" stroke-dasharray="30 20" style="animation:scan 1s linear infinite" class="gl"/><path d="M100 680q350-50 700 0t700 0" stroke="'+YEL+'" stroke-width="5" fill="none" class="gl"/>'+
+    '<g class="ap d1"><text x="1000" y="560" class="nt" font-size="40" fill="'+GRN+'">υ<tspan font-size="24">'+(R?"вода":"suv")+'</tspan> ≈ 1480 m/s</text></g>',R?"ЭХОЛОТ":"EXOLOT")},
+  /* 4. Chaqmoq va momaqaldiroq */
+  {svg:neon('<path d="M720 60l-60 200h70l-80 240 190-300h-80l60-140z" fill="'+YEL+'" class="gl ap"/><g class="ap d1">'+rings(760,500,YEL,80)+'</g>'+
+    '<g class="ap d1"><text x="1180" y="330" class="nt gl" font-size="46" fill="'+CYN+'">c ≈ 300 000 km/s</text></g><g class="ap d2"><text x="1180" y="420" class="nt gl" font-size="46" fill="'+MAG+'">υ ≈ 340 m/s</text></g>',R?"СНАЧАЛА СВЕТ":"AVVAL YORUG‘LIK")},
+  /* 5. Tovush kattaliklari */
+  {svg:neon([[300,R?"ГРОМКОСТЬ":"QATTIQLIK","A → dB",CYN,40],[800,R?"ВЫСОТА":"BALANDLIK","ν → Hz",MAG,90],[1300,R?"ТЕМБР":"TEMBR",R?"обертоны":"obertonlar",GRN,60]].map(function(c,i){var d="M"+(c[0]-180)+" 420";for(var x=-180;x<=180;x+=6){var y=420-(i===0?c[4]*Math.sin(x/30):i===1?40*Math.sin(x/12):30*Math.sin(x/30)+18*Math.sin(x/10)+10*Math.sin(x/5));d+="L"+(c[0]+x)+" "+y.toFixed(1)}
+    return '<g class="ap d'+i+'"><path d="'+d+'" fill="none" stroke="'+c[3]+'" stroke-width="5" class="gl"/><text x="'+c[0]+'" y="270" text-anchor="middle" class="nt" font-size="40" fill="'+c[3]+'">'+c[1]+'</text><text x="'+c[0]+'" y="560" text-anchor="middle" class="nt" font-size="30" fill="#fff">'+c[2]+'</text></g>'}).join(""),R?"ХАРАКТЕРИСТИКИ ЗВУКА":"TOVUSH KATTALIKLARI")}
+ ];
+ S[1].sfx=function(){[0,.25,.5].forEach(function(t){U.tone(1800,.05,"sine",t,.04)})};S[3].sfx=function(){U.tone(50,1.2,"sawtooth",1.2,.06)};
+ return F._player(host,S,fd,"neon")};
+})();
+
+/* =========================================================
+   AKVAREL: «Bernulli qonuni hayotda» (22-mavzu)
+   Yumshoq bo‘yoq dog‘lari, notekis qirralar, qog‘oz teksturasi.
+   ========================================================= */
+(function(){var F=PH.FILMS,U=PU,VB='viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"';
+var PAPR="#fbf7ef",SEA="#7fb7d9",DEEP="#3d7ea6",SKY="#cfe6f5",SUNY="#f6c667",RED="#e07a5f",GRN="#81b29a",INK="#33415c";
+function aq(inner,title){return '<svg class="aqS" '+VB+'><defs><filter id="wob"><feTurbulence type="fractalNoise" baseFrequency=".02" numOctaves="3" seed="7"/><feDisplacementMap in="SourceGraphic" scale="14"/></filter>'+
+ '<filter id="pap"><feTurbulence type="fractalNoise" baseFrequency=".6" numOctaves="3"/><feColorMatrix values="0 0 0 0 .4 0 0 0 0 .35 0 0 0 0 .3 0 0 0 .1 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>'+
+ '<filter id="blr"><feGaussianBlur stdDeviation="3"/></filter>'+
+ '<style>.aqS .w{filter:url(#wob)}.aqS .hd{font-family:Lora,Georgia,serif;font-style:italic;font-weight:700}.aqS .ap{animation:aqa 1.2s ease both}.aqS .d1{animation-delay:.8s}.aqS .d2{animation-delay:1.8s}.aqS .fpv{transform-box:view-box}.aqS .flow{animation:aqf 1.6s linear infinite}'+
+ '@keyframes aqa{from{opacity:0}}@keyframes aqf{to{stroke-dashoffset:-90}}@keyframes shipL{from{transform:translateX(0)}to{transform:translateX(160px)}}@keyframes shipR{from{transform:translate(0,0)}to{transform:translate(120px,-60px)}}@keyframes curve{from{offset-distance:0%}to{offset-distance:100%}}@keyframes spinC{to{transform:rotate(360deg)}}@keyframes trainP{from{transform:translateX(-900px)}to{transform:translateX(1700px)}}@keyframes lean{0%,100%{transform:rotate(0)}50%{transform:rotate(5deg)}}</style></defs>'+
+ '<rect width="1600" height="900" fill="'+PAPR+'"/>'+inner+'<rect width="1600" height="900" fill="'+PAPR+'" filter="url(#pap)"/>'+(title?'<text x="90" y="130" class="hd" font-size="58" fill="'+INK+'">'+title+'</text>':'')+'</svg>'}
+function ship(x,y,s,col){return '<g transform="translate('+x+' '+y+') scale('+s+')"><path d="M-260 0h520l-60 80h-400z" fill="'+col+'" class="w"/><rect x="-160" y="-70" width="300" height="70" fill="#f1e3c8" class="w"/>'+[-100,0,100].map(function(d){return '<rect x="'+(d-20)+'" y="-150" width="40" height="80" fill="'+INK+'" class="w"/>'}).join("")+'</g>'}
+F.aquarelle=function(host,fd){var R=PL.ru;
+ var S=[
+  /* 1. Ikki kema: «Olimpik» va «Xok», 1911 */
+  {svg:aq('<rect y="380" width="1600" height="520" fill="'+SEA+'" opacity=".7" class="w"/><rect y="560" width="1600" height="340" fill="'+DEEP+'" opacity=".5" class="w"/>'+
+    '<g class="fpv" style="animation:shipL 7s ease-in-out both">'+ship(520,470,1.1,"#4a5568")+'</g><g class="fpv" style="animation:shipR 7s ease-in both">'+ship(520,640,.7,"#8d6e63")+'</g>'+
+    '<g class="ap d1">'+[0,1,2].map(function(i){return '<path d="M200 '+(555+i*12)+'H1300" stroke="#fff" stroke-width="4" stroke-dasharray="40 50" class="flow" opacity=".9"/>'}).join("")+'</g><g class="ap d2"><text x="1200" y="300" class="hd" font-size="44" fill="'+RED+'">υ ↑ → p ↓</text></g>',R?"1911: «Олимпик» и «Хок»":"1911: «Olimpik» va «Xok»")},
+  /* 2. Samolyot qanoti */
+  {svg:aq('<rect width="1600" height="900" fill="'+SKY+'" opacity=".8" class="w"/><circle cx="1350" cy="200" r="90" fill="'+SUNY+'" class="w" opacity=".9"/>'+
+    '<path d="M420 470C480 380 760 350 1150 450C900 492 600 500 420 470Z" fill="#e9ecef" stroke="'+INK+'" stroke-width="4" class="w"/>'+
+    [0,1,2,3].map(function(i){return '<path d="M80 '+(330+i*28)+'C500 '+(250+i*28)+' 900 '+(250+i*28)+' 1500 '+(330+i*28)+'" stroke="'+DEEP+'" stroke-width="5" fill="none" stroke-dasharray="70 20" class="flow" style="animation-duration:1s;animation-delay:-'+(i*.27)+'s"/>'}).join("")+
+    [0,1,2].map(function(i){return '<path d="M80 '+(560+i*34)+'C500 '+(540+i*34)+' 900 '+(540+i*34)+' 1500 '+(560+i*34)+'" stroke="'+GRN+'" stroke-width="5" fill="none" stroke-dasharray="70 20" class="flow" style="animation-duration:2.2s;animation-delay:-'+(i*.5)+'s"/>'}).join("")+
+    '<g class="ap d1"><path d="M780 440V250" stroke="'+RED+'" stroke-width="12" stroke-linecap="round"/><path d="M780 220l-26 44h52z" fill="'+RED+'"/><text x="810" y="280" class="hd" font-size="52" fill="'+RED+'">F<tspan font-size="32" dy="10">k</tspan></text></g>',R?"Подъёмная сила крыла":"Qanot ko‘taruvchi kuchi")},
+  /* 3. Magnus: «banan» zarbasi */
+  {svg:aq('<rect width="1600" height="900" fill="'+GRN+'" opacity=".55" class="w"/><path d="M0 700H1600" stroke="#fff" stroke-width="6" opacity=".8"/><rect x="1280" y="300" width="40" height="300" fill="#fff" class="w"/><rect x="1280" y="300" width="260" height="20" fill="#fff" class="w"/>'+
+    '<path d="M200 640C600 600 700 300 1350 440" stroke="#fff" stroke-width="5" stroke-dasharray="20 20" fill="none" opacity=".8"/>'+
+    '<g style="offset-path:path(\'M200 640C600 600 700 300 1350 440\');animation:curve 4s ease-in-out infinite;offset-rotate:0deg"><g style="animation:spinC .5s linear infinite" class="fpv" ><circle r="34" fill="#fff" stroke="'+INK+'" stroke-width="4"/><path d="M-20 -10l20-14 20 14-8 22h-24z" fill="'+INK+'"/></g></g>'+
+    '<g class="ap d1">'+[0,1,2,3,4].map(function(i){return '<rect x="'+(560+i*40)+'" y="470" width="34" height="120" rx="14" fill="'+(i%2?"#c0392b":"#2c3e50")+'" class="w"/>'}).join("")+'</g><g class="ap d2"><text x="980" y="200" class="hd" font-size="44" fill="'+INK+'">'+(R?"Роберто Карлос, 1997":"Roberto Karlos, 1997")+'</text></g>',R?"Эффект Магнуса":"Magnus effekti")},
+  /* 4. Flettner rotorli kemasi */
+  {svg:aq('<rect y="480" width="1600" height="420" fill="'+SEA+'" opacity=".75" class="w"/>'+ship(800,560,1.3,"#5d6d7e").replace(/<rect x="(-?\d+)" y="-150" width="40" height="80"[^>]*\/>/g,"")+
+    [640,960].map(function(x){return '<g><rect x="'+(x-34)+'" y="260" width="68" height="220" rx="12" fill="#f1e3c8" stroke="'+INK+'" stroke-width="4" class="w"/>'+[0,1,2].map(function(i){return '<path d="M'+(x-30)+' '+(300+i*60)+'h60" stroke="'+INK+'" stroke-width="3" class="flow" stroke-dasharray="12 12" style="animation-duration:.6s"/>'}).join("")+'</g>'}).join("")+
+    '<g class="ap d1">'+[0,1,2].map(function(i){return '<path d="M100 '+(280+i*60)+'H500" stroke="'+DEEP+'" stroke-width="4" stroke-dasharray="24 24" class="flow"/>'}).join("")+'</g><g class="ap d2"><path d="M800 220h260" stroke="'+RED+'" stroke-width="10"/><path d="M1080 220l-36-20v40z" fill="'+RED+'"/></g>',R?"1924: роторное судно «Буккау»":"1924: «Bukau» rotorli kemasi")},
+  /* 5. Poyezd va xavfsizlik chizig‘i */
+  {svg:aq('<rect y="600" width="1600" height="300" fill="#d6d0c4" class="w"/><path d="M0 590H1600" stroke="'+SUNY+'" stroke-width="16" stroke-dasharray="60 30"/>'+
+    '<g class="fpv" style="animation:trainP 5s linear infinite"><rect x="0" y="240" width="900" height="330" rx="40" fill="'+RED+'" class="w"/>'+[60,260,460,660].map(function(x){return '<rect x="'+x+'" y="290" width="150" height="110" rx="14" fill="#f1e3c8" class="w"/>'}).join("")+'</g>'+
+    '<g class="ap d1"><text x="1000" y="160" class="hd" font-size="46" fill="'+INK+'">'+(R?"Не заходи за жёлтую линию!":"Sariq chiziqdan o‘tma!")+'</text></g>',null)}
+ ];
+ S[4].sfx=function(){U.tone(220,.5,"triangle",0,.05);U.tone(180,.7,"triangle",.4,.05)};
+ return F._player(host,S,fd,"aquarelle")};
+})();
