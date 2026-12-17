@@ -10,7 +10,7 @@ if(lang!=="ru")lang="uz";
 var RU={
 "Fizika":"Физика","Interaktiv darslik":"Интерактивный учебник","mavzu":"тем","Bob":"Глава","Mavzu":"Тема","tez kunda":"скоро",
 "Mavzu qidirish…":"Поиск темы…","Yangi mavzu":"Новая тема","Masalalar yechish":"Решение задач","Laboratoriya":"Лабораторная","Amaliy mashg‘ulot":"Практическое занятие",
-"Kutubxona":"Библиотека","EYK":"ЭДС","Fanlar":"Предметы","Fan tanlang":"Выберите предмет","Iqtisodiyot":"Экономика",
+"Kutubxona":"Библиотека","EYK":"ЭДС","qisqa tutashuv":"короткое замыкание","Fanlar":"Предметы","Fan tanlang":"Выберите предмет","Iqtisodiyot":"Экономика",
 "Kirish":"Введение","Nazariya":"Теория","Simulyator":"Симулятор","Multfilm":"Мультфильм","Video dars":"Видеоурок","Masalalar":"Задачи","O‘yinlar":"Игры","Yakuniy test":"Итоговый тест","Laboratoriya ishi":"Лабораторная работа",
 "Bu darsda":"На этом уроке","Savol":"Вопрос","Javobni ko‘rish":"Показать ответ","Javob":"Ответ","Keyingi":"Далее","Oldingi":"Назад","Boshlash":"Начать","Qayta":"Заново","Yopish":"Закрыть",
 "Berilgan":"Дано","Topish kerak":"Найти","Formula":"Формула","Yechish":"Решение","Keyingi qadam":"Следующий шаг","Hammasini ochish":"Показать всё","Yangi variant":"Новый вариант","Asl masala":"Исходная задача","Yechimni yashirish":"Скрыть решение",
