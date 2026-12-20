@@ -1,0 +1,28 @@
+/* Fizika 8 · 58-mavzu: Laboratoriya ishi — eng oddiy elektromagnitni yig‘ish (darslik, 161-bet) · ikki tilli */
+(function(){
+PH.add({bi:1,n:58,page:161,title:L("Laboratoriya ishi: eng oddiy elektromagnitni yig‘ish","Лабораторная работа: сборка простейшего электромагнита"),video:L("https://youtu.be/1EOlLg64DCY","https://youtu.be/dkZwFnG8_fA"),
+hook:{q:L("Mix, sim va batareykadan elektromagnit yasash mumkinmi? U nechta to‘g‘nog‘ichni ko‘tara oladi?","Можно ли сделать электромагнит из гвоздя, провода и батарейки? Сколько скрепок он поднимет?"),
+ a:L("Ha! Mixga 100–200 o‘ram lokli sim o‘rab, uchlarini batareyaga ulasangiz, mix magnitga aylanadi. Bugun tok va o‘ramlar sonining ta’sirini o‘lchaymiz.","Да! Намотайте на гвоздь 100–200 витков лакированного провода и подключите к батарейке — гвоздь станет магнитом. Сегодня измерим влияние тока и числа витков.")},
+goals:[L("Elektromagnitni yig‘ish","Собрать электромагнит"),L("Tortish kuchining tok kuchiga bog‘liqligini tekshirish","Проверить зависимость силы от тока"),L("O‘ramlar soni va o‘zak ta’sirini o‘rganish","Изучить влияние числа витков и сердечника")],
+theory:[
+ {k:"list",tag:L("Jihozlar","Оборудование"),h:L("Kerakli jihozlar","Необходимое оборудование"),items:[L("tok manbai (batareya)","источник тока (батарейка)"),L("reostat, ampermetr, kalit","реостат, амперметр, ключ"),L("izolyatsiyalangan (lokli) sim, temir mix yoki o‘zak","изолированный (лакированный) провод, железный гвоздь или сердечник"),L("temir to‘g‘nog‘ichlar (skrepkalar), magnit strelka","железные скрепки, магнитная стрелка")]},
+ {k:"list",tag:L("Tartib","Порядок"),h:L("Ishni bajarish tartibi","Порядок выполнения"),items:[L("Mixga simni zich, bir yo‘nalishda 100 o‘ram o‘rang. Zanjirni yig‘ing: manba, kalit, reostat, ampermetr, g‘altak.","Плотно, в одном направлении намотайте на гвоздь 100 витков. Соберите цепь: источник, ключ, реостат, амперметр, катушка."),L("Kalitni ulab, nechta to‘g‘nog‘ich tortilishini sanang. Magnit strelka bilan qutblarni aniqlang.","Замкните ключ и посчитайте притянутые скрепки. Определите полюсы магнитной стрелкой."),L("Reostat bilan tokni oshirib, tajribani takrorlang.","Увеличьте ток реостатом и повторите опыт."),L("O‘ramlarni 200 ga yetkazib, takrorlang. Tok yo‘nalishini o‘zgartirib, qutblar almashganini tekshiring.","Доведите число витков до 200 и повторите. Смените направление тока — проверьте, поменялись ли полюсы.")]},
+ {k:"cases",tag:L("Jadval","Таблица"),h:L("Natijalar (namuna)","Результаты (образец)"),items:[["N = 100, I = … A",L("to‘g‘nog‘ichlar: …","скрепок: …"),""],["N = 100, I = … A",L("to‘g‘nog‘ichlar: …","скрепок: …"),""],["N = 200, I = … A",L("to‘g‘nog‘ichlar: …","скрепок: …"),""]]},
+ {k:"law",tag:L("Xulosa","Вывод"),h:L("Kutilayotgan natija","Ожидаемый результат"),q:L("Elektromagnitning tortish kuchi tok kuchi va o‘ramlar soni ortishi bilan ortadi; tok yo‘nalishi o‘zgarsa, qutblar almashadi.","Сила притяжения электромагнита растёт с ростом тока и числа витков; при смене направления тока полюсы меняются местами."),src:L("laboratoriya xulosasi","вывод лабораторной")}
+],
+sims:[{type:"emag",title:L("Virtual laboratoriya","Виртуальная лаборатория"),task:L("N = 100: tokni 0,5; 1; 2 A qilib to‘g‘nog‘ichlarni sanang. Keyin N = 200 da takrorlang. O‘zaksiz holatni ham sinang.","N = 100: при токе 0,5; 1; 2 А считайте скрепки. Затем повторите при N = 200. Проверьте и без сердечника."),mode:0,N:100,I:.5}],
+problems:[
+ {tag:L("Tajriba","Опыт"),text:L("N = 100, I = {I1} A da {c1} ta to‘g‘nog‘ich tortildi. Tok {I2} A bo‘lsa, taxminan nechta tortiladi (F ~ I)?","При N = 100, I = {I1} А притянулось {c1} скрепок. Сколько примерно притянется при токе {I2} А (F ~ I)?"),
+  v:{I1:.5,c1:3,I2:1.5},rnd:{I1:[.5,1,.5],c1:[2,4,1],I2:[1.5,3,.5]},calc:function(v){v.c2=Math.round(v.c1*v.I2/v.I1)},given:[["I₁","{I1} A",""],["n₁","{c1}",""],["I₂","{I2} A",""]],find:"n₂",steps:["n ~ F ~ I","n₂ = n₁ · I₂/I₁ = {c1} · {I2}/{I1} ≈ {c2}"],answer:"n₂ ≈ {c2}"},
+ {tag:L("Savol","Вопрос"),text:L("Elektromagnit qutblarini qanday almashtirish mumkin?","Как поменять полюсы электромагнита?"),v:{},given:[],find:"?",steps:[L("Tok yo‘nalishini o‘zgartirish (manba qutblarini almashtirish)","Изменить направление тока (поменять полюсы источника)")],answer:L("tok yo‘nalishini o‘zgartirib","изменив направление тока")}
+],
+games:[
+ {type:"order",title:L("Tajriba tartibi","Порядок опыта"),rounds:[{q:L("Elektromagnit yasash","Изготовление электромагнита"),items:[L("Mixga sim o‘rash","Намотать провод на гвоздь"),L("Zanjirni yig‘ish","Собрать цепь"),L("Kalitni ulash","Замкнуть ключ"),L("To‘g‘nog‘ichlarni sanash","Посчитать скрепки"),L("Tok yoki o‘ramlarni o‘zgartirib takrorlash","Повторить при другом токе или витках")],why:""}]},
+ {type:"tf",title:L("Rost yoki yolg‘on?","Правда или ложь?"),qs:[[L("O‘ramlar ko‘paysa, elektromagnit kuchayadi.","С ростом числа витков электромагнит усиливается."),true,""],[L("Tok yo‘nalishi qutblarga ta’sir qilmaydi.","Направление тока не влияет на полюсы."),false,""]]}
+],
+test:[
+ [L("Elektromagnit uchun sim qanday bo‘lishi kerak?","Каким должен быть провод для электромагнита?"),[L("izolyatsiyalangan","изолированным"),L("izolyatsiyasiz","голым"),L("nixromdan","из нихрома"),L("juda qisqa","очень коротким")],""],
+ [L("Qutblarni nima bilan aniqlash mumkin?","Чем можно определить полюсы?"),[L("magnit strelka","магнитной стрелкой"),L("termometr","термометром"),L("voltmetr","вольтметром"),L("chizg‘ich","линейкой")],""],
+ [L("Tok 2 marta oshsa, tortilgan to‘g‘nog‘ichlar soni taxminan:","При увеличении тока в 2 раза число скрепок примерно:"),[L("2 marta ortadi","удвоится"),L("o‘zgarmaydi","не изменится"),L("2 marta kamayadi","уменьшится вдвое"),L("4 marta ortadi","учетверится")],""]
+]});
+})();

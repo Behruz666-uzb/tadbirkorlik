@@ -1,0 +1,33 @@
+/* Fizika 8 · 60-mavzu: Masalalar yechish (V bob yakuni) (darslik, 165–168-betlar) · ikki tilli */
+(function(){
+PH.add({bi:1,n:60,page:165,title:L("Masalalar yechish","Решение задач"),video:L("https://youtu.be/OJmlUkw0Aak","https://youtu.be/v6j5WsQNLWE"),
+hook:{q:L("Proton va elektron bir xil tezlikda bir xil maydonga uchib kirdi. Ularga ta’sir qiluvchi Lorens kuchlari qanday farq qiladi?","Протон и электрон с одинаковой скоростью влетели в одинаковое поле. Чем отличаются силы Лоренца?"),
+ a:L("Qiymati bir xil (|q| = e), yo‘nalishi esa <b>qarama-qarshi</b> — zaryadlar ishorasi turlicha. Ammo elektron ~1840 marta yengil bo‘lgani uchun u ancha keskin buriladi.","По модулю одинаковы (|q| = e), а по направлению — <b>противоположны</b>: знаки зарядов разные. Но электрон в ~1840 раз легче, поэтому поворачивает гораздо круче.")},
+goals:[L("Amper va Lorens kuchlari formulalarini qo‘llash","Применять формулы сил Ампера и Лоренца"),L("Yo‘nalishlarni chap qo‘l qoidasi bilan aniqlash","Определять направления правилом левой руки"),L("V bobni takrorlash","Повторить V главу")],
+theory:[
+ {k:"cases",tag:L("Eslatma","Памятка"),h:L("V bob formulalari","Формулы V главы"),items:[[L("Amper kuchi","Сила Ампера"),"F = BIl",""],[L("Induksiya","Индукция"),"B = F/(Il);  1 T = 1 N/(A·m)",""],[L("Lorens kuchi","Сила Лоренца"),"F = qυB",""],[L("Elektromagnit","Электромагнит"),"F ~ I·N / l²",""]]},
+ {k:"reveal",tag:L("Namunalar","Образцы"),items:[[L("1. Proton: B = 0,6 T, υ = 2·10⁷ m/s (tik). F = ?","1. Протон: B = 0,6 Тл, υ = 2·10⁷ м/с (⟂). F = ?"),L("F = qυB = 1,6·10⁻¹⁹·2·10⁷·0,6 = <b>1,92·10⁻¹² N = 1,92 pN</b>.","F = qυB = 1,6·10⁻¹⁹·2·10⁷·0,6 = <b>1,92·10⁻¹² Н = 1,92 пН</b>.")],[L("2. Zarra: υ = 3,5·10⁷ m/s, B = 0,2 T, F = 2,24 pN. q = ?","2. Частица: υ = 3,5·10⁷ м/с, B = 0,2 Тл, F = 2,24 пН. q = ?"),L("q = F/(υB) = 2,24·10⁻¹²/(3,5·10⁷·0,2) = <b>3,2·10⁻¹⁹ C = 2e</b> (masalan, α-zarra).","q = F/(υB) = 2,24·10⁻¹²/(3,5·10⁷·0,2) = <b>3,2·10⁻¹⁹ Кл = 2e</b> (например, α-частица).")]]},
+ {k:"list",tag:L("Takrorlash","Повторение"),h:L("V bob asosiy g‘oyalari","Главные идеи V главы"),items:[L("Magnit kuch chiziqlari yopiq: N → S (tashqarida).","Магнитные линии замкнуты: N → S (снаружи)."),L("Tok magnit maydon hosil qiladi (Ersted); yo‘nalish — parma qoidasi.","Ток создаёт магнитное поле (Эрстед); направление — правило буравчика."),L("Maydon tokka (F = BIl) va harakatlanuvchi zaryadga (F = qυB) ta’sir qiladi; yo‘nalish — chap qo‘l qoidasi.","Поле действует на ток (F = BIl) и движущийся заряд (F = qυB); направление — правило левой руки."),L("Elektromagnit, rele, dvigatel, o‘lchov asboblari — shu hodisalar asosida.","Электромагнит, реле, двигатель, измерительные приборы — на основе этих явлений.")]}
+],
+sims:[{type:"lorentz",title:L("Tekshiring","Проверьте"),task:L("Protonni B = 0,6 T da uchiring. So‘ng elektronni — kuch yo‘nalishini solishtiring.","Запустите протон при B = 0,6 Тл. Затем электрон — сравните направление силы."),B:.6},
+ {type:"ampere",title:L("Amper kuchi","Сила Ампера"),task:L("I = 2 A, B = 0,5 T, l = 40 cm — F ni hisoblang va tekshiring.","I = 2 А, B = 0,5 Тл, l = 40 см — вычислите F и проверьте."),mode:0,I:2,B:.5,l:40,a:90}],
+problems:[
+ {tag:L("1-masala","Задача 1"),text:L("Proton B = {B} T maydonda {v}·10⁷ m/s tezlikda (tik) harakatlanmoqda. Lorens kuchi?","Протон движется в поле B = {B} Тл со скоростью {v}·10⁷ м/с (⟂). Сила Лоренца?"),
+  v:{B:.6,v:2},rnd:{B:[.1,1,.1],v:[1,5,.5]},calc:function(v){v.F=+(1.6*v.v*v.B).toFixed(2)},given:[["B","{B} T",""],["υ","{v}·10⁷ m/s",""]],find:"F",steps:["F = qυB = 1,6·10⁻¹⁹ · {v}·10⁷ · {B} = {F}·10⁻¹² N"],answer:"F = {F} pN"},
+ {tag:L("2-masala","Задача 2"),text:L("Zarra υ = {v}·10⁷ m/s, B = {B} T, unga {F} pN kuch ta’sir qiladi. Zaryadi nechta elementar zaryadga teng?","Частица: υ = {v}·10⁷ м/с, B = {B} Тл, на неё действует {F} пН. Сколько элементарных зарядов у неё?"),
+  v:{v:3.5,B:.2,n:2},rnd:{v:[1,5,.5],B:[.1,1,.1]},calc:function(v){if(v.n==null)v.n=[1,2,3][Math.floor(Math.random()*3)];v.F=+(1.6*v.n*v.v*v.B).toFixed(3);v.q=+(v.F/(v.v*v.B)).toFixed(2)},given:[["υ","{v}·10⁷ m/s",""],["B","{B} T",""],["F","{F} pN",""]],find:"q",steps:["q = F/(υB) = {q}·10⁻¹⁹ C","q/e = {q}/1,6 = {n}"],answer:"q = {n}e"},
+ {tag:L("Amper","Ампер"),text:L("{cm} cm o‘tkazgichdan {I} A tok o‘tadi, B = {B} T (tik). F = ?","По проводнику {cm} см идёт ток {I} А, B = {B} Тл (⟂). F = ?"),
+  v:{cm:40,I:2,B:.5},rnd:{cm:[10,100,10],I:[1,10,1],B:[.1,1,.1]},calc:function(v){v.F=+(v.B*v.I*v.cm/100).toFixed(3)},given:[["l","{cm} cm",""],["I","{I} A",""],["B","{B} T",""]],find:"F",steps:["F = BIl = {B} · {I} · {cm}/100 = {F} N"],answer:"F = {F} N"},
+ {tag:L("Savol","Вопрос"),text:L("Elektron maydonga kuch chiziqlari bo‘ylab uchib kirdi. Uning harakati qanday bo‘ladi?","Электрон влетел в поле вдоль линий индукции. Каким будет его движение?"),v:{},given:[],find:"?",steps:[L("υ ∥ B bo‘lganda Lorens kuchi nolga teng","При υ ∥ B сила Лоренца равна нулю")],answer:L("to‘g‘ri chiziqli tekis (o‘zgarishsiz)","прямолинейное равномерное (без изменений)")}
+],
+games:[
+ {type:"match",title:L("Formula va kattalik","Формула и величина"),pairs:[["F = BIl",L("Amper kuchi","сила Ампера")],["F = qυB",L("Lorens kuchi","сила Лоренца")],["B = F/(Il)",L("magnit induksiya","магнитная индукция")],[L("parma qoidasi","правило буравчика"),L("tok maydoni yo‘nalishi","направление поля тока")],[L("chap qo‘l qoidasi","правило левой руки"),L("kuch yo‘nalishi","направление силы")]]},
+ {type:"tf",title:L("Rost yoki yolg‘on?","Правда или ложь?"),qs:[[L("Proton va elektronga bir xil sharoitda kuchlar qarama-qarshi yo‘nalgan.","На протон и электрон в одинаковых условиях силы направлены противоположно."),true,""],[L("Magnit maydon tinch turgan zaryadga ta’sir qiladi.","Магнитное поле действует на покоящийся заряд."),false,""]]}
+],
+test:[
+ [L("Magnit maydon tinch zaryadga:","Магнитное поле на покоящийся заряд:"),[L("ta’sir qilmaydi","не действует"),L("ta’sir qiladi","действует"),L("uni tezlashtiradi","ускоряет его"),L("uni aylantiradi","вращает его")],""],
+ [L("F = 3,2 pN, υ = 10⁷ m/s, B = 1 T. q = ?","F = 3,2 пН, υ = 10⁷ м/с, B = 1 Тл. q = ?"),[L("3,2·10⁻¹⁹ C","3,2·10⁻¹⁹ Кл"),L("1,6·10⁻¹⁹ C","1,6·10⁻¹⁹ Кл"),L("3,2·10⁻¹² C","3,2·10⁻¹² Кл"),L("10⁻¹⁹ C","10⁻¹⁹ Кл")],""],
+ [L("Tok maydonining yo‘nalishini aniqlash qoidasi:","Правило направления поля тока:"),[L("parma qoidasi","правило буравчика"),L("chap qo‘l qoidasi","правило левой руки"),L("Lens qoidasi","правило Ленца"),L("Om qonuni","закон Ома")],""],
+ [L("I = 5 A, l = 0,2 m, B = 0,4 T. F = ?","I = 5 А, l = 0,2 м, B = 0,4 Тл. F = ?"),[L("0,4 N","0,4 Н"),L("4 N","4 Н"),L("10 N","10 Н"),L("0,04 N","0,04 Н")],""]
+]});
+})();
