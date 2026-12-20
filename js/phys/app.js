@@ -150,7 +150,7 @@ function nbSlides(t){var D=PH.NB&&PH.NB[t.n],out=[];if(!D)return out;var L=(RU?D
  if(D.f)F=F.concat(RU&&D.fr?D.fr:D.f);
  if(F.length)out.push({k:"nbf",tag:ic("theory")+" "+tr("Daftarga yozing"),h:tr("Asosiy formulalar"),items:F.slice(0,12),nb:1});return out}
 function konSlides(t){var D=PH.KON&&PH.KON[t.n];if(!D)return [];var A=(RU?D.ru:D.uz)||[],G=[],cur=[],len=0;
- A.forEach(function(x,k){var l=x[1].replace(/<[^>]+>/g,"").length+(x[2]?90:0);if(cur.length&&(cur.length>=2||len+l>520)){G.push(cur);cur=[];len=0}cur.push({i:k+1,x:x});len+=l});if(cur.length)G.push(cur);
+ A.forEach(function(x,k){var l=x[1].replace(/<[^>]+>/g,"").length+(x[2]?90:0)+Math.max(0,(x[1].match(/<p>/g)||[]).length-1)*60;if(cur.length&&(cur.length>=2||len+l>520)){G.push(cur);cur=[];len=0}cur.push({i:k+1,x:x});len+=l});if(cur.length)G.push(cur);
  return G.map(function(g,k){return {k:"kon",tag:ic("edit")+" "+tr("Konspekt")+" · "+(k+1)+"/"+G.length,h:k?"":tr("Konspekt: daftarga yozing"),items:g,nb:1}})}
 function secTheory(t,b){var S=(t.theory||[]).concat(konSlides(t),nbSlides(t)),i=0;
  b.innerHTML='<div class="slides">'+S.map(function(s,k){return '<article class="slide'+(s.svg?" with-art":"")+'" data-k="'+k+'"><div class="sl-z">'+block(s)+'</div></article>'}).join("")+'</div><div class="sl-nav"><button class="pbtn ghost icon" id="slP" aria-label="'+tr("Oldingi")+'">'+ic("back")+'</button><span id="slN"></span><button class="pbtn icon" id="slX" aria-label="'+tr("Keyingi")+'">'+ic("next")+'</button></div>';
