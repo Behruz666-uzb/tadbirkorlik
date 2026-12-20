@@ -157,4 +157,24 @@ F.safe=function(host,fd){var R=PL.ru;
  S[0].sfx=function(){U.tone(120,.4,"sawtooth",0,.08)};
  return F._player(host,S,fd,"safe")};
 
+
+/* =========================================================
+   RIZOGRAF (ikki rangli bosma): Faradey va elektroliz (T42)
+   ========================================================= */
+var RP="#ff48b0",RB="#0078bf",RY="#ffe800";
+function riso(inner,title){return '<svg class="rzS" '+VB+'><defs><filter id="rzg"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7" result="n"/><feColorMatrix in="n" type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 .18"/></feComponentTransfer><feComposite in2="SourceGraphic" operator="in"/></filter>'+
+ '<style>.rzS .rt{font-family:"Exo 2",Impact,sans-serif;font-weight:900;letter-spacing:.04em}.rzS .mu{mix-blend-mode:multiply}.rzS .fi{animation:rzfi .9s ease both}.rzS .d1{animation-delay:.7s}.rzS .d2{animation-delay:1.5s}.rzS .d3{animation-delay:2.3s}@keyframes rzfi{from{opacity:0;transform:translate(14px,-10px)}}@keyframes rzup{from{transform:translateY(0)}to{transform:translateY(-300px)}}@keyframes rzdn{from{transform:translateX(0)}to{transform:translateX(-260px)}}</style></defs>'+
+ '<rect width="1600" height="900" fill="#f6f1e7"/><g class="mu">'+inner+'</g>'+(title?'<g class="fi"><rect x="60" y="50" width="'+(70+title.length*31)+'" height="92" fill="'+RB+'" class="mu"/><text x="96" y="114" class="rt" font-size="54" fill="#f6f1e7">'+title+'</text></g>':'')+'<rect width="1600" height="900" filter="url(#rzg)"/></svg>'}
+function rzman(x,y){return '<g><circle cx="'+x+'" cy="'+y+'" r="70" fill="'+RP+'" class="mu"/><rect x="'+(x-90)+'" y="'+(y+60)+'" width="180" height="300" rx="60" fill="'+RB+'" class="mu"/><path d="M'+(x-70)+' '+(y-30)+'Q'+x+' '+(y-110)+' '+(x+70)+' '+(y-30)+'" fill="'+RB+'" class="mu"/><rect x="'+(x-20)+'" y="'+(y+70)+'" width="40" height="90" fill="'+RY+'" class="mu"/></g>'}
+function vat(x,y,col,dep){return '<g><path d="M'+(x-170)+' '+(y-150)+'V'+(y+120)+'H'+(x+170)+'V'+(y-150)+'" fill="'+RB+'" fill-opacity=".18" stroke="'+RB+'" stroke-width="10" class="mu"/><rect x="'+(x-120)+'" y="'+(y-200)+'" width="30" height="300" fill="'+(dep?col:"#888")+'" class="mu"/><rect x="'+(x+90)+'" y="'+(y-200)+'" width="30" height="300" fill="#888" class="mu"/><path d="M'+(x-105)+' '+(y-200)+'V'+(y-260)+'H'+(x+105)+'V'+(y-200)+'" fill="none" stroke="'+RP+'" stroke-width="8"/></g>'}
+F.faraday=function(host,fd){var R=PL.ru;
+ var S=[
+  {svg:riso(rzman(400,300)+'<g class="fi d1"><circle cx="1050" cy="420" r="220" fill="'+RY+'" class="mu"/><text x="1050" y="470" text-anchor="middle" class="rt" font-size="150" fill="'+RP+'">1833</text></g>',R?"Майкл Фарадей":"Maykl Faradey")},
+  {svg:riso(vat(800,500,"#c2410c",false)+'<g>'+[0,1,2,3,4].map(function(i){return '<g style="animation:rzdn 2.4s '+(i*.45)+'s linear infinite"><circle cx="'+(900+i*10)+'" cy="'+(420+i*30)+'" r="20" fill="'+RP+'" class="mu"/><text x="'+(900+i*10)+'" y="'+(428+i*30)+'" text-anchor="middle" class="rt" font-size="20" fill="#f6f1e7">+</text></g>'}).join("")+'</g><g class="fi d2"><text x="1080" y="300" class="rt" font-size="54" fill="'+RB+'">Cu²⁺ → '+(R?"катод":"katod")+'</text></g>',R?"Ионы идут к электродам":"Ionlar elektrodlarga boradi")},
+  {svg:riso(vat(800,500,"#c2410c",true)+'<g class="fi d1"><rect x="1050" y="250" width="440" height="200" fill="'+RY+'" class="mu"/><text x="1270" y="370" text-anchor="middle" class="rt" font-size="90" fill="'+RP+'">m = kq</text></g>',R?"Первый закон":"Birinchi qonun")},
+  {svg:riso([0,1,2].map(function(i){var x=330+i*470;return vat(x,560,["#e0f2fe","#c2410c","#cbd5e1"][i],true)+'<text x="'+x+'" y="760" text-anchor="middle" class="rt" font-size="44" fill="'+RB+'">'+["H₂","Cu","Ag"][i]+'</text>'}).join("")+'<g class="fi d2"><text x="800" y="230" text-anchor="middle" class="rt" font-size="70" fill="'+RP+'">k = A / (F·Z)</text></g>',R?"Второй закон":"Ikkinchi qonun")},
+  {svg:riso('<g class="fi"><circle cx="560" cy="430" r="200" fill="#d4d4d4" class="mu"/><circle cx="560" cy="430" r="160" fill="'+RY+'" class="mu"/><text x="560" y="455" text-anchor="middle" class="rt" font-size="60" fill="'+RB+'">Au</text></g><g class="fi d1"><rect x="900" y="250" width="420" height="320" rx="30" fill="#c0c0c0" class="mu"/><path d="M920 300H1300" stroke="'+RP+'" stroke-width="14"/></g><g class="fi d2"><text x="1110" y="660" text-anchor="middle" class="rt" font-size="44" fill="'+RB+'">'+(R?"позолота, никель, медь":"zarhal, nikel, mis")+'</text></g>',R?"Электролиз сегодня":"Bugun elektroliz")}
+ ];
+ return F._player(host,S,fd,"faraday")};
+
 })();
