@@ -21,7 +21,7 @@ function loadScript(src){return new Promise(function(res,rej){var s=document.cre
 function topic(n){return (RU&&PH.topics.ru[n])||PH.topics.uz[n]||PH.topics.ru[n]||null}
 function loadTopic(n){if(topic(n))return Promise.resolve(topic(n));if(loading[n])return loading[n];
  var f=COURSE.dir+"/t"+U.pad(n)+".js",fr=COURSE.dir+"/ru/t"+U.pad(n)+".js";
- loading[n]=loadScript(f).then(function(){return RU&&!PH.topics.ru[n]?loadScript(fr).catch(function(){}):null}).then(function(){return topic(n)}).catch(function(e){loading[n]=null;throw e});
+ loading[n]=Promise.all([loadScript(f),loadScript(COURSE.dir+"/k"+U.pad(n)+".js").catch(function(){})]).then(function(){return RU&&!PH.topics.ru[n]?loadScript(fr).catch(function(){}):null}).then(function(){return topic(n)}).catch(function(e){loading[n]=null;throw e});
  return loading[n]}
 function ready(n){return COURSE.ready.indexOf(n)>=0}
 function kindOf(n){return COURSE.kinds.charAt(n-1)||"n"}
@@ -60,14 +60,33 @@ function markSeen(n){var s=seenList();if(s.indexOf(n)<0){s.push(n);U.store("ph-s
 
 /* ---------- tepa panel ---------- */
 function topbar(t,secs,cur){var el=$("#ptop");
- if(!t){el.className="ptop lib-top";el.innerHTML='<div class="pt-brand">'+ic("atom")+'<b>'+tr("Fizika")+'</b><span>'+tr("Interaktiv darslik")+'</span></div>';return}
+ if(!t){el.className="ptop lib-top";el.innerHTML='<div class="pt-brand">'+ic("atom")+'<b>'+tr("Fizika")+'</b><span>'+tr("Interaktiv darslik")+'</span></div>';dock(null);return}
  var ch=chOf(t.n),k=kindOf(t.n);
  el.className="ptop";el.style.setProperty("--c",ch.c);
- el.innerHTML='<button class="pbtn ghost icon" id="toLib" aria-label="'+tr("Kutubxona")+'">'+ic("back")+'</button><div class="pt-t"><small>'+ic(KIND[k].ic)+tr("Mavzu")+' '+t.n+' · '+tr(KIND[k].t)+'</small><b>'+esc(t.title)+'</b></div>'+
-  '<nav class="pt-secs" role="tablist">'+secs.map(function(s){return '<button role="tab" class="'+(s.id===cur?"on":"")+'" data-sec="'+s.id+'" aria-selected="'+(s.id===cur)+'">'+ic(s.ic)+'<span>'+tr(s.t)+'</span></button>'}).join("")+'</nav>';
- $("#toLib").onclick=function(){nav("")};
- $$("[data-sec]",el).forEach(function(b){b.onclick=function(){nav("t"+U.pad(t.n)+"-"+b.dataset.sec)}});
- var on=$(".pt-secs .on",el);if(on)try{on.scrollIntoView({block:"nearest",inline:"center"})}catch(e){}}
+ el.innerHTML='<button class="pbtn ghost icon" id="toLib" aria-label="'+tr("Kutubxona")+'">'+ic("back")+'</button><div class="pt-t"><small>'+ic(KIND[k].ic)+tr("Mavzu")+' '+t.n+' · '+tr(KIND[k].t)+'</small><b>'+esc(t.title)+'</b></div>';
+ $("#toLib").onclick=function(){nav("")};dock(t,secs,cur)}
+/* ----- Pastki dok va bo‘limlar varag‘i (iqtisod darsligidagidek) ----- */
+function dock(t,secs,cur){var d=$("#pdock");if(!t){d.hidden=true;sheetP(false);return}
+ var ids=secs.map(function(s){return s.id}),i=ids.indexOf(cur),S=secs[i],tk="t"+U.pad(t.n)+"-",ch=chOf(t.n);d.hidden=false;d.style.setProperty("--c",ch.c);
+ d.innerHTML='<button class="dk-menu" id="dkMenu" aria-label="'+tr("Menyu")+'"><span class="burger"><i></i><i></i><i></i></span></button>'+
+  '<button class="dk-arrow" id="dkPrev" aria-label="'+tr("Oldingi")+'"'+(i>0?'':' disabled')+'>'+ic("back")+'</button>'+
+  '<button class="dk-cur" id="dkCur"><span class="dk-ic">'+ic(S.ic)+'</span><span class="dk-tx"><small>'+tr("Mavzu")+' '+t.n+' · '+(i+1)+'/'+secs.length+'</small><b>'+tr(S.t)+'</b></span></button>'+
+  '<button class="dk-arrow" id="dkNext" aria-label="'+tr("Keyingi")+'">'+ic("next")+'</button>';
+ $("#dkPrev").onclick=function(){if(i>0)nav(tk+secs[i-1].id)};
+ $("#dkNext").onclick=function(){if(i<secs.length-1)nav(tk+secs[i+1].id);else{var nx=nextReady(t.n);nav(nx?"t"+U.pad(nx):"")}};
+ var open=function(){fillSheet(t,secs,cur);sheetP(true)};$("#dkMenu").onclick=function(){sheetP($("#psheet").hidden);if(!$("#psheet").hidden)fillSheet(t,secs,cur)};$("#dkCur").onclick=open}
+function nextReady(n){for(var k=n+1;k<=COURSE.titles.uz.length;k++)if(ready(k))return k;return 0}
+function prevReady(n){for(var k=n-1;k>=1;k--)if(ready(k))return k;return 0}
+function sheetP(v){var sh=$("#psheet");sh.hidden=!v;$("#pdock").classList.toggle("sheet-open",v)}
+function fillSheet(t,secs,cur){var sh=$("#psheet"),ch=chOf(t.n),pv=prevReady(t.n),nx=nextReady(t.n);
+ sh.innerHTML='<div class="sheet" style="--c:'+ch.c+'"><div class="sheet-h"><div><small>'+tr("Mavzu")+' '+t.n+'</small><b>'+esc(t.title)+'</b></div><button class="pbtn ghost icon" id="shX" aria-label="'+tr("Yopish")+'">'+ic("close")+'</button></div><div class="sheet-grid">'+
+  secs.map(function(s,k){return '<button class="sg'+(s.id===cur?" on":"")+'" data-go="t'+U.pad(t.n)+'-'+s.id+'" style="animation-delay:'+(k*.03)+'s"><span class="ic">'+ic(s.ic)+'</span><span class="t"><small>'+(k+1)+'-'+tr("qism")+'</small><b>'+tr(s.t)+'</b></span></button>'}).join("")+
+  (pv?'<button class="sg alt" data-go="t'+U.pad(pv)+'"><span class="ic">'+ic("back")+'</span><span class="t"><small>'+tr("Oldingi mavzu")+'</small><b>'+esc(titleOf(pv))+'</b></span></button>':'')+
+  (nx?'<button class="sg alt" data-go="t'+U.pad(nx)+'"><span class="ic">'+ic("next")+'</span><span class="t"><small>'+tr("Keyingi mavzu")+'</small><b>'+esc(titleOf(nx))+'</b></span></button>':'')+
+  '<button class="sg alt" data-go=""><span class="ic">'+ic("lib")+'</span><span class="t"><small>'+tr("Barcha mavzular")+'</small><b>'+tr("Kutubxona")+'</b></span></button></div></div>';
+ $$("[data-go]",sh).forEach(function(b){b.onclick=function(){sheetP(false);nav(b.dataset.go)}});$("#shX").onclick=function(){sheetP(false)};
+ sh.onclick=function(e){if(e.target===sh)sheetP(false)}}
+
 
 /* =========================================================
    MAVZU (DARS)
@@ -86,7 +105,7 @@ function secsOf(t){return SECDEF.filter(function(s){return s.has(t)})}
 function renderLesson(n,sec){var m=$("#pmain");m.innerHTML='<div class="lesson-load"><div class="spin"></div></div>';
  loadTopic(n).then(function(t){if(!t)throw 0;var secs=secsOf(t);if(!secs.some(function(s){return s.id===sec}))sec=secs[0].id;
   topbar(t,secs,sec);markSeen(n);document.title=t.title+" · "+tr("Fizika");
-  var ch=chOf(n);m.innerHTML='<section class="lesson" style="--c:'+ch.c+'"><div class="sec sec-'+sec+'" id="sec"></div><div class="lnav">'+navBtns(t,secs,sec)+'</div></section>';
+  var ch=chOf(n);m.innerHTML='<section class="lesson" style="--c:'+ch.c+'"><div class="sec sec-'+sec+'" id="sec"></div></section>';
   var b=$("#sec");({intro:secIntro,theory:secTheory,sim:secSim,film:secFilm,video:secVideo,problems:secProblems,games:secGames,test:secTest})[sec](t,b);
   $$("[data-go]",m).forEach(function(x){x.onclick=function(){nav(x.dataset.go)}})})
  .catch(function(){m.innerHTML='<div class="perr">'+ic("close","big")+'<h3>'+tr("Mavzuni yuklab bo‘lmadi")+'</h3><p>'+tr("Internetni tekshirib, qayta urining.")+'</p><button class="pbtn" onclick="location.reload()">'+tr("Qayta")+'</button></div>'})}
@@ -113,6 +132,7 @@ function block(s){var h='<div class="sl-in">'+(s.tag?'<div class="tag">'+s.tag+'
  case "list":h+='<ul class="blist">'+s.items.map(function(x){return '<li>'+x+'</li>'}).join("")+'</ul>'+(s.p?'<p>'+s.p+'</p>':'');break;
  case "fact":h+='<div class="fact">'+ic("bulb")+'<div>'+s.p+'</div></div>';break;
  case "nb":h+='<div class="nb-list">'+s.items.map(function(x){var k=nbKind(x.t);return '<div class="nb-card nb-'+k+'"><span class="nb-num">'+x.i+'</span><div><span class="nb-tag">'+tr(NBK[k])+'</span><p>'+x.t+'</p></div></div>'}).join("")+'</div>';break;
+ case "kon":h+='<div class="kon">'+s.items.map(function(it){var x=it.x;return '<div class="kon-s"><h3><span>'+it.i+'</span>'+x[0]+'</h3><div class="kon-p">'+x[1]+'</div>'+(x[2]?'<div class="kon-f fx">'+x[2]+'</div>':'')+'</div>'}).join("")+'</div>';break;
  case "nbf":h+='<div class="nb-fx">'+s.items.map(function(f){return '<div class="fx">'+f+'</div>'}).join("")+'</div>';break;
  case "reveal":h+='<div class="rv">'+s.items.map(function(x,i){return '<button class="rv-q" data-rv="'+i+'"><span>'+x[0]+'</span><em hidden>'+x[1]+'</em></button>'}).join("")+'</div>';break;
  default:h+=(s.p?'<p>'+s.p+'</p>':'');}
@@ -127,7 +147,10 @@ function nbSlides(t){var D=PH.NB&&PH.NB[t.n],out=[];if(!D)return out;var L=(RU?D
  var F=[];(t.theory||[]).forEach(function(b){if(b.k==="formula"&&b.f)F.push(b.f);if(b.k==="cases"&&(isP(t)||/Eslatma|Памятка/.test(b.tag||"")))b.items.forEach(function(c){F.push(c[1])})});
  if(D.f)F=F.concat(RU&&D.fr?D.fr:D.f);
  if(F.length)out.push({k:"nbf",tag:ic("theory")+" "+tr("Daftarga yozing"),h:tr("Asosiy formulalar"),items:F.slice(0,12),nb:1});return out}
-function secTheory(t,b){var S=(t.theory||[]).concat(nbSlides(t)),i=0;
+function konSlides(t){var D=PH.KON&&PH.KON[t.n];if(!D)return [];var A=(RU?D.ru:D.uz)||[],G=[],cur=[],len=0;
+ A.forEach(function(x,k){var l=x[1].replace(/<[^>]+>/g,"").length+(x[2]?60:0);if(cur.length&&(cur.length>=2||len+l>650)){G.push(cur);cur=[];len=0}cur.push({i:k+1,x:x});len+=l});if(cur.length)G.push(cur);
+ return G.map(function(g,k){return {k:"kon",tag:ic("edit")+" "+tr("Konspekt")+" · "+(k+1)+"/"+G.length,h:k?"":tr("Konspekt: daftarga yozing"),items:g,nb:1}})}
+function secTheory(t,b){var S=(t.theory||[]).concat(konSlides(t),nbSlides(t)),i=0;
  b.innerHTML='<div class="slides">'+S.map(function(s,k){return '<article class="slide'+(s.svg?" with-art":"")+'" data-k="'+k+'">'+block(s)+'</article>'}).join("")+'</div><div class="sl-nav"><button class="pbtn ghost icon" id="slP" aria-label="'+tr("Oldingi")+'">'+ic("back")+'</button><span id="slN"></span><button class="pbtn icon" id="slX" aria-label="'+tr("Keyingi")+'">'+ic("next")+'</button></div>';
  function show(k){i=Math.max(0,Math.min(S.length-1,k));$$(".slide",b).forEach(function(s,j){s.classList.toggle("on",j===i);s.classList.toggle("past",j<i)});$("#slN").innerHTML='<b>'+(i+1)+'</b> / '+S.length;$("#slP").disabled=i===0;$("#slX").disabled=i===S.length-1}
  $("#slP").onclick=function(){show(i-1)};$("#slX").onclick=function(){show(i+1)};
@@ -221,14 +244,34 @@ window.addEventListener("hashchange",route);
    ASBOBLAR (o‘ng panel)
    ========================================================= */
 var TM={left:180,total:180,run:false,iv:null};
-function tools(){var el=$("#ptools");el.hidden=false;
+function tools(){var el=$("#ptools");el.hidden=false;el.className="ptools pfab";
  var T=[["lib","lib","Kutubxona"],["timer","timer","Taymer"],["dice","dice","Kim javob beradi?"],["teams","teams","Jamoalar"],["sound",U.muted()?"mute":"sound","Ovoz"],["full","full","To‘liq ekran"],["lang",null,"Til"],["theme","theme","Rang"]];
  if(!PH.user.demo)T.push(["out","out","Chiqish"]);
- el.innerHTML=T.map(function(x){return '<button class="tl" data-tl="'+x[0]+'" aria-label="'+tr(x[2])+'" title="'+tr(x[2])+'">'+(x[1]?ic(x[1]):'<span class="tl-lang">'+(RU?"UZ":"RU")+'</span>')+'<span class="tl-l">'+tr(x[2])+'</span></button>'}).join("")+'<div class="tl-timer" id="miniT" hidden></div>';
- $$("[data-tl]",el).forEach(function(b){b.onclick=function(){({lib:function(){nav("")},timer:timer,dice:dice,teams:teamsM,sound:function(){U.muted(!U.muted());b.innerHTML=ic(U.muted()?"mute":"sound")+'<span class="tl-l">'+tr("Ovoz")+'</span>'},
+ el.innerHTML='<div class="fab-ring" aria-hidden="true"></div>'+T.map(function(x,k){return '<button class="fab-it" data-tl="'+x[0]+'" style="--i:'+k+'" aria-label="'+tr(x[2])+'">'+(x[1]?ic(x[1]):'<span class="tl-lang">'+(RU?"UZ":"RU")+'</span>')+'<span class="fab-l">'+tr(x[2])+'</span></button>'}).join("")+
+  '<button class="fab-ball" id="fabBall" aria-label="'+tr("Asboblar")+'">'+ic("plus")+'<span class="tl-timer" id="miniT" hidden></span></button>';
+ $$("[data-tl]",el).forEach(function(b){b.onclick=function(){({lib:function(){nav("")},timer:timer,dice:dice,teams:teamsM,sound:function(){U.muted(!U.muted());b.innerHTML=ic(U.muted()?"mute":"sound")+'<span class="fab-l">'+tr("Ovoz")+'</span>'},
   full:function(){try{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen()}catch(e){}},
   lang:function(){PL.setLang(RU?"uz":"ru")},theme:function(){var c=document.documentElement.getAttribute("data-theme")==="light"?"dark":"light";document.documentElement.setAttribute("data-theme",c);U.store("ph-theme",c)},
-  out:function(){U.store("tb-token",null);location.href="index.html"}})[b.dataset.tl]()}})}
+  out:function(){U.store("tb-token",null);location.href="index.html"}})[b.dataset.tl]();setTimeout(function(){fabOpen(false)},120)}});
+ setupFab()}
+var fabOpen=function(){};
+function setupFab(){var fab=$("#ptools"),ball=$("#fabBall"),rem=parseFloat(getComputedStyle(document.documentElement).fontSize)||16,pos=null;
+ try{pos=JSON.parse(localStorage.getItem("ph-fab")||"null")}catch(e){}
+ function items(){return $$(".fab-it",fab)}
+ function clamp(){var m=2.6*rem,W=innerWidth,H=innerHeight;if(!pos)pos={x:W-3.2*rem,y:H*.55};pos.x=Math.max(m,Math.min(W-m,pos.x));pos.y=Math.max(m,Math.min(H-m,pos.y));fab.style.left=pos.x+"px";fab.style.top=pos.y+"px"}
+ function layout(){rem=parseFloat(getComputedStyle(document.documentElement).fontSize)||16;var its=items(),W=innerWidth,H=innerHeight,n=its.length,edge=Math.min(pos.x,W-pos.x,pos.y,H-pos.y),full=edge>9*rem,a0=Math.atan2(H/2-pos.y,W/2-pos.x),span=full?Math.PI*2:Math.PI*.95,R=full?Math.max(6.2*rem,n*3.9*rem/(Math.PI*2)):Math.max(8*rem,(n-1)*3.9*rem/(Math.PI*.95));
+  if(!full){var nX=Math.min(pos.x,W-pos.x),nY=Math.min(pos.y,H-pos.y);if(nX<nY)a0=pos.x<W/2?0:Math.PI;else a0=pos.y<H/2?Math.PI/2:-Math.PI/2;if(nX<9*rem&&nY<9*rem){a0=Math.atan2(pos.y<H/2?1:-1,pos.x<W/2?1:-1);span=Math.PI*.7;R=Math.max(10*rem,(n-1)*3.9*rem/(Math.PI*.7))}}
+  its.forEach(function(it,k){var a=full?(-Math.PI/2+k*span/n):(a0-span/2+k*span/(n-1)),cx=Math.cos(a),cy=Math.sin(a);it.style.setProperty("--tx",(R*cx).toFixed(1)+"px");it.style.setProperty("--ty",(R*cy).toFixed(1)+"px");
+   var l=$(".fab-l",it);l.style.setProperty("--lx",(cx*(2.7*rem)+cx*Math.abs(cx)*1.6*rem).toFixed(1)+"px");l.style.setProperty("--ly",(cy*2.6*rem).toFixed(1)+"px")});
+  fab.style.setProperty("--rd",(2*R+4.6*rem)+"px")}
+ function open(v){if(v)layout();fab.classList.toggle("open",v)}fabOpen=open;
+ clamp();layout();
+ var st=null;ball.addEventListener("pointerdown",function(e){st={x:e.clientX,y:e.clientY,px:pos.x,py:pos.y,drag:false};try{ball.setPointerCapture(e.pointerId)}catch(x){}});
+ ball.addEventListener("pointermove",function(e){if(!st)return;var dx=e.clientX-st.x,dy=e.clientY-st.y;if(!st.drag&&Math.abs(dx)+Math.abs(dy)>8){st.drag=true;open(false)}if(st.drag){pos.x=st.px+dx;pos.y=st.py+dy;clamp()}});
+ ball.addEventListener("pointerup",function(){if(!st)return;if(st.drag){U.store("ph-fab",JSON.stringify(pos))}else{open(!fab.classList.contains("open"));U.tick()}st=null});
+ document.addEventListener("pointerdown",function(e){if(fab.classList.contains("open")&&!fab.contains(e.target))open(false)});
+ document.addEventListener("keydown",function(e){if(e.key==="Escape")open(false)});
+ addEventListener("resize",function(){clamp();layout()})}
 function tmFmt(s){return U.pad(Math.floor(s/60))+":"+U.pad(s%60)}
 function tmTick(){if(!TM.run)return;TM.left--;if(TM.left<=5&&TM.left>0)U.tick();if(TM.left<=0){TM.left=0;TM.run=false;clearInterval(TM.iv);U.win();U.toast(tr("Vaqt tugadi!"))}tmUI()}
 function tmUI(){var d=$("#tmD");if(d){d.textContent=tmFmt(TM.left);d.classList.toggle("low",TM.run&&TM.left<=10);$("#tmGo").innerHTML=ic(TM.run?"pause":"play")+tr(TM.run?"Pauza":"Start");var r=$("#tmR");if(r)r.style.setProperty("--p",TM.total?TM.left/TM.total:0)}
