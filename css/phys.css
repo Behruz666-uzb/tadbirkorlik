@@ -355,3 +355,14 @@ input[type=range]::-moz-range-thumb{width:1.4rem;height:1.4rem;border-radius:50%
 .fx-slot.ok{border-style:solid;border-color:var(--green);color:var(--green)}.fx-slot.bad{border-style:solid;border-color:var(--red);color:var(--red)}
 .fx-opts{display:flex;flex-wrap:wrap;gap:.8rem;justify-content:center}.fx-opts .card{font:italic 700 1.5rem var(--f-x);min-width:8rem}
 .tbl{width:100%;border-collapse:collapse;font:600 .85rem var(--f-m)}.tbl th,.tbl td{padding:.35rem .3rem;border-bottom:1px solid var(--line);text-align:center}.tbl th{color:var(--muted)}
+/* ---- Daftarga yozing (kitobdagi asosiy qoidalar) ---- */
+.nb-list{display:grid;gap:1rem;margin-top:.6rem}
+.nb-card{display:grid;grid-template-columns:auto 1fr;gap:1rem;align-items:start;padding:1.1rem 1.3rem;border-radius:18px;background:color-mix(in srgb,var(--c) 10%,var(--panel2));border:1px solid var(--line2);border-left:6px solid var(--c)}
+.nb-card p{margin:.25rem 0 0;font:600 clamp(1.15rem,1.7vw,1.5rem)/1.5 var(--f-h);color:var(--text)}
+.nb-num{display:grid;place-items:center;width:2.4rem;height:2.4rem;border-radius:50%;background:var(--c);color:#0b1020;font:800 1.15rem var(--f-m)}
+.nb-tag{display:inline-block;font:800 .72rem var(--f-m);letter-spacing:.08em;text-transform:uppercase;padding:.2rem .6rem;border-radius:99px;background:color-mix(in srgb,var(--c) 22%,transparent);color:var(--c)}
+.nb-law{border-left-color:var(--gold,#fbbf24)}.nb-law .nb-num{background:var(--gold,#fbbf24)}.nb-law .nb-tag{color:var(--gold,#fbbf24);background:color-mix(in srgb,var(--gold,#fbbf24) 20%,transparent)}
+.nb-fx{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:.8rem;margin-top:.8rem}
+.nb-fx .fx{white-space:normal;overflow-wrap:anywhere;font-size:clamp(1.15rem,1.7vw,1.5rem);padding:1rem 1.2rem;border-radius:16px;background:var(--panel2);border:1px solid var(--line2);text-align:center}
+.nb-jump{margin-left:auto}
+@media (max-width:640px){.nb-jump span{display:none}}
