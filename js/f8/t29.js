@@ -1,0 +1,32 @@
+/* Fizika 8 · 29-mavzu: Masalalar yechish (kondensatorlar) (darslik, 84–87-betlar) · ikki tilli */
+(function(){
+PH.add({bi:1,n:29,page:84,title:L("Masalalar yechish","Решение задач"),video:L("https://youtu.be/-CBgOnlAHe8","https://youtu.be/Z0iPDPi4P2s"),
+hook:{q:L("Ikkita bir xil kondensatorni avval parallel, keyin ketma-ket ulasak, umumiy sig‘imlar necha marta farq qiladi?","Если два одинаковых конденсатора соединить сначала параллельно, затем последовательно, во сколько раз будут отличаться общие ёмкости?"),
+ a:L("Parallel: 2C₀; ketma-ket: C₀/2. Farqi <b>4 marta</b>. n ta bir xil uchun farq n² marta!","Параллельно: 2C₀; последовательно: C₀/2. Разница <b>в 4 раза</b>. Для n одинаковых — в n² раз!")},
+goals:[L("C = q/U va C = ε₀εS/d formulalarini qo‘llash","Применять формулы C = q/U и C = ε₀εS/d"),L("Kondensatorlar batareyasini hisoblash","Рассчитывать батареи конденсаторов"),L("Birliklar bilan to‘g‘ri ishlash (μF, nF, pF, cm², mm)","Правильно работать с единицами (мкФ, нФ, пФ, см², мм)")],
+theory:[
+ {k:"cases",tag:L("Eslatma","Памятка"),h:L("Formulalar","Формулы"),items:[[L("Sig‘im","Ёмкость"),"C = q/U",""],[L("Yassi kondensator","Плоский конденсатор"),"C = ε₀εS/d",""],[L("Parallel","Параллельно"),"C = C₁ + C₂ + …;  U = const;  q = Σqₖ",""],[L("Ketma-ket","Последовательно"),"1/C = Σ1/Cₖ;  q = const;  U = ΣUₖ",""],[L("Ikki ketma-ket","Два последовательно"),"C = C₁C₂/(C₁+C₂)",""]],p:L("ε₀ = 8,85·10⁻¹² F/m; 1 cm² = 10⁻⁴ m²; 1 mm = 10⁻³ m.","ε₀ = 8,85·10⁻¹² Ф/м; 1 см² = 10⁻⁴ м²; 1 мм = 10⁻³ м.")},
+ {k:"reveal",tag:L("Namunalar","Образцы"),items:[[L("1. Havo kondensatori: S = 40 cm², d = 8 mm. C = ?","1. Воздушный конденсатор: S = 40 см², d = 8 мм. C = ?"),L("C = 8,85·10⁻¹²·1·40·10⁻⁴/(8·10⁻³) ≈ <b>4,4 pF</b>.","C = 8,85·10⁻¹²·1·40·10⁻⁴/(8·10⁻³) ≈ <b>4,4 пФ</b>.")],[L("2. Dielektrik ε = 2,1 bilan to‘ldirildi. Sig‘im?","2. Заполнили диэлектриком ε = 2,1. Ёмкость?"),L("C ~ ε — sig‘im <b>2,1 marta ortadi</b>.","C ~ ε — ёмкость <b>увеличится в 2,1 раза</b>.")],[L("3. 2 μF va 3 μF parallel, ularga 5 μF ketma-ket, U = 20 V. q = ?","3. 2 мкФ и 3 мкФ параллельно, к ним последовательно 5 мкФ, U = 20 В. q = ?"),L("C₁₂ = 5 μF; C = 5·5/10 = 2,5 μF; q = 2,5·20 = <b>50 μC</b>; har bir qismda U = 10 V.","C₁₂ = 5 мкФ; C = 5·5/10 = 2,5 мкФ; q = 2,5·20 = <b>50 мкКл</b>; на каждой части U = 10 В.")]]}
+],
+sims:[{type:"caps",title:L("Tekshirib ko‘ring","Проверьте себя"),task:L("Ketma-ket rejimda C₁ = 5, C₂ = 5, C₃ = 20 μF va U = 20 V qo‘ying. Umumiy sig‘im va zaryadni avval daftarda hisoblang, so‘ng solishtiring.","В режиме «последовательно» поставьте C₁ = 5, C₂ = 5, C₃ = 20 мкФ и U = 20 В. Сначала вычислите в тетради общую ёмкость и заряд, затем сравните."),mode:1,C1:5,C2:5,C3:20,U:20}],
+problems:[
+ {tag:L("Hisob","Расчёт"),text:L("Yuzasi {S} cm² havo kondensatori qoplamalari orasi {d} mm. Sig‘imi?","Площадь обкладок воздушного конденсатора {S} см², расстояние {d} мм. Ёмкость?"),
+  v:{S:40,d:8},rnd:{S:[10,200,10],d:[1,10,1]},calc:function(v){v.C=+(8.85*v.S/v.d/10).toFixed(2)},given:[["S","{S} cm²",""],["d","{d} mm",""],["ε","1",""]],find:"C",steps:["C = ε₀εS/d = 8,85·10⁻¹² · {S}·10⁻⁴ / ({d}·10⁻³) = {C} pF"],answer:"C = {C} pF"},
+ {tag:L("Hisob","Расчёт"),text:L("Sig‘imi {C} nF kondensatorga {U} V berildi. Zaryad?","На конденсатор {C} нФ подано {U} В. Заряд?"),
+  v:{C:40,U:30},rnd:{C:[5,100,5],U:[6,60,6]},calc:function(v){v.q=v.C*v.U},given:[["C","{C} nF",""],["U","{U} V",""]],find:"q",steps:["q = CU = {C} · {U} = {q} nC"],answer:"q = {q} nC"},
+ {tag:L("Aralash","Смешанно"),text:L("{a} μF va {b} μF parallel ulangan, ularga {c} μF ketma-ket ulangan. U = {U} V. Umumiy sig‘im va zaryad?","{a} и {b} мкФ параллельно, к ним последовательно {c} мкФ. U = {U} В. Общая ёмкость и заряд?"),
+  v:{a:2,b:3,c:5,U:20},rnd:{a:[1,10,1],b:[1,10,1],c:[1,10,1],U:[10,60,10]},calc:function(v){v.C12=v.a+v.b;v.C=+(v.C12*v.c/(v.C12+v.c)).toFixed(3);v.q=+(v.C*v.U).toFixed(2)},given:[["C₁","{a} μF",""],["C₂","{b} μF",""],["C₃","{c} μF",""],["U","{U} V",""]],find:"C, q",steps:["C₁₂ = C₁ + C₂ = {C12} μF","C = C₁₂C₃/(C₁₂+C₃) = {C} μF","q = CU = {q} μC"],answer:"C = {C} μF; q = {q} μC"},
+ {tag:L("Hisob","Расчёт"),text:L("Ketma-ket ulangan ikki kondensator: C₁ = {a} μF, C₂ = {b} μF. Birinchisidagi kuchlanish {U1} V. Ikkinchisidagi kuchlanish va umumiy kuchlanish?","Два последовательных конденсатора: C₁ = {a} мкФ, C₂ = {b} мкФ. Напряжение на первом {U1} В. Напряжение на втором и общее?"),
+  v:{a:4,b:2,U1:5},rnd:{a:[1,10,1],b:[1,10,1],U1:[2,20,1]},calc:function(v){v.q=v.a*v.U1;v.U2=+(v.q/v.b).toFixed(2);v.U=+(v.U1+v.U2).toFixed(2)},given:[["C₁","{a} μF",""],["C₂","{b} μF",""],["U₁","{U1} V",""]],find:"U₂, U",steps:["q = C₁U₁ = {q} μC (q₁ = q₂)","U₂ = q/C₂ = {U2} V","U = U₁ + U₂ = {U} V"],answer:"U₂ = {U2} V; U = {U} V"}
+],
+games:[
+ {type:"updown",title:L("Nima bo‘ladi?","Что будет?"),qs:[[L("Batareyaga parallel yana bitta kondensator qo‘shildi — C…","Параллельно добавили конденсатор — C…"),"up",""],[L("Batareyaga ketma-ket yana bitta qo‘shildi — C…","Последовательно добавили конденсатор — C…"),"down",""],[L("Kondensator dielektrigi olib tashlandi (havo qoldi) — C…","Из конденсатора убрали диэлектрик (остался воздух) — C…"),"down",""]]},
+ {type:"tf",title:L("Rost yoki yolg‘on?","Правда или ложь?"),qs:[[L("Ikki bir xil kondensatorning parallel va ketma-ket sig‘imlari 4 marta farq qiladi.","Ёмкости двух одинаковых конденсаторов параллельно и последовательно отличаются в 4 раза."),true,""],[L("1 pF = 10⁻⁹ F","1 пФ = 10⁻⁹ Ф"),false,"10⁻¹² F"],[L("Ketma-ket ulashda kichik sig‘imli kondensatorga katta kuchlanish tushadi.","При последовательном соединении на малую ёмкость приходится большое напряжение."),true,""]]}
+],
+test:[
+ [L("2 μF ∥ 3 μF, so‘ng 5 μF ketma-ket. C = ?","2 мкФ ∥ 3 мкФ, затем последовательно 5 мкФ. C = ?"),[L("2,5 μF","2,5 мкФ"),L("10 μF","10 мкФ"),L("5 μF","5 мкФ"),L("1,2 μF","1,2 мкФ")],""],
+ [L("C = 4 μF, q = 20 μC. U = ?","C = 4 мкФ, q = 20 мкКл. U = ?"),[L("5 V","5 В"),L("80 V","80 В"),L("0,2 V","0,2 В"),L("24 V","24 В")],""],
+ [L("Dielektrik ε = 6 kiritildi. Sig‘im:","Вставили диэлектрик ε = 6. Ёмкость:"),[L("6 marta ortadi","увеличится в 6 раз"),L("6 marta kamayadi","уменьшится в 6 раз"),L("o‘zgarmaydi","не изменится"),L("36 marta ortadi","увеличится в 36 раз")],""],
+ [L("Ikki 10 μF ketma-ket, U = 20 V. Har biridagi U:","Два по 10 мкФ последовательно, U = 20 В. Напряжение на каждом:"),[L("10 V","10 В"),L("20 V","20 В"),L("5 V","5 В"),L("40 V","40 В")],""]
+]});
+})();
