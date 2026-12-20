@@ -439,3 +439,15 @@ input[type=range]::-moz-range-thumb{width:1.4rem;height:1.4rem;border-radius:50%
 .kon-p p{margin:0}
 .kon-s+.kon-s{border-top:2px dashed color-mix(in srgb,var(--amber) 35%,transparent);padding-top:.9rem}
 .kon-f{margin-top:.5rem}
+/* v8: slaydlar bitta katakda — eng balandiga moslashadi, ichki scroll yo‘q */
+.slides{display:grid;min-height:min(62vh,560px)}
+.slide{position:relative;inset:auto;grid-area:1/1;overflow:visible;min-width:0}
+.kon-p{font-size:clamp(1.05rem,.55rem + .9vw,1.32rem);line-height:1.62}
+.kon{background:repeating-linear-gradient(transparent 0 1.62em,color-mix(in srgb,var(--cyan) 12%,transparent) 1.62em calc(1.62em + 1px)),color-mix(in srgb,var(--amber) 6%,var(--panel))}
+.kon-s h3{font-size:clamp(1.08rem,.6rem + .8vw,1.3rem);line-height:1.4}
+.kon-f{font-size:clamp(1.15rem,.7rem + .9vw,1.5rem)}
+.fx.big{font-size:clamp(1.5rem,1rem + 1.5vw,2.6rem);padding:.9rem 1rem;overflow-wrap:anywhere}
+.slide h2{font-size:clamp(1.45rem,1rem + 1.3vw,2.3rem);margin-bottom:.8rem}
+.slide.with-art .sl-art svg{max-height:min(52vh,460px)}
+.slides{min-height:0}
+.slide{overflow:auto;scrollbar-width:thin;height:100%}

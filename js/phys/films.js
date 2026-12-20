@@ -420,7 +420,7 @@ F.neon=function(host,fd){var R=PL.ru;
     '<g class="ap d1"><text x="1000" y="560" class="nt" font-size="40" fill="'+GRN+'">υ<tspan font-size="24">'+(R?"вода":"suv")+'</tspan> ≈ 1480 m/s</text></g>',R?"ЭХОЛОТ":"EXOLOT")},
   /* 4. Chaqmoq va momaqaldiroq */
   {svg:neon('<path d="M720 60l-60 200h70l-80 240 190-300h-80l60-140z" fill="'+YEL+'" class="gl ap"/><g class="ap d1">'+rings(760,500,YEL,80)+'</g>'+
-    '<g class="ap d1"><text x="1180" y="330" class="nt gl" font-size="46" fill="'+CYN+'">c ≈ 300 000 km/s</text></g><g class="ap d2"><text x="1180" y="420" class="nt gl" font-size="46" fill="'+MAG+'">υ ≈ 340 m/s</text></g>',R?"СНАЧАЛА СВЕТ":"AVVAL YORUG‘LIK")},
+    '<g class="ap d1"><text x="1150" y="330" class="nt gl" font-size="46" fill="'+CYN+'">c ≈ 300 000 km/s</text></g><g class="ap d2"><text x="1150" y="420" class="nt gl" font-size="46" fill="'+MAG+'">υ ≈ 340 m/s</text></g>',R?"СНАЧАЛА СВЕТ":"AVVAL YORUG‘LIK")},
   /* 5. Tovush kattaliklari */
   {svg:neon([[300,R?"ГРОМКОСТЬ":"QATTIQLIK","A → dB",CYN,40],[800,R?"ВЫСОТА":"BALANDLIK","ν → Hz",MAG,90],[1300,R?"ТЕМБР":"TEMBR",R?"обертоны":"obertonlar",GRN,60]].map(function(c,i){var d="M"+(c[0]-180)+" 420";for(var x=-180;x<=180;x+=6){var y=420-(i===0?c[4]*Math.sin(x/30):i===1?40*Math.sin(x/12):30*Math.sin(x/30)+18*Math.sin(x/10)+10*Math.sin(x/5));d+="L"+(c[0]+x)+" "+y.toFixed(1)}
     return '<g class="ap d'+i+'"><path d="'+d+'" fill="none" stroke="'+c[3]+'" stroke-width="5" class="gl"/><text x="'+c[0]+'" y="270" text-anchor="middle" class="nt" font-size="40" fill="'+c[3]+'">'+c[1]+'</text><text x="'+c[0]+'" y="560" text-anchor="middle" class="nt" font-size="30" fill="#fff">'+c[2]+'</text></g>'}).join(""),R?"ХАРАКТЕРИСТИКИ ЗВУКА":"TOVUSH KATTALIKLARI")}
@@ -466,7 +466,7 @@ F.aquarelle=function(host,fd){var R=PL.ru;
   /* 5. Poyezd va xavfsizlik chizig‘i */
   {svg:aq('<rect y="600" width="1600" height="300" fill="#d6d0c4" class="w"/><path d="M0 590H1600" stroke="'+SUNY+'" stroke-width="16" stroke-dasharray="60 30"/>'+
     '<g class="fpv" style="animation:trainP 5s linear infinite"><rect x="0" y="240" width="900" height="330" rx="40" fill="'+RED+'" class="w"/>'+[60,260,460,660].map(function(x){return '<rect x="'+x+'" y="290" width="150" height="110" rx="14" fill="#f1e3c8" class="w"/>'}).join("")+'</g>'+
-    '<g class="ap d1"><text x="1000" y="160" class="hd" font-size="46" fill="'+INK+'">'+(R?"Не заходи за жёлтую линию!":"Sariq chiziqdan o‘tma!")+'</text></g>',null)}
+    '<g class="ap d1"><text x="1000" y="160" class="hd" font-size="'+(R?38:46)+'" fill="'+INK+'">'+(R?"Не заходи за жёлтую линию!":"Sariq chiziqdan o‘tma!")+'</text></g>',null)}
  ];
  S[4].sfx=function(){U.tone(220,.5,"triangle",0,.05);U.tone(180,.7,"triangle",.4,.05)};
  return F._player(host,S,fd,"aquarelle")};

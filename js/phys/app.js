@@ -148,15 +148,22 @@ function nbSlides(t){var D=PH.NB&&PH.NB[t.n],out=[];if(!D)return out;var L=(RU?D
  if(D.f)F=F.concat(RU&&D.fr?D.fr:D.f);
  if(F.length)out.push({k:"nbf",tag:ic("theory")+" "+tr("Daftarga yozing"),h:tr("Asosiy formulalar"),items:F.slice(0,12),nb:1});return out}
 function konSlides(t){var D=PH.KON&&PH.KON[t.n];if(!D)return [];var A=(RU?D.ru:D.uz)||[],G=[],cur=[],len=0;
- A.forEach(function(x,k){var l=x[1].replace(/<[^>]+>/g,"").length+(x[2]?60:0);if(cur.length&&(cur.length>=2||len+l>650)){G.push(cur);cur=[];len=0}cur.push({i:k+1,x:x});len+=l});if(cur.length)G.push(cur);
+ A.forEach(function(x,k){var l=x[1].replace(/<[^>]+>/g,"").length+(x[2]?90:0);if(cur.length&&(cur.length>=2||len+l>520)){G.push(cur);cur=[];len=0}cur.push({i:k+1,x:x});len+=l});if(cur.length)G.push(cur);
  return G.map(function(g,k){return {k:"kon",tag:ic("edit")+" "+tr("Konspekt")+" · "+(k+1)+"/"+G.length,h:k?"":tr("Konspekt: daftarga yozing"),items:g,nb:1}})}
 function secTheory(t,b){var S=(t.theory||[]).concat(konSlides(t),nbSlides(t)),i=0;
- b.innerHTML='<div class="slides">'+S.map(function(s,k){return '<article class="slide'+(s.svg?" with-art":"")+'" data-k="'+k+'">'+block(s)+'</article>'}).join("")+'</div><div class="sl-nav"><button class="pbtn ghost icon" id="slP" aria-label="'+tr("Oldingi")+'">'+ic("back")+'</button><span id="slN"></span><button class="pbtn icon" id="slX" aria-label="'+tr("Keyingi")+'">'+ic("next")+'</button></div>';
- function show(k){i=Math.max(0,Math.min(S.length-1,k));$$(".slide",b).forEach(function(s,j){s.classList.toggle("on",j===i);s.classList.toggle("past",j<i)});$("#slN").innerHTML='<b>'+(i+1)+'</b> / '+S.length;$("#slP").disabled=i===0;$("#slX").disabled=i===S.length-1}
+ b.innerHTML='<div class="slides">'+S.map(function(s,k){return '<article class="slide'+(s.svg?" with-art":"")+'" data-k="'+k+'"><div class="sl-z">'+block(s)+'</div></article>'}).join("")+'</div><div class="sl-nav"><button class="pbtn ghost icon" id="slP" aria-label="'+tr("Oldingi")+'">'+ic("back")+'</button><span id="slN"></span><button class="pbtn icon" id="slX" aria-label="'+tr("Keyingi")+'">'+ic("next")+'</button></div>';
+ function show(k){i=Math.max(0,Math.min(S.length-1,k));$$(".slide",b).forEach(function(s,j){s.classList.toggle("on",j===i);s.classList.toggle("past",j<i)});$("#slN").innerHTML='<b>'+(i+1)+'</b> / '+S.length;$("#slP").disabled=i===0;$("#slX").disabled=i===S.length-1;zfit()}
+ /* sig‘masa — slayd mazmuni ekranga moslab kichraytiriladi (scrollsiz) */
+ function zfit(){var sl=$$(".slide",b)[i];if(!sl)return;var z=$(".sl-z",sl);if(!z)return;z.style.zoom=1;var cs=getComputedStyle(sl),av=sl.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
+  if(z.getBoundingClientRect().height<=av+2)return;var lo=.55,hi=1;for(var t=0;t<7;t++){var m=(lo+hi)/2;z.style.zoom=m;if(z.getBoundingClientRect().height<=av+2)lo=m;else hi=m}z.style.zoom=lo}
  $("#slP").onclick=function(){show(i-1)};$("#slX").onclick=function(){show(i+1)};
  $$("[data-rv]",b).forEach(function(x){x.onclick=function(){var e=$("em",x);if(e.hidden){e.hidden=false;x.classList.add("open");U.flip()}}});
  var nbi=-1;S.forEach(function(x,k){if(x.nb&&nbi<0)nbi=k});if(nbi>=0){var jb=document.createElement("button");jb.className="pbtn gold nb-jump";jb.innerHTML=ic("theory")+'<span>'+tr("Daftarga yozing")+'</span>';$(".sl-nav",b).appendChild(jb);jb.onclick=function(){show(nbi)}}
- keys(function(d){show(i+d)});show(0)}
+ keys(function(d){show(i+d)});show(0);
+ /* slaydlar maydoni ekranga sig‘sin: pastki dok va tugmalar uchun joy qoldiriladi */
+ function fit(){var sl=$(".slides",b);if(!sl||!document.body.contains(sl))return;var top=sl.getBoundingClientRect().top+window.scrollY,nav=$(".sl-nav",b),nh=nav?nav.offsetHeight+16:70,dk=$("#pdock"),dh=dk&&!dk.hidden?dk.offsetHeight+28:24;
+  var h=Math.max(380,window.innerHeight-top-nh-dh);sl.style.height=h+"px";zfit()}
+ fit();setTimeout(fit,60);window.addEventListener("resize",fit);cleanup.push(function(){window.removeEventListener("resize",fit)})}
 var keyH=null;function keys(f){keyH=f}
 document.addEventListener("keydown",function(e){if(!keyH||/INPUT|TEXTAREA|SELECT/.test((e.target.tagName||"")))return;if(e.key==="ArrowRight"||e.key==="PageDown"){keyH(1);e.preventDefault()}else if(e.key==="ArrowLeft"||e.key==="PageUp"){keyH(-1);e.preventDefault()}});
 
