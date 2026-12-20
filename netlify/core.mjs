@@ -19,7 +19,7 @@ const MAX_FAIL = 8, LOCK_MS = 15 * 60 * 1000;
 /* video kalitlari: t01–t30 (11-sinf), g8-/g9- (iqtisod 8, 9), gf10- t01–t59 (fizika 10) */
 const VIDEO_KEY = /^((g[89]-)?t(0[1-9]|[12]\d|30)|gf10-t(0[1-9]|[1-5]\d))$/;
 /* «sinf»lar = kurslar: iqtisod (8, 9, 11) va fizika (f10). Yangi fan qo‘shilsa — shu yerga. */
-export const GRADES = ["8", "9", "11", "f10"];
+export const GRADES = ["8", "9", "11", "f8", "f10"];
 const DEFAULT_GRADES = ["11"]; // sinflar joriy qilinishidan oldin qo‘shilganlar 11-sinfga ega edi
 /* ruxsat berilgan sinflar ro‘yxatini tozalash: faqat ma’lum sinflar, takrorsiz, tartibli */
 function normGrades(g) { const a = Array.isArray(g) ? g.map(String) : []; return GRADES.filter((x) => a.includes(x)); }

@@ -451,3 +451,10 @@ input[type=range]::-moz-range-thumb{width:1.4rem;height:1.4rem;border-radius:50%
 .slide.with-art .sl-art svg{max-height:min(52vh,460px)}
 .slides{min-height:0}
 .slide{overflow:auto;scrollbar-width:thin;height:100%}
+/* sinf almashtirgich (8 / 10) */
+.csw{display:inline-flex;gap:.3rem;padding:.3rem;border-radius:2rem;background:var(--panel2);border:1px solid var(--line2);margin:.2rem 0 .9rem}
+.csw-b{display:inline-flex;align-items:center;gap:.45rem;border:0;background:transparent;color:var(--muted);font:800 1rem/1 var(--f-h);padding:.6rem 1.1rem;border-radius:2rem;cursor:pointer}
+.csw-b .i{width:1.1rem;height:1.1rem}
+.csw-b.on{background:var(--amber);color:#1a1205}
+.pr-grid.nogiven{grid-template-columns:1fr}.pr-grid.nogiven .pr-given{display:none}
+@media (min-width:761px){.sim{height:max(24rem,calc(100dvh - 21.5rem))}}

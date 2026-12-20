@@ -39,11 +39,12 @@ function hero(){return '<svg class="hero-art" viewBox="0 0 520 300" aria-hidden=
  /* mayatnik */'<g transform="translate(400 40)"><path d="M-40 0H40" stroke="currentColor" stroke-width="4" opacity=".5"/><g class="h-pend"><path d="M0 0V150" stroke="currentColor" stroke-width="2.5" opacity=".7"/><circle cy="160" r="16" fill="#22d3ee"/></g></g>'+
  /* to‘lqin */'<path class="h-wave" d="M250 260q20-30 40 0t40 0 40 0 40 0 40 0 40 0" fill="none" stroke="#a78bfa" stroke-width="3.5" stroke-linecap="round"/>'+
  /* formula */'<text x="300" y="70" class="h-f" fill="currentColor" opacity=".55">F = ma</text><text x="270" y="215" class="h-f" fill="currentColor" opacity=".4">T = 2π√(l/g)</text></svg>'}
+function courseSw(){var m=myCourses();if(m.length<2)return "";return '<div class="csw" role="tablist">'+m.map(function(id){var c=PH_COURSES[id];return '<button class="csw-b'+(id===COURSE.id?" on":"")+'" data-course="'+id+'">'+ic("atom")+esc(L(c.label))+'</button>'}).join("")+'</div>'}
 function subjectBtn(){var s=subjects();return s.length>1?'<button class="pbtn ghost" id="subjBtn">'+ic("grid")+'<span>'+tr("Fanlar")+'</span></button>':""}
 function renderLib(){var m=$("#pmain"),c=COURSE,seen=seenList();
  var h='<section class="lib"><div class="lhero"><div class="lh-t"><div class="eyebrow">'+esc(L(c.label))+' · '+esc(L(c.authors))+'</div><h1>'+esc(L(c.book))+'<em>'+esc(L(c.label))+'</em></h1>'+
  '<p>'+(RU?"Симуляторы, задачи с пошаговым решением, игры и тесты для интерактивной доски.":"Simulyatorlar, qadam-baqadam yechiladigan masalalar, o‘yinlar va testlar — elektron doska uchun.")+'</p>'+
- '<div class="lh-tools"><label class="lsearch">'+ic("search")+'<input id="libQ" type="search" placeholder="'+tr("Mavzu qidirish…")+'" value="'+esc(libQ)+'"></label>'+subjectBtn()+'</div>'+
+ courseSw()+'<div class="lh-tools"><label class="lsearch">'+ic("search")+'<input id="libQ" type="search" placeholder="'+tr("Mavzu qidirish…")+'" value="'+esc(libQ)+'"></label>'+subjectBtn()+'</div>'+
  '<div class="legend">'+["n","p","l","a"].map(function(k){return '<span class="lg k-'+k+'">'+ic(KIND[k].ic)+tr(KIND[k].t)+'</span>'}).join("")+'</div></div>'+hero()+'</div>';
  c.ch.forEach(function(ch){var items=[];for(var n=ch.from;n<=ch.to;n++){var t=titleOf(n);if(libQ&&(n+" "+t).toLowerCase().indexOf(libQ.toLowerCase())<0)continue;items.push(n)}
   if(!items.length)return;
@@ -53,6 +54,7 @@ function renderLib(){var m=$("#pmain"),c=COURSE,seen=seenList();
  var q=$("#libQ");q.oninput=function(){libQ=q.value;var p=q.selectionStart;renderLib();var q2=$("#libQ");q2.focus();try{q2.setSelectionRange(p,p)}catch(e){}};
  $$("[data-open]",m).forEach(function(b){b.onclick=function(){var n=+b.dataset.open;if(!ready(n)){soon(n);return}nav("t"+U.pad(n))}});
  var sb=$("#subjBtn");if(sb)sb.onclick=pickSubject;
+ $$("[data-course]",m).forEach(function(b){b.onclick=function(){switchCourse(b.dataset.course)}});
  topbar(null)}
 function soon(n){U.modal(tr("Mavzu")+" "+n,'<div class="soon-m">'+ic("flask","big")+'<h3>'+esc(titleOf(n))+'</h3><p><b>'+tr("Bu mavzu tayyorlanmoqda")+'</b></p><p>'+tr("Tez orada shu yerda simulyator, masalalar va o‘yinlar paydo bo‘ladi.")+'</p></div>')}
 function seenList(){try{return JSON.parse(U.store("ph-seen-"+COURSE.id)||"[]")}catch(e){return []}}
@@ -194,7 +196,7 @@ function secProblems(t,b){var P=t.problems,cur=0,st={};
  function draw(){var p=P[cur],s=vals(cur),v=s.v,n=p.steps.length;
   $$("[data-pr]",b).forEach(function(x){x.classList.toggle("on",+x.dataset.pr===cur)});
   $("#prHost").innerHTML='<div class="prob"><div class="pr-text">'+(p.tag?'<span class="pr-tag">'+p.tag+'</span>':'')+(s.orig?'':'<span class="pr-tag var">'+tr("Yangi variant")+'</span>')+'<p>'+fill(p.text,v)+'</p>'+(p.art?'<div class="pr-art">'+fill(p.art,v)+'</div>':'')+'</div>'+
-  '<div class="pr-grid"><div class="pr-given"><h4>'+tr("Berilgan")+'</h4>'+p.given.map(function(g){return '<div class="gv"><span class="fx">'+g[0]+'</span><span>= '+fill(g[1],v)+' '+(g[2]||"")+'</span></div>'}).join("")+'<div class="gv find"><span class="fx">'+p.find+'</span><span>— ?</span></div></div>'+
+  '<div class="pr-grid'+(p.given.length?'':' nogiven')+'"><div class="pr-given"><h4>'+tr("Berilgan")+'</h4>'+p.given.map(function(g){return '<div class="gv"><span class="fx">'+g[0]+'</span><span>= '+fill(g[1],v)+' '+(g[2]||"")+'</span></div>'}).join("")+'<div class="gv find"><span class="fx">'+p.find+'</span><span>— ?</span></div></div>'+
   '<div class="pr-sol"><h4>'+tr("Yechish")+'</h4><ol class="steps">'+p.steps.map(function(x,k){return '<li class="'+(k<s.step?"on":"")+'"><span class="sn">'+(k+1)+'</span><div>'+fill(x,v)+'</div></li>'}).join("")+'</ol>'+
   '<div class="pr-ans'+(s.step>=n?" on":"")+'">'+ic("check")+'<b>'+tr("Javob")+':</b> <span class="fx">'+fill(p.answer,v)+'</span></div>'+
   '<div class="pr-ctl"><button class="pbtn gold" id="prStep"'+(s.step>=n?" disabled":"")+'>'+ic("next")+tr("Keyingi qadam")+'</button><button class="pbtn ghost" id="prAll">'+tr("Hammasini ochish")+'</button>'+
@@ -265,7 +267,7 @@ var fabOpen=function(){};
 function setupFab(){var fab=$("#ptools"),ball=$("#fabBall"),rem=parseFloat(getComputedStyle(document.documentElement).fontSize)||16,pos=null;
  try{pos=JSON.parse(localStorage.getItem("ph-fab")||"null")}catch(e){}
  function items(){return $$(".fab-it",fab)}
- function clamp(){var m=2.6*rem,W=innerWidth,H=innerHeight;if(!pos)pos={x:W-3.2*rem,y:H*.55};pos.x=Math.max(m,Math.min(W-m,pos.x));pos.y=Math.max(m,Math.min(H-m,pos.y));fab.style.left=pos.x+"px";fab.style.top=pos.y+"px"}
+ function clamp(){var m=2.6*rem,W=innerWidth,H=innerHeight;if(!pos)pos={x:W-3*rem,y:H-3*rem};pos.x=Math.max(m,Math.min(W-m,pos.x));pos.y=Math.max(m,Math.min(H-m,pos.y));fab.style.left=pos.x+"px";fab.style.top=pos.y+"px"}
  function layout(){rem=parseFloat(getComputedStyle(document.documentElement).fontSize)||16;var its=items(),W=innerWidth,H=innerHeight,n=its.length,edge=Math.min(pos.x,W-pos.x,pos.y,H-pos.y),full=edge>9*rem,a0=Math.atan2(H/2-pos.y,W/2-pos.x),span=full?Math.PI*2:Math.PI*.95,R=full?Math.max(6.2*rem,n*3.9*rem/(Math.PI*2)):Math.max(8*rem,(n-1)*3.9*rem/(Math.PI*.95));
   if(!full){var nX=Math.min(pos.x,W-pos.x),nY=Math.min(pos.y,H-pos.y);if(nX<nY)a0=pos.x<W/2?0:Math.PI;else a0=pos.y<H/2?Math.PI/2:-Math.PI/2;if(nX<9*rem&&nY<9*rem){a0=Math.atan2(pos.y<H/2?1:-1,pos.x<W/2?1:-1);span=Math.PI*.7;R=Math.max(10*rem,(n-1)*3.9*rem/(Math.PI*.7))}}
   its.forEach(function(it,k){var a=full?(-Math.PI/2+k*span/n):(a0-span/2+k*span/(n-1)),cx=Math.cos(a),cy=Math.sin(a);it.style.setProperty("--tx",(R*cx).toFixed(1)+"px");it.style.setProperty("--ty",(R*cy).toFixed(1)+"px");
@@ -305,7 +307,7 @@ function teamsM(){var M=U.modal(tr("Jamoalar"),'<div class="tmm"><label class="t
  $("#tmOn").onchange=function(){U.teams.toggle(this.checked)};$("#tnA").oninput=function(){U.teams.rename(0,this.value)};$("#tnB").oninput=function(){U.teams.rename(1,this.value)};$("#tmZ").onclick=function(){U.teams.reset()}}
 
 /* ---------- fan tanlash ---------- */
-var SUBJ=[{id:"iqtisod",t:"Iqtisodiyot",grades:["8","9","11"],href:"index.html",ic:"lib",c:"#f4b73f"},{id:"fizika",t:"Fizika",grades:["f10"],href:"fizika.html",ic:"atom",c:"#22d3ee"}];
+var SUBJ=[{id:"iqtisod",t:"Iqtisodiyot",grades:["8","9","11"],href:"index.html",ic:"lib",c:"#f4b73f"},{id:"fizika",t:"Fizika",grades:["f8","f10"],href:"fizika.html",ic:"atom",c:"#22d3ee"}];
 function subjects(){var u=PH.user||{},g=u.grades||[];return SUBJ.filter(function(s){return u.demo||u.admin||s.grades.some(function(x){return g.indexOf(x)>=0})})}
 function pickSubject(){var M=U.modal(tr("Fan tanlang"),'<div class="subj">'+subjects().map(function(s){return '<a class="subj-c" href="'+s.href+'" style="--c:'+s.c+'">'+ic(s.ic,"big")+'<b>'+tr(s.t)+'</b></a>'}).join("")+'</div>');
  $$(".subj-c",M.el).forEach(function(a){a.addEventListener("click",function(){try{sessionStorage.setItem("tb-subj",a.getAttribute("href")==="fizika.html"?"fizika":"iqtisod")}catch(e){}})})}
@@ -315,9 +317,14 @@ function pickSubject(){var M=U.modal(tr("Fan tanlang"),'<div class="subj">'+subj
    ========================================================= */
 function api(path){var h={},tok=U.store("tb-token");if(tok)h.authorization="Bearer "+tok;
  return fetch(API+path,{headers:h,cache:"no-store"}).then(function(r){return r.json().catch(function(){return {}}).then(function(d){if(!r.ok){var e=new Error(d.message||r.status);e.status=r.status;throw e}return d})})}
-function start(user){PH.user=user;COURSE=PH_COURSES[(user.grades||[]).filter(function(g){return PH_COURSES[g]})[0]||PH_ORDER[0]];
+function myCourses(){var g=(PH.user&&PH.user.grades)||[];return PH_ORDER.filter(function(id){return g.indexOf(id)>=0})}
+function pickCourse(){var mine=myCourses(),st=U.store("ph-course");if(st&&mine.indexOf(st)>=0)return PH_COURSES[st];
+ return PH_COURSES[mine.indexOf("f10")>=0?"f10":(mine[0]||PH_ORDER[0])]}
+function switchCourse(id){if(COURSE&&COURSE.id===id)return;U.store("ph-course",id);location.hash="";location.reload()}
+function start(user){PH.user=user;COURSE=pickCourse();
  var th=U.store("ph-theme");if(th)document.documentElement.setAttribute("data-theme",th);
- $("#pLoading").hidden=true;$("#papp").hidden=false;tools();U.teams.draw();route();
+ $("#pLoading").hidden=true;$("#papp").hidden=false;tools();U.teams.draw();
+ loadScript(COURSE.dir+"/nb.js").catch(function(){}).then(route);
  if(!user.demo)api("/videos").then(function(v){PH.videos=v||{};if(/-video$/.test(location.hash))route()}).catch(function(){});
  if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(function(){})}
 function demo(){start({email:"demo@local",demo:true,grades:PH_ORDER.slice()})}
