@@ -545,4 +545,78 @@ F.pixel=function(host,fd){var R=PL.ru;
  S[2].sfx=function(){[880,660,440,220].forEach(function(f,i){U.tone(f,.12,"square",i*.15,.04)})};S[4].sfx=function(){[523,659,784,1047].forEach(function(f,i){U.tone(f,.12,"square",i*.12,.04)})};
  return F._player(host,S,fd,"pixel")};
 
+
+/* =========================================================
+   ART DEKO: elektroliz texnikada (T41) — qora-oltin geometrik uslub
+   ========================================================= */
+var DG="#d4af37",DG2="#f5d77a",DK="#14110b",DK2="#221c10",DCU="#c2410c",DSI="#e5e7eb";
+function deco(inner,title){var rays="";for(var i=0;i<24;i++){var a=Math.PI+i/23*Math.PI;rays+='<path d="M800 900L'+(800+1400*Math.cos(a)).toFixed(0)+' '+(900+1400*Math.sin(a)).toFixed(0)+'" stroke="'+DG+'" stroke-width="2" opacity=".12"/>'}
+ return '<svg class="dcS" '+VB+'><defs><linearGradient id="dcg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+DG2+'"/><stop offset=".5" stop-color="'+DG+'"/><stop offset="1" stop-color="#8a6d1d"/></linearGradient>'+
+ '<style>.dcS .dt{font-family:"Poiret One","Josefin Sans","Century Gothic",sans-serif;font-weight:700;letter-spacing:.12em}.dcS .ap{animation:dca 1s ease both}.dcS .d1{animation-delay:.9s}.dcS .d2{animation-delay:1.9s}.dcS .d3{animation-delay:2.9s}.dcS .sh{animation:dcs 2.4s ease-in-out infinite}.dcS .fpv{transform-box:fill-box;transform-origin:center}'+
+ '@keyframes dca{from{opacity:0;transform:translateY(20px)}}@keyframes dcs{0%,100%{opacity:.3}50%{opacity:1}}@keyframes dcpeel{from{transform:translateY(0)}to{transform:translateY(-110px) rotate(-3deg)}}@keyframes dcion{from{transform:translateX(0)}to{transform:translateX(-300px)}}@keyframes dctip{from{transform:rotate(0)}to{transform:rotate(-8deg)}}@keyframes dcpress{0%,100%{transform:translateY(0)}45%,55%{transform:translateY(110px)}}</style></defs>'+
+ '<rect width="1600" height="900" fill="'+DK+'"/>'+rays+'<rect x="30" y="30" width="1540" height="840" fill="none" stroke="'+DG+'" stroke-width="4"/><rect x="46" y="46" width="1508" height="808" fill="none" stroke="'+DG+'" stroke-width="1.5"/>'+
+ [[30,30,1,1],[1570,30,-1,1],[30,870,1,-1],[1570,870,-1,-1]].map(function(c){return '<path d="M'+c[0]+' '+(c[1]+c[3]*90)+'L'+(c[0]+c[2]*90)+' '+c[1]+'M'+c[0]+' '+(c[1]+c[3]*60)+'L'+(c[0]+c[2]*60)+' '+c[1]+'" stroke="'+DG+'" stroke-width="3"/>'}).join("")+
+ (title?'<text x="800" y="120" text-anchor="middle" class="dt" font-size="56" fill="url(#dcg)">'+title+'</text><path d="M560 145H1040" stroke="'+DG+'" stroke-width="2"/><path d="M780 145l20 -10 20 10 -20 10z" fill="'+DG+'"/>':'')+inner+'</svg>'}
+function dbath(x,y,w,h){return '<path d="M'+x+' '+y+'V'+(y+h)+'H'+(x+w)+'V'+y+'" fill="#38bdf8" fill-opacity=".12" stroke="'+DG+'" stroke-width="5"/><rect x="'+(x+4)+'" y="'+(y+40)+'" width="'+(w-8)+'" height="'+(h-44)+'" fill="#0ea5e9" opacity=".12"/>'}
+F.deco=function(host,fd){var R=PL.ru;
+ var S=[
+  /* 1. Yakobi, 1838 */
+  {svg:deco('<g transform="translate(500 300)"><rect width="600" height="340" rx="10" fill="'+DK2+'" stroke="'+DG+'" stroke-width="4"/>'+[0,1,2,3].map(function(i){return '<path d="M'+(80+i*130)+' 270Q'+(140+i*130)+' 80 '+(200+i*130)+' 270" fill="none" stroke="#8a6d1d" stroke-width="16"/>'}).join("")+
+    '<g style="animation:dcpeel 2.4s 1s ease-in-out both"><rect x="0" y="0" width="600" height="340" rx="10" fill="'+DCU+'" opacity=".92"/>'+[0,1,2,3].map(function(i){return '<path d="M'+(80+i*130)+' 270Q'+(140+i*130)+' 80 '+(200+i*130)+' 270" fill="none" stroke="#fdba74" stroke-width="16"/>'}).join("")+'</g></g>'+
+    '<g class="ap d3"><text x="800" y="700" text-anchor="middle" class="dt" font-size="40" fill="'+DG2+'">'+(R?"ГАЛЬВАНОПЛАСТИКА":"GALVANOPLASTIKA")+'</text></g>',R?"ЯКОБИ · 1838":"YAKOBI · 1838")},
+  /* 2. Isaakiy sobori */
+  {svg:deco('<g transform="translate(800 700) scale(.85)"><rect x="-360" y="-60" width="720" height="60" fill="'+DK2+'" stroke="'+DG+'" stroke-width="3"/>'+[-300,-200,-100,0,100,200,300].map(function(x){return '<rect x="'+(x-14)+'" y="-220" width="28" height="160" fill="'+DK2+'" stroke="'+DG+'" stroke-width="2"/>'}).join("")+
+    '<path d="M-340 -220H340L0 -300Z" fill="'+DK2+'" stroke="'+DG+'" stroke-width="3"/><rect x="-140" y="-360" width="280" height="70" fill="'+DK2+'" stroke="'+DG+'" stroke-width="3"/><path d="M-160 -360A160 170 0 0 1 160 -360Z" fill="url(#dcg)" class="sh"/><rect x="-10" y="-560" width="20" height="40" fill="url(#dcg)"/><path d="M-18 -575h36M0 -592v34" stroke="'+DG2+'" stroke-width="6"/></g>'+
+    '<g class="ap d2"><text x="1300" y="400" text-anchor="middle" class="dt" font-size="70" fill="'+DG2+'">Au</text><text x="1300" y="450" text-anchor="middle" class="dt" font-size="28" fill="'+DG+'">≈ 100 '+(R?"кг":"kg")+'</text></g>',R?"ИСААКИЕВСКИЙ СОБОР":"ISAAKIY SOBORI")},
+  /* 3. Alyuminiy narxi */
+  {svg:deco('<g transform="translate(800 330)"><path d="M0 0V300M-200 300H200" stroke="'+DG+'" stroke-width="8"/><g style="transform-box:view-box;transform-origin:800px 330px;animation:dctip 1.5s 1s ease both"><path d="M-320 0H320" stroke="'+DG+'" stroke-width="8"/><path d="M-320 0L-380 130H-260Z" fill="none" stroke="'+DG+'" stroke-width="3"/><path d="M320 0L260 130H380Z" fill="none" stroke="'+DG+'" stroke-width="3"/><ellipse cx="-320" cy="130" rx="60" ry="16" fill="'+DSI+'"/><text x="-320" y="190" text-anchor="middle" class="dt" font-size="36" fill="'+DSI+'">Al</text><ellipse cx="320" cy="130" rx="60" ry="16" fill="url(#dcg)"/><text x="320" y="190" text-anchor="middle" class="dt" font-size="36" fill="'+DG2+'">Au</text></g><circle r="14" fill="'+DG+'"/></g>'+
+    '<g class="ap d2"><text x="120" y="260" class="dt" font-size="44" fill="'+DSI+'">1855: Al &gt; Au</text></g><g class="ap d3"><text x="1480" y="260" text-anchor="end" class="dt" font-size="44" fill="'+DG2+'">1886: Al ↓↓↓</text></g>',R?"ЦЕНА АЛЮМИНИЯ":"ALYUMINIY NARXI")},
+  /* 4. Xromlash */
+  {svg:deco(dbath(360,280,880,340)+'<rect x="1100" y="230" width="40" height="350" fill="#94a3b8" stroke="'+DG+'" stroke-width="2"/><text x="1120" y="215" text-anchor="middle" class="dt" font-size="30" fill="'+DG2+'">+</text>'+
+    '<g><path d="M430 420Q450 360 560 350H800Q900 360 920 420V470H430Z" fill="#9ca3af" stroke="'+DSI+'" stroke-width="6"/><path d="M440 410Q470 370 560 362H800" stroke="#fff" stroke-width="6" fill="none" class="sh"/></g><text x="675" y="215" text-anchor="middle" class="dt" font-size="30" fill="'+DG2+'">−</text><path d="M675 230V350" stroke="'+DG+'" stroke-width="4"/>'+
+    [0,1,2,3,4,5].map(function(i){return '<g style="animation:dcion 2.2s linear infinite;animation-delay:-'+(i*.37).toFixed(2)+'s"><circle cx="'+(1060)+'" cy="'+(390+(i%3)*60)+'" r="16" fill="'+DG+'"/><text x="1060" y="'+(396+(i%3)*60)+'" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="14" fill="'+DK+'">Cr</text></g>'}).join("")+
+    '<path d="M675 230V190H1120V230" fill="none" stroke="'+DG+'" stroke-width="3"/>',R?"ХРОМИРОВАНИЕ":"XROMLASH")},
+  /* 5. Tanga zarbi */
+  {svg:deco('<g style="animation:dcpress 2s ease-in-out infinite"><rect x="680" y="200" width="240" height="120" fill="'+DK2+'" stroke="'+DG+'" stroke-width="4"/><rect x="740" y="320" width="120" height="40" fill="'+DCU+'"/><text x="800" y="275" text-anchor="middle" class="dt" font-size="26" fill="'+DG+'">'+(R?"МАТРИЦА":"MATRITSA")+'</text></g>'+
+    '<rect x="620" y="560" width="360" height="40" fill="'+DK2+'" stroke="'+DG+'" stroke-width="4"/><ellipse cx="800" cy="545" rx="90" ry="18" fill="url(#dcg)"/>'+
+    [0,1,2,3,4,5].map(function(i){return '<ellipse cx="1200" cy="'+(590-i*22)+'" rx="90" ry="20" fill="url(#dcg)" stroke="#8a6d1d" stroke-width="2"/>'}).join("")+'<g class="ap d1"><circle cx="400" cy="460" r="110" fill="url(#dcg)" stroke="#8a6d1d" stroke-width="5"/><circle cx="400" cy="460" r="88" fill="none" stroke="#8a6d1d" stroke-width="3" stroke-dasharray="6 6"/><text x="400" y="480" text-anchor="middle" class="dt" font-size="60" fill="#8a6d1d">★</text></g>',null)}
+ ];
+ S[3].sfx=function(){U.tone(220,.3,"sine",0,.04)};S[4].sfx=function(){U.tone(140,.12,"square",.9,.05);U.tone(140,.12,"square",2.9,.05)};
+ return F._player(host,S,fd,"deco")};
+
+/* =========================================================
+   MIKROSXEMA: yarimo‘tkazgichlar tarixi (T45) — bosma plata uslubi
+   ========================================================= */
+var PCB="#0d3b2e",PCB2="#145c45",CUT="#d8a657",CUL="#ffe08a",SLK="#e8f5e9";
+function chip(inner,title){var tr="";for(var i=0;i<14;i++){var y=60+i*60;tr+='<path d="M0 '+y+'H'+(120+(i*37)%200)+'l40 40H'+(400+(i*53)%300)+'" stroke="'+PCB2+'" stroke-width="6" fill="none"/><circle cx="'+(400+(i*53)%300)+'" cy="'+(y+40)+'" r="8" fill="none" stroke="'+PCB2+'" stroke-width="4"/>'}
+ return '<svg class="cpS" '+VB+'><defs><style>.cpS .mt{font-family:"JetBrains Mono","Consolas",monospace;font-weight:700}.cpS .ap{animation:cpa .8s ease both}.cpS .d1{animation-delay:.9s}.cpS .d2{animation-delay:1.9s}.cpS .d3{animation-delay:2.9s}.cpS .gl{animation:cpg 1.6s ease-in-out infinite}.cpS .fpv{transform-box:fill-box;transform-origin:center}'+
+ '@keyframes cpa{from{opacity:0}}@keyframes cpg{0%,100%{opacity:.35}50%{opacity:1}}@keyframes cpflow{to{stroke-dashoffset:-60}}@keyframes cpdie{0%,70%{opacity:1}75%,100%{opacity:.15}}@keyframes cpcar{from{transform:translateX(0)}to{transform:translateX(900px)}}@keyframes cpbounce{0%,100%{transform:translateX(0)}50%{transform:translateX(-120px)}}@keyframes cpzoom{from{transform:scale(1)}to{transform:scale(2.4)}}</style></defs>'+
+ '<rect width="1600" height="900" fill="'+PCB+'"/>'+tr+'<g transform="translate(1600 0) scale(-1 1)" opacity=".7">'+tr+'</g>'+
+ (title?'<rect x="40" y="40" width="'+(60+title.length*26)+'" height="70" fill="#0a2a20" stroke="'+SLK+'" stroke-width="2"/><text x="70" y="88" class="mt" font-size="38" fill="'+SLK+'">'+title+'</text>':'')+inner+'</svg>'}
+function tube(x,y,die){return '<g'+(die?' style="animation:cpdie 3s '+die+'s both"':'')+'><rect x="'+(x-18)+'" y="'+(y-60)+'" width="36" height="70" rx="18" fill="#cbd5e1" opacity=".25" stroke="#cbd5e1" stroke-width="2"/><path d="M'+(x-8)+' '+(y-10)+'V'+(y-40)+'H'+(x+8)+'V'+(y-10)+'" stroke="#fb923c" stroke-width="4" fill="none" class="gl"/><circle cx="'+x+'" cy="'+(y-30)+'" r="16" fill="#fb923c" opacity=".25" class="gl"/></g>'}
+F.chip=function(host,fd){var R=PL.ru;
+ var S=[
+  /* 1. ENIAC */
+  {svg:chip('<rect x="160" y="170" width="1280" height="480" fill="#1f2937" stroke="'+SLK+'" stroke-width="3"/>'+[0,1,2].map(function(r){var s="";for(var c=0;c<16;c++)s+=tube(220+c*76,290+r*150,(r*16+c)%7===3?(1+c*.1).toFixed(1):0);return s}).join("")+
+    '<g class="ap d2"><text x="800" y="700" text-anchor="middle" class="mt" font-size="34" fill="'+CUL+'">30 t · 18 000 '+(R?"ламп":"lampa")+' · 150 kW</text></g>',"ENIAC · 1946")},
+  /* 2. Birinchi tranzistor */
+  {svg:chip('<rect x="560" y="470" width="480" height="140" fill="#64748b" stroke="'+SLK+'" stroke-width="3"/><text x="800" y="555" text-anchor="middle" class="mt" font-size="34" fill="#0f172a">Ge</text><path d="M800 220L690 470H910Z" fill="none" stroke="'+SLK+'" stroke-width="5"/><path d="M780 470L770 400M820 470L830 400" stroke="'+CUT+'" stroke-width="10"/><path d="M800 220V140M560 540H400M1040 540H1200" stroke="'+CUT+'" stroke-width="8"/>'+
+    '<path d="M400 540H1200" stroke="'+CUL+'" stroke-width="4" stroke-dasharray="20 40" style="animation:cpflow .6s linear infinite" class="ap d1"/><g class="ap d2"><text x="1220" y="330" class="mt" font-size="30" fill="'+SLK+'">Bardeen</text><text x="1220" y="372" class="mt" font-size="30" fill="'+SLK+'">Brattain</text><text x="1220" y="414" class="mt" font-size="30" fill="'+SLK+'">Shockley</text></g>',"BELL LABS · 1947")},
+  /* 3. p-n: bir tomonlama yo‘l */
+  {svg:chip('<rect x="200" y="230" width="560" height="170" fill="#7e22ce" opacity=".55"/><rect x="840" y="230" width="560" height="170" fill="#15803d" opacity=".55"/><rect x="760" y="230" width="80" height="170" fill="#0a2a20"/><text x="480" y="335" text-anchor="middle" class="mt" font-size="70" fill="#fda4af">p</text><text x="1120" y="335" text-anchor="middle" class="mt" font-size="70" fill="#67e8f9">n</text>'+
+    [0,1,2,3].map(function(i){return '<g style="animation:cpcar 2.4s linear infinite;animation-delay:-'+(i*.6)+'s"><circle cx="300" cy="'+(270+i*36)+'" r="14" fill="none" stroke="#fb7185" stroke-width="5"/></g>'}).join("")+
+    '<g class="ap d1"><rect x="200" y="470" width="560" height="120" fill="#7e22ce" opacity=".55"/><rect x="840" y="470" width="560" height="120" fill="#15803d" opacity=".55"/><rect x="700" y="470" width="200" height="120" fill="#0a2a20" stroke="#fb7185" stroke-width="4"/><text x="800" y="545" text-anchor="middle" class="mt" font-size="42" fill="#fb7185">✕</text>'+[0,1].map(function(i){return '<g style="animation:cpbounce 1.2s ease-in-out infinite;animation-delay:-'+(i*.6)+'s"><circle cx="'+(1000+i*80)+'" cy="530" r="12" fill="#67e8f9"/></g>'}).join("")+'</g>'+
+    '<text x="140" y="330" class="mt" font-size="40" fill="'+CUL+'">+</text><text x="1430" y="330" class="mt" font-size="40" fill="'+CUL+'">−</text>',R?"P–N ПЕРЕХОД":"P–N O‘TISH")},
+  /* 4. Mikrosxema */
+  {svg:chip('<g style="transform-box:view-box;transform-origin:800px 400px;animation:cpzoom 4s ease-in both"><rect x="680" y="290" width="240" height="220" fill="#111827" stroke="'+SLK+'" stroke-width="3"/>'+(function(){var s="";for(var i=0;i<12;i++)s+='<path d="M'+(690+i*20)+' 290V250M'+(690+i*20)+' 510V550" stroke="'+CUT+'" stroke-width="6"/>';for(var a=0;a<11;a++)for(var b=0;b<10;b++)s+='<rect x="'+(694+a*20)+'" y="'+(302+b*20)+'" width="12" height="12" fill="'+((a+b)%3?"#22d3ee":"#fbbf24")+'" opacity=".7"/>';return s})()+'</g>'+
+    '<g class="ap d3"><rect x="1100" y="560" width="420" height="90" fill="#0a2a20" stroke="'+CUL+'" stroke-width="3"/><text x="1310" y="620" text-anchor="middle" class="mt" font-size="44" fill="'+CUL+'">≈ 10¹⁰</text></g>',R?"МИКРОСХЕМА · 1958":"MIKROSXEMA · 1958")},
+  /* 5. LED, quyosh paneli, telefon */
+  {svg:chip('<g transform="translate(330 420)"><circle r="120" fill="#ef4444" opacity=".25" class="gl"/><path d="M-40 40V-30Q-40 -80 0 -80Q40 -80 40 -30V40Z" fill="#ef4444"/><path d="M-20 40V120M20 40V100" stroke="'+SLK+'" stroke-width="6"/></g>'+
+    '<g transform="translate(800 430)"><path d="M-170 -110H170L210 110H-210Z" fill="#1e3a8a" stroke="'+SLK+'" stroke-width="4"/>'+[-1,0,1].map(function(i){return '<path d="M'+(i*113-57)+' -110L'+(i*140-70)+' 110" stroke="#93c5fd" stroke-width="2"/>'}).join("")+'<path d="M-190 0H190" stroke="#93c5fd" stroke-width="2"/><circle cx="160" cy="-230" r="50" fill="#fde047" class="gl"/></g>'+
+    '<g transform="translate(1280 420)"><rect x="-85" y="-170" width="170" height="320" rx="26" fill="#0f172a" stroke="'+SLK+'" stroke-width="5"/><rect x="-70" y="-145" width="140" height="260" rx="10" fill="#22d3ee" opacity=".55" class="gl"/></g>'+
+    '<path d="M330 560V620H1280V590M800 560V620" stroke="'+CUL+'" stroke-width="6" fill="none" stroke-dasharray="20 20" style="animation:cpflow .8s linear infinite"/>',R?"Si МЕНЯЕТ МИР":"Si DUNYONI O‘ZGARTIRDI")}
+ ];
+ S[0].sfx=function(){U.tone(60,.8,"sawtooth",0,.03)};S[1].sfx=function(){[523,784].forEach(function(f,i){U.tone(f,.15,"square",1+i*.2,.03)})};
+ return F._player(host,S,fd,"chip")};
+
 })();
