@@ -10,7 +10,7 @@ window.PH_COURSES={
   sub:{uz:"IV asrdan — XIII asr boshlarigacha",ru:"С IV века до начала XIII века"},
   authors:{uz:"A. Zamonov, N. Ismatova va boshqalar",ru:"А. Замонов, Н. Исматова и др."},
   year:2022,
-  ready:[1,2,3,4,5,6,7,8,9,10,11,12,13],
+  ready:[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21],
   kinds:"nnnnnnnnnnnnnnnnnnnnnnnnnnnnnn",
   les:["1", "2", "3–4", "5", "6–7", "8–9", "10–11", "12–13", "14–15", "16–17", "18–19", "20–21", "22–23", "24–25", "26–27", "28–29", "30–31", "32–33", "34–35", "36–37", "38", "39–40", "41–42", "43–44", "45–46", "47–48", "49–50", "51–52", "53–54", "55–56"],
   titles:{uz:["Ajdodlarimizning ma’naviy qadriyatlari — jahon sivilizatsiyasi asoslaridan biri", "IV–VII asrlarda mamlakatimiz xalqlarining turmush tarzi", "IV–VII asrlarda Xorazm", "IV–V asrlarda xioniylar va kidariylar", "Eftaliylar", "Turk xoqonligi", "G‘arbiy Turk xoqonligi", "Mahalliy hokimliklarning tashkil topishi", "Turon xalqlarining harbiy san’ati", "VI–VII asrlarda Turon xalqlari madaniy hayoti", "VII–VIII asr boshlarida Turonda siyosiy vaziyat", "VIII asrda Xuroson va Movarounnahr", "Qarluqlar. O‘g‘uzlar. Tohiriylar", "Somoniylar", "Somoniylar davrida ijtimoiy-iqtisodiy hayot", "G‘aznaviylar", "Qoraxoniylar", "Saljuqiylar", "Xorazmshohlar davlati va uning yuksalishi", "Xorazmshohlar davlat boshqaruvi va ijtimoiy-iqtisodiy hayot", "Etnik jarayonlar va o‘zbek xalqining shakllanishi", "Mintaqada Islom dinining yoyilishi", "Ta’lim", "Aql-zakovat bilan bunyod etilgan boy ma’naviyat", "IX–XII asrlarda ilm-fan va madaniyatning yuksalishi", "Muhammad ibn Muso al-Xorazmiy", "Ahmad Farg‘oniy", "Abu Nasr Forobiy", "Abu Rayhon Beruniy", "Abu Ali ibn Sino"]},
