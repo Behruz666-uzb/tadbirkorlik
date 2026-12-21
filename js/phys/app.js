@@ -125,13 +125,48 @@ function navBtns(t,secs,sec){var ids=secs.map(function(s){return s.id}),i=ids.in
  '<span class="ln-dots">'+secs.map(function(s,k){return '<i class="'+(k===i?"on":"")+'"></i>'}).join("")+'</span>'+
  (nx?'<button class="pbtn" data-go="'+tk+nx.id+'">'+tr(nx.t)+ic("next")+'</button>':'<button class="pbtn" data-go="">'+ic("lib")+tr("Kutubxona")+'</button>')}
 
+/* ----- 45 daqiqalik dars rejasi va taymer ----- */
+var PLANW={theory:13,sim:6,film:3,video:4,problems:6,games:5,test:5},PLAN_INTRO=5,PLAN_END=2,LESSON=45;
+var PLANLBL={intro:"Tashkiliy qism va kirish",theory:"Yangi mavzu bayoni",sim:"Interaktiv mashg‘ulot",film:"Multfilm",video:"Video dars",problems:"Mustahkamlash: savollar",games:"O‘yin orqali mustahkamlash",test:"Baholash: yakuniy test",end:"Yakun va uyga vazifa"};
+function lessonPlan(t){var secs=secsOf(t).filter(function(s){if(s.id==="intro")return false;if(s.id==="video"){var key="g"+COURSE.id+"-t"+U.pad(t.n);return !!ytId(PH.videos[key]||t.video||"")}return true});
+ var rest=LESSON-PLAN_INTRO-PLAN_END,w=secs.map(function(s){return PLANW[s.id]||4}),sum=w.reduce(function(a,b){return a+b},0)||1,
+ m=w.map(function(x){return Math.max(2,Math.round(x*rest/sum))}),d=rest-m.reduce(function(a,b){return a+b},0),i=0;
+ while(d!==0&&m.length){var k=m.indexOf(Math.max.apply(null,m));if(d>0){m[i%m.length]++;d--}else{if(m[k]>2){m[k]--;d++}else break}i++}
+ var rows=[{id:"intro",t:PLANLBL.intro,m:PLAN_INTRO,ic:"intro"}];
+ secs.forEach(function(s,j){rows.push({id:s.id,t:PLANLBL[s.id]||s.t,sec:s.t,m:m[j],ic:s.ic})});
+ rows.push({id:"end",t:PLANLBL.end,m:PLAN_END,ic:"flag"});var a=0;rows.forEach(function(r){r.from=a;a+=r.m;r.to=a});return rows}
+var TKEY="ph-timer-"+SJ.id;
+function timerGet(){try{return JSON.parse(localStorage.getItem(TKEY)||"null")}catch(e){return null}}
+function timerSet(v){try{v?localStorage.setItem(TKEY,JSON.stringify(v)):localStorage.removeItem(TKEY)}catch(e){}}
+function fmtMS(sec){sec=Math.max(0,Math.round(sec));return Math.floor(sec/60)+":"+("0"+sec%60).slice(-2)}
+var timerIv=null;
+function timerTick(){var v=timerGet(),el=$("#lsnTimer");if(!v){if(el)el.remove();if(timerIv){clearInterval(timerIv);timerIv=null}return}
+ if(!el){el=document.createElement("button");el.id="lsnTimer";el.className="lsn-timer";document.body.appendChild(el);
+  el.onclick=function(){if(confirmStop())return};}
+ var el2=el,el_s=(Date.now()-v.start)/1000,left=LESSON*60-el_s,cur=null;
+ (v.rows||[]).forEach(function(r){if(el_s>=r.from*60&&el_s<r.to*60)cur=r});
+ el2.classList.toggle("over",left<=0);el2.classList.toggle("warn",left>0&&left<=300);
+ el2.innerHTML=ic("clock")+'<span><b>'+(left>0?fmtMS(left):"+"+fmtMS(-left))+'</b><small>'+tr("Mavzu")+' '+v.n+(cur?' · '+tr(cur.t):(left<=0?' · '+tr("Dars vaqti tugadi"):''))+'</small></span><i>'+ic("close")+'</i>';
+ $$(".pl-row").forEach(function(r){r.classList.toggle("now",!!(cur&&+r.dataset.n===v.n&&r.dataset.id===cur.id))})}
+function confirmStop(){var b=$("#lsnTimer");if(!b)return;if(b.dataset.ask){timerSet(null);timerTick();$$(".pl-start").forEach(function(x){x.classList.remove("on");x.innerHTML=ic("clock")+tr("Darsni boshlash (45 daqiqa)")});return true}
+ b.dataset.ask=1;b.classList.add("ask");var sm=b.querySelector("small");if(sm)sm.textContent=tr("To‘xtatish uchun yana bosing");setTimeout(function(){if(b){delete b.dataset.ask;b.classList.remove("ask")}},2500)}
+function timerStart(t,rows){timerSet({n:t.n,start:Date.now(),rows:rows.map(function(r){return {id:r.id,t:r.t,from:r.from,to:r.to}})});timerTick();if(!timerIv)timerIv=setInterval(timerTick,1000)}
+if(timerGet()){setTimeout(function(){timerTick();if(!timerIv)timerIv=setInterval(timerTick,1000)},300)}
+function planHTML(t){var rows=lessonPlan(t),tk="t"+U.pad(t.n)+"-",v=timerGet(),on=v&&v.n===t.n;
+ return '<div class="in-plan"><div class="pl-head"><div><div class="eyebrow">'+tr("Dars rejasi")+'</div><h3>'+ic("clock")+tr("45 daqiqalik dars")+'</h3></div>'+
+ '<button class="pbtn '+(on?"":"gold")+' pl-start'+(on?" on":"")+'" id="plStart">'+ic("clock")+tr(on?"Taymer ishlamoqda":"Darsni boshlash (45 daqiqa)")+'</button></div>'+
+ '<div class="pl-bar">'+rows.map(function(r,i){return '<span style="flex:'+r.m+';--i:'+i+'" title="'+esc(tr(r.t))+' · '+r.m+' '+tr("daq.")+'">'+r.m+'</span>'}).join("")+'</div>'+
+ '<ol class="pl-list">'+rows.map(function(r,i){var go=(r.id==="intro"||r.id==="end")?"":' data-go="'+tk+r.id+'"';
+  return '<li class="pl-row" style="--i:'+i+'" data-n="'+t.n+'" data-id="'+r.id+'"'+go+'><span class="pl-time">'+r.from+'–'+r.to+'′</span>'+ic(r.ic)+'<b>'+tr(r.t)+(r.sec&&tr(r.sec)!==tr(r.t)?'<small>'+tr(r.sec)+'</small>':'')+'</b><em>'+r.m+' '+tr("daq.")+'</em></li>'}).join("")+'</ol></div>'}
 /* ----- Kirish ----- */
 function secIntro(t,b){var ch=chOf(t.n);
  b.innerHTML='<div class="intro"><div class="in-q"><div class="eyebrow">'+tr("Savol")+'</div><h2>'+(t.hook?t.hook.q:"")+'</h2>'+(t.hook&&t.hook.art?'<div class="in-art">'+t.hook.art+'</div>':'')+
  (t.hook&&t.hook.a?'<button class="pbtn gold big" id="inA">'+ic("eye")+tr("Javobni ko‘rish")+'</button><div class="in-a" id="inAns" hidden>'+t.hook.a+'</div>':'')+'</div>'+
  (t.goals?'<div class="in-g"><div class="eyebrow">'+tr("Bu darsda")+'</div><ol>'+t.goals.map(function(g){return '<li>'+g+'</li>'}).join("")+'</ol>'+
- (t.page?'<small class="in-p">'+ic("theory")+(RU?"Учебник, с. ":"Darslik, ")+t.page+(RU?"":"-bet")+'</small>':'')+'</div>':'')+'</div>';
- var a=$("#inA");if(a)a.onclick=function(){$("#inAns").hidden=false;a.hidden=true;U.ok()}}
+ (t.page?'<small class="in-p">'+ic("theory")+(RU?"Учебник, с. ":"Darslik, ")+t.page+(RU?"":"-bet")+'</small>':'')+'</div>':'')+planHTML(t)+'</div>';
+ var a=$("#inA");if(a)a.onclick=function(){$("#inAns").hidden=false;a.hidden=true;U.ok()};
+ var ps=$("#plStart");if(ps)ps.onclick=function(){var v=timerGet();if(v&&v.n===t.n){confirmStop();return}timerStart(t,lessonPlan(t));ps.classList.add("on");ps.classList.remove("gold");ps.innerHTML=ic("clock")+tr("Taymer ishlamoqda");U.ok()};
+ timerTick()}
 
 /* ----- Nazariya (slaydlar) ----- */
 function block(s){var h='<div class="sl-in">'+(s.tag?'<div class="tag">'+s.tag+'</div>':'')+(s.h?'<h2>'+s.h+'</h2>':'');
