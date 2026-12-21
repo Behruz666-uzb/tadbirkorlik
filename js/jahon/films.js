@@ -1,0 +1,56 @@
+/* =========================================================
+   Jahon tarixi multfilmlari — haqiqiy xaritalar (PH_GEO, Natural Earth) asosida
+     sssr    — SSSRning parchalanishi: yagona davlatdan 15 mustaqil davlatga (3-mavzu)
+     yevropa — Sharqiy Yevropa 1989–2006: devor qulashi, birlashish va bo‘linishlar (2-mavzu)
+   Subtitrlar mavzu faylida: film:{art:"sssr",scenes:[{cap:[..]},..]}
+   ========================================================= */
+(function(){
+"use strict";
+var F=PH.FILMS,G=window.PH_GEO;if(!G)return;
+var SEA="#0e2c47",LAND="#2b4a5e",COAST="#0a1a2a",GOLD="#e3a857",INK="#07131f";
+/* box: [lon0,lat0,lon1,lat1] -> 1600×900 kadrga mos viewBox */
+function vbox(box){var pts=[],i;for(i=0;i<=8;i++){var lo=box[0]+(box[2]-box[0])*i/8;pts.push(G.p(lo,box[1]),G.p(lo,box[3]))}
+ for(i=0;i<=8;i++){var la=box[1]+(box[3]-box[1])*i/8;pts.push(G.p(box[0],la),G.p(box[2],la))}
+ var xs=pts.map(function(p){return p[0]}),ys=pts.map(function(p){return p[1]}),x0=Math.min.apply(null,xs),x1=Math.max.apply(null,xs),y0=Math.min.apply(null,ys),y1=Math.max.apply(null,ys),w=x1-x0,h=y1-y0,R=16/9;
+ if(w/h>R){var nh=w/R;y0-=(nh-h)/2;h=nh}else{var nw=h*R;x0-=(nw-w)/2;w=nw}return [x0,y0,w,h]}
+/* bitta kadr: fills {davlat:rang|[rang,kechikish]}, labels [[matn,lon,lat,o‘lcham,rang]], title, extra(svg, 1600×900 koordinatada) */
+function scene(box,fills,labels,title,extra,cls){var V=vbox(box),k=V[2]/1600,h='';
+ Object.keys(G.c).forEach(function(n){var f=fills[n],c=f?(f.join?f[0]:f):LAND,d=f&&f.join?f[1]:0;
+  h+='<path d="'+G.c[n]+'" fill="'+c+'" stroke="'+(f?"#fff":COAST)+'" stroke-width="'+((f?2.2:1.2)*k)+'" stroke-linejoin="round"'+(f?' class="mfIn" style="animation-delay:'+d+'s"':'')+'/>'});
+ var L=(labels||[]).map(function(l,i){var p=G.p(l[1],l[2]),fs=(l[3]||26)*k;return '<text class="mfLb" style="animation-delay:'+(l[5]!=null?l[5]:.6+i*.12)+'s;font:800 '+fs+'px Onest,sans-serif" x="'+p[0]+'" y="'+p[1]+'" text-anchor="middle" dominant-baseline="middle" fill="'+(l[4]||"#fff")+'" paint-order="stroke" stroke="rgba(7,19,31,.85)" stroke-width="'+(6*k)+'" stroke-linejoin="round">'+l[0]+'</text>'}).join("");
+ return '<svg class="mfS'+(cls?" "+cls:"")+'" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"><defs><style>.mfS .mfIn{animation:mfin .9s ease both}.mfS .mfLb{animation:mfap .8s ease both}.mfS .t{font-family:"Playfair Display",Georgia,serif;font-weight:900}.mfS .ap{animation:mfap 1s ease both}.mfS .d1{animation-delay:.8s}.mfS .d2{animation-delay:1.6s}'+
+  '@keyframes mfin{from{fill-opacity:0}}@keyframes mfap{from{opacity:0;transform:translateY(10px)}}@keyframes mfcr{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(260px) rotate(14deg);opacity:0}}@keyframes mfpl{50%{opacity:.3}}</style></defs>'+
+  '<rect width="1600" height="900" fill="'+SEA+'"/><svg x="0" y="0" width="1600" height="900" viewBox="'+V.join(" ")+'" preserveAspectRatio="xMidYMid slice">'+h+L+'</svg>'+(extra||"")+
+  (title?'<g class="ap"><rect x="'+(800-title.length*14-44)+'" y="26" width="'+(title.length*28+88)+'" height="78" rx="39" fill="'+INK+'" fill-opacity=".88" stroke="'+GOLD+'" stroke-width="3"/><text x="800" y="79" text-anchor="middle" class="t" font-size="44" fill="'+GOLD+'">'+title+'</text></g>':'')+'</svg>'}
+function fillAll(list,col,stagger){var o={};list.forEach(function(n,i){o[n]=stagger?[col,i*stagger]:col});return o}
+
+/* ---------- SSSR parchalanishi ---------- */
+var USSR=["Russia","Ukraine","Belarus","Moldova","Estonia","Latvia","Lithuania","Georgia","Armenia","Azerbaijan","Kazakhstan","Uzbekistan","Turkmenistan","Kyrgyzstan","Tajikistan"];
+var BX=[18,33,125,73];
+F.sssr=function(host,fd){
+ var red="#b0322b",col={Russia:"#e3a857",Ukraine:"#e9c46a",Belarus:"#f0c27b",Moldova:"#d8a25a",Estonia:"#6f9cf0",Latvia:"#7fa8f2",Lithuania:"#5f8fe8",Georgia:"#e07a5f",Armenia:"#e8907a",Azerbaijan:"#d66a50",Kazakhstan:"#38c3d3",Uzbekistan:"#2fb3c4",Turkmenistan:"#4fd0dd",Kyrgyzstan:"#27a3b4",Tajikistan:"#5bd8e4"};
+ var S=[
+  {svg:scene(BX,fillAll(USSR,red),[["SSSR",80,58,90,"#ffe7a8"]],"1922 — 1991")},
+  {svg:scene(BX,Object.assign(fillAll(USSR,red),{Estonia:["#6f9cf0",.6],Latvia:["#6f9cf0",.9],Lithuania:["#6f9cf0",1.2]}),[["Litva · Latviya · Estoniya",42,64,34,"#cfe3ff"]],"1990 · Boltiqbo‘yi")},
+  {svg:scene(BX,(function(){var o=fillAll(USSR,red);["Ukraine","Belarus","Moldova","Azerbaijan","Uzbekistan","Kyrgyzstan","Tajikistan","Armenia","Turkmenistan","Georgia","Estonia","Latvia","Lithuania"].forEach(function(n,i){o[n]=[col[n],.4+i*.25]});return o})(),
+   [["Ukraina 24.08",31,49.2,24],["O‘zbekiston 31.08",63.5,41.6,22],["Tojikiston 09.09",71,38.3,18],["Turkmaniston 27.10",59,38.9,18]],"1991-yil avgust — oktyabr")},
+  {svg:scene(BX,Object.assign(fillAll(USSR,"#5a3a3a"),{Russia:"#e3a857",Ukraine:"#e9c46a",Belarus:"#f0c27b"}),[["Rossiya",95,62,48],["Ukraina",31,49,26],["Belarus",28,53.6,22]],"1991-yil 8-dekabr · Belovej")},
+  {svg:scene(BX,(function(){var o={};USSR.forEach(function(n,i){o[n]=[col[n],i*.12]});return o})(),[["Rossiya",95,62,46],["Qozog‘iston",67,48,30],["O‘zbekiston",63.5,41.6,20],["15 mustaqil davlat",95,57.5,34,"#ffe7a8",2.2]],"Olmaota · MDH")}
+ ];
+ return F._player(host,S,fd,"sssr")};
+
+/* ---------- Sharqiy Yevropa 1989–2006 ---------- */
+var EB=[4,38,34,57];
+function wall(){var b="";for(var i=0;i<11;i++){var x=330+i*86;b+='<g'+(i>=4&&i<=6?' style="transform-origin:'+(x+40)+'px 800px;animation:mfcr 1.4s '+(1+(i-4)*.3)+'s ease-in forwards"':'')+'><rect x="'+x+'" y="560" width="82" height="240" fill="#c9c2b4" stroke="#8a8478" stroke-width="3"/><path d="M'+(x+10)+' '+(600+(i%3)*30)+'q20-20 40 0t30 10" stroke="'+["#e07a5f","#38c3d3","#e3a857"][i%3]+'" stroke-width="8" fill="none"/></g>'}
+ return '<g><rect x="0" y="790" width="1600" height="110" fill="#0a1a2a"/>'+b+'<text x="800" y="530" text-anchor="middle" style="font:900 64px Onest,sans-serif" fill="#ffe7a8" class="ap d2">BERLIN</text>'+[745,855].map(function(x,j){return '<g class="ap" style="animation-delay:2.4s"><circle cx="'+x+'" cy="660" r="28" fill="#e0b48a"/><path d="M'+(x-40)+' 790v-80q0-30 40-30t40 30v80z" fill="'+(j?"#2f7a4a":"#1d3f8a")+'"/></g>'}).join("")+'</g>'}
+F.yevropa=function(host,fd){
+ var S=[
+  {svg:scene(EB,{Poland:"#38c3d3"},[["Polsha",19.5,52,40],["«Birdamlik»",19.5,50.6,24,"#ffe7a8",1.4]],"1989 · Polsha")},
+  {svg:'<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"><defs><style>@keyframes mfcr{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(260px) rotate(14deg);opacity:0}}@keyframes mfap{from{opacity:0;transform:translateY(10px)}}.ap{animation:mfap 1s ease both}.d2{animation-delay:1.6s}</style></defs><rect width="1600" height="900" fill="#0b1d2e"/>'+[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15].map(function(i){return '<circle cx="'+(i*101%1600)+'" cy="'+(40+i*37%300)+'" r="2" fill="#fff" opacity=".5"/>'}).join("")+wall()+
+   '<g class="ap"><rect x="490" y="26" width="620" height="78" rx="39" fill="'+INK+'" fill-opacity=".88" stroke="'+GOLD+'" stroke-width="3"/><text x="800" y="79" text-anchor="middle" style="font:900 44px Playfair Display,Georgia,serif" fill="'+GOLD+'">1989-yil 9-noyabr · Berlin</text></g></svg>'},
+  {svg:scene(EB,{Germany:["#38c3d3",.3],Romania:["#e07a5f",1]},[["Germaniya 1990",10.5,51.2,30],["Ruminiya 1989",25,45.8,26,"#fff",1.4],["Timishoara",21.2,45.2,18,"#ffe7a8",1.8]],"Birlashish va qo‘zg‘olon")},
+  {svg:scene([9,45,25,52.5],{Czechia:["#a78bfa",.3],Slovakia:["#c4b0ff",.9]},[["Chexiya",15.3,49.8,40],["Slovakiya",19.6,48.7,36,"#fff",1.2]],"1993-yil 1-yanvar")},
+  {svg:scene([12,39.5,25,47.5],{Slovenia:["#e3a857",.2],Croatia:["#e9c46a",.5],"Bosnia and Herz.":["#d8a25a",.8],Macedonia:["#f0c27b",1.1],Serbia:["#e07a5f",1.4],Montenegro:["#ffd28a",1.7],Kosovo:["#ff9a7a",2]},[["Sloveniya",14.8,46.1,26],["Xorvatiya",16.2,45.4,28],["Bosniya",17.8,44.2,28],["Serbiya",20.9,44,30],["Chernogoriya 2006",19.3,42.75,22,"#ffe7a8",2],["Kosovo",20.9,42.6,20],["Makedoniya",21.7,41.6,24]],"Yugoslaviya: 1991 — 2006")}
+ ];
+ return F._player(host,S,fd,"yevropa")};
+})();

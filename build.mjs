@@ -27,6 +27,7 @@ if (isAdmin) {
   cpSync("index.html", "dist/index.html");
   cpSync("fizika.html", "dist/fizika.html");
   cpSync("tarix.html", "dist/tarix.html");
+  cpSync("jahon.html", "dist/jahon.html");
   cpSync("sw.js", "dist/sw.js");
   cpSync("css", "dist/css", { recursive: true });
   cpSync("js", "dist/js", { recursive: true });

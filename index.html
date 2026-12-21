@@ -16,7 +16,7 @@
 <style>
 .subj-pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(10.5rem,1fr));gap:1rem;margin-top:.6rem;width:100%}
 .subj-b{--c:var(--gold);position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;gap:.45rem;padding:1.6rem 1rem 1.3rem;border-radius:1.3rem;border:1.5px solid var(--line);background:var(--surface-2);color:var(--fg);font:inherit;cursor:pointer;transition:transform .18s,border-color .18s,box-shadow .18s}
-.subj-b.phys{--c:#22d3ee}.subj-b.tarix{--c:#e8794a}.subj-b[hidden]{display:none}
+.subj-b.phys{--c:#22d3ee}.subj-b.tarix{--c:#e8794a}.subj-b.jahon{--c:#38c3d3}.subj-b[hidden]{display:none}
 .subj-b::before{content:"";position:absolute;inset:-40% -20% auto;height:80%;background:radial-gradient(closest-side,color-mix(in srgb,var(--c) 22%,transparent),transparent);opacity:.7;transition:opacity .18s}
 .subj-b:hover,.subj-b:focus-visible{transform:translateY(-4px);border-color:var(--c);box-shadow:0 14px 34px -14px var(--c);outline:none}
 .subj-b:hover::before{opacity:1}
@@ -63,6 +63,7 @@
       <button class="subj-b" data-subj="iqtisod"><span class="ico"><svg class="i" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></span><b>Iqtisodiyot</b><small>8 · 9 · 11-sinf</small><span class="go">Ochish →</span></button>
       <button class="subj-b phys" data-subj="fizika"><span class="ico"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></svg></span><b>Fizika</b><small>8 · 9 · 10-sinf</small><span class="go">Ochish →</span></button>
       <button class="subj-b tarix" data-subj="tarix"><span class="ico"><svg class="i" viewBox="0 0 24 24"><path d="M7 4h11a2 2 0 0 1 2 2v1h-4M7 4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V7M7 4a2 2 0 0 1 2 2v12M11 9h4M11 13h4M11 17h2"/></svg></span><b>O‘zbekiston tarixi</b><small>11-sinf</small><span class="go">Ochish →</span></button>
+      <button class="subj-b jahon" data-subj="jahon"><span class="ico"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg></span><b>Jahon tarixi</b><small>11-sinf</small><span class="go">Ochish →</span></button>
     </div>
   </div>
 </div>
