@@ -1,6 +1,6 @@
 /* Fizika 9 · 9-mavzu: Ideal gaz holat tenglamasi (darslik, 30–32-betlar) · ikki tilli */
 (function(){
-PH.add({bi:1,n:9,page:30,title:L("Ideal gaz holat tenglamasi","Уравнение состояния идеального газа"),video:L("https://youtu.be/8_XmkR3Y6wU","https://youtu.be/eUaI5WWAVns"),
+PH.add({bi:1,n:9,page:30,title:L("Ideal gaz holatining tenglamalari","Уравнение состояния идеального газа"),video:L("https://youtu.be/8_XmkR3Y6wU","https://youtu.be/eUaI5WWAVns"),
 hook:{q:L("Havo shari yuqoriga ko‘tarilgani sari kattalashib boradi, garchi atrof sovuqroq bo‘lsa ham. Nega?","Воздушный шарик по мере подъёма раздувается, хотя наверху холоднее. Почему?"),
  a:L("Gaz holatini <b>uchta parametr</b> — p, V, T birgalikda belgilaydi. Yuqorida tashqi bosim ancha kamayadi, temperatura esa nisbatan kam pasayadi. pV/T = const bo‘lgani uchun bosim kamaysa, hajm ortadi.","Состояние газа определяют <b>три параметра</b> — p, V, T вместе. Наверху внешнее давление падает сильно, а температура — относительно мало. Так как pV/T = const, при уменьшении давления объём растёт.")},
 goals:[L("Gaz holat parametrlarini bilish","Знать параметры состояния газа"),L("Mendeleyev–Klapeyron tenglamasini qo‘llash","Применять уравнение Менделеева–Клапейрона"),L("Klapeyron tenglamasi bilan ikki holatni bog‘lash","Связывать два состояния уравнением Клапейрона")],

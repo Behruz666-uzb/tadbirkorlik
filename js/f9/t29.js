@@ -1,6 +1,6 @@
 /* Fizika 9 · 29-mavzu: Issiqlik mashinalari va ekologiya (darslik, 87–88-betlar) · ikki tilli */
 (function(){
-PH.add({bi:1,n:29,page:87,title:L("Issiqlik mashinalari va ekologiya","Тепловые машины и экология"),video:L("https://youtu.be/53uVaCNxntU","https://youtu.be/A533SZRI5MQ"),
+PH.add({bi:1,n:29,page:87,title:L("Issiqlik mashinalari va tabiatni muhofaza qilish","Тепловые машины и экология"),video:L("https://youtu.be/53uVaCNxntU","https://youtu.be/A533SZRI5MQ"),
 hook:{q:L("Toshkentda havo ifloslanishining asosiy manbai nima — zavodlarmi yoki avtomobillar?","Что главный источник загрязнения воздуха в Ташкенте — заводы или автомобили?"),
  a:L("Yirik shaharlarda havoga chiqariladigan zararli moddalarning katta qismini <b>avtotransport</b> beradi. Issiqlik mashinalari yoqilg‘i yonganda CO, CO₂, azot oksidlari, qurum chiqaradi va atmosferaga ko‘p issiqlik tarqatadi.","В больших городах большую часть вредных выбросов даёт <b>автотранспорт</b>. Тепловые машины при сгорании топлива выделяют CO, CO₂, оксиды азота, сажу и рассеивают в атмосферу много теплоты.")},
 goals:[L("Issiqlik mashinalarining atrof-muhitga ta’sirini bilish","Знать влияние тепловых машин на окружающую среду"),L("Ekologik muammolarni sanab berish","Перечислять экологические проблемы"),L("Atrof-muhitni muhofaza qilish yo‘llarini tushuntirish","Объяснять пути охраны окружающей среды")],

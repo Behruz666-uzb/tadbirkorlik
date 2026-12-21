@@ -1,6 +1,6 @@
 /* Fizika 9 · 19-mavzu: Amaliy mashg‘ulot. Moddalarda issiqlik muvozanatini o‘rganish (darslik, 63-bet) · ikki tilli */
 (function(){
-PH.add({bi:1,n:19,page:63,title:L("Amaliy mashg‘ulot. Moddalarda issiqlik muvozanatini o‘rganish","Практическое занятие. Изучение теплового равновесия в веществах"),video:L("https://youtu.be/pF1n7DWGLMI","https://youtu.be/bcmJcVmgs5k"),
+PH.add({bi:1,n:19,page:63,title:L("Amaliy mashg‘ulot. Jismlarda issiqlik muvozanatini o‘rganish","Практическое занятие. Изучение теплового равновесия в веществах"),video:L("https://youtu.be/pF1n7DWGLMI","https://youtu.be/bcmJcVmgs5k"),
 hook:{q:L("Issiq suvga sovuq suvli paket solsak, ularning temperaturalari qanday o‘zgaradi va qachon to‘xtaydi?","Если опустить пакет с холодной водой в горячую воду, как будут меняться температуры и когда это прекратится?"),
  a:L("Issiq suv soviydi, sovuq suv isiydi — ular <b>bir xil temperaturaga</b> yetguncha. Shundan keyin termometrlar ko‘rsatishi o‘zgarmaydi: issiqlik muvozanati qaror topdi.","Горячая вода остывает, холодная нагревается — пока температуры не станут <b>одинаковыми</b>. После этого показания термометров не меняются: установилось тепловое равновесие.")},
 goals:[L("Issiqlik muvozanatining qaror topishini kuzatish","Наблюдать установление теплового равновесия"),L("Temperatura–vaqt grafigini chizish","Строить график температура–время"),L("Muvozanat temperaturasi va vaqtini aniqlash","Определять температуру и время установления равновесия")],

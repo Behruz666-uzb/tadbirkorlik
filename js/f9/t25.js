@@ -1,6 +1,6 @@
 /* Fizika 9 · 25-mavzu: Laboratoriya ishi. Turli temperaturali suvlar aralashtirilganda issiqlik miqdorlarini taqqoslash (darslik, 73–80-betlar) · ikki tilli */
 (function(){
-PH.add({bi:1,n:25,page:73,title:L("Laboratoriya ishi. Turli temperaturali suvlar aralashtirilganda issiqlik miqdorlarini taqqoslash","Лабораторная работа. Сравнение количества теплоты при смешивании воды с различными температурами"),video:L("https://youtu.be/lKhKccbgDUc","https://youtu.be/vcH29Zwrj4s"),
+PH.add({bi:1,n:25,page:73,title:L("Laboratoriya ishi. Turli temperaturali suv aralashtirilganda issiqlik miqdorlarini taqqoslash","Лабораторная работа. Сравнение количества теплоты при смешивании воды с различными температурами"),video:L("https://youtu.be/lKhKccbgDUc","https://youtu.be/vcH29Zwrj4s"),
 hook:{q:L("Issiq suv bergan issiqlik sovuq suv olgan issiqlikka aniq teng bo‘ladimi?","Точно ли теплота, отданная горячей водой, равна теплоте, полученной холодной?"),
  a:L("Nazariy jihatdan — ha (Q₁ = Q₂). Amalda Q₂ biroz kichik chiqadi: issiqlikning bir qismi idishga va havoga ketadi. Bu laboratoriyada shuni tekshiramiz.","Теоретически — да (Q₁ = Q₂). На практике Q₂ немного меньше: часть теплоты уходит на сосуд и воздух. Это мы и проверим.")},
 goals:[L("Issiq suv bergan va sovuq suv olgan issiqlik miqdorlarini o‘lchash","Измерить теплоту, отданную горячей и полученную холодной водой"),L("Issiqlik balansini tajribada tekshirish","Проверить тепловой баланс на опыте"),L("Farqning sabablarini tushuntirish","Объяснить причины расхождения")],

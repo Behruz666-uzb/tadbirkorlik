@@ -132,4 +132,47 @@ F.otto=function(host,fd){var R=PL.ru;
  ];
  return F._player(host,S,fd,"otto")};
 
+
+/* =========================================================
+   LOW-POLY (uchburchak qirralar, sovuq ranglar): muzning erishi (T39)
+   ========================================================= */
+function lowpoly(inner,title,warm){var tri="",cols=warm?["#ffd6a5","#ffc8a2","#fec89a","#f8b98a","#ffd7ba"]:["#cfe8ff","#b8dcff","#a5d0f5","#dbefff","#c2e2ff"];
+ for(var i=0;i<9;i++)for(var j=0;j<6;j++){var x=i*200,y=j*180,c=cols[(i*7+j*3)%5],c2=cols[(i*3+j*5+2)%5];tri+='<path d="M'+x+' '+y+'L'+(x+200)+' '+y+'L'+x+' '+(y+180)+'Z" fill="'+c+'"/><path d="M'+(x+200)+' '+y+'L'+(x+200)+' '+(y+180)+'L'+x+' '+(y+180)+'Z" fill="'+c2+'"/>'}
+ return '<svg class="lpS" '+VB+'><defs><style>.lpS .lt{font-family:"Exo 2",sans-serif;font-weight:800}.lpS .ap{animation:lpap .8s ease both}.lpS .d1{animation-delay:.7s}.lpS .d2{animation-delay:1.5s}.lpS .d3{animation-delay:2.3s}.lpS .vib{animation:lpvib .18s linear infinite}@keyframes lpap{from{opacity:0;transform:translateY(24px)}}@keyframes lpvib{25%{transform:translate(3px,-2px)}75%{transform:translate(-3px,2px)}}@keyframes lpfall{to{transform:translate(var(--x),260px) rotate(40deg);opacity:.0}}</style></defs>'+tri+inner+
+ (title?'<g class="ap"><path d="M560 40H1040L1000 120H600Z" fill="#1e3a5f"/><text x="800" y="96" text-anchor="middle" class="lt" font-size="44" fill="#e0f2ff">'+title+'</text></g>':'')+'</svg>'}
+function hexMol(cx,cy,r,vib,broken){var s="";for(var k=0;k<6;k++){var a=k/6*Math.PI*2-Math.PI/2,x=cx+Math.cos(a)*r,y=cy+Math.sin(a)*r,a2=(k+1)/6*Math.PI*2-Math.PI/2,x2=cx+Math.cos(a2)*r,y2=cy+Math.sin(a2)*r;
+  var dx=broken?(Math.cos(a)*80*broken):0,dy=broken?(Math.sin(a)*60*broken+((k*37)%40)*broken):0;
+  if(!broken)s+='<path d="M'+x.toFixed(0)+' '+y.toFixed(0)+'L'+x2.toFixed(0)+' '+y2.toFixed(0)+'" stroke="#1e3a5f" stroke-width="8"/>';
+  s+='<g class="'+(vib?"vib":"")+'" style="animation-delay:'+(k*.03)+'s"><polygon points="'+(x+dx-34).toFixed(0)+','+(y+dy).toFixed(0)+' '+(x+dx).toFixed(0)+','+(y+dy-30).toFixed(0)+' '+(x+dx+34).toFixed(0)+','+(y+dy).toFixed(0)+' '+(x+dx).toFixed(0)+','+(y+dy+30).toFixed(0)+'" fill="#e63946" stroke="#1e3a5f" stroke-width="5"/></g>'}
+ return s}
+function lpTherm(x,y,v){return '<g><rect x="'+(x-22)+'" y="'+y+'" width="44" height="300" rx="22" fill="#fff" stroke="#1e3a5f" stroke-width="6"/><rect x="'+(x-10)+'" y="'+(y+300-v)+'" width="20" height="'+v+'" fill="#e63946"/><circle cx="'+x+'" cy="'+(y+320)+'" r="34" fill="#e63946" stroke="#1e3a5f" stroke-width="6"/></g>'}
+F.ice=function(host,fd){var R=PL.ru;
+ var S=[
+  {svg:lowpoly('<g class="ap d1">'+hexMol(650,470,170,false,0)+hexMol(1000,470,170,false,0)+'</g>'+lpTherm(1350,280,60)+'<g class="ap d2"><text x="1350" y="250" text-anchor="middle" class="lt" font-size="48" fill="#1e3a5f">−10 °C</text></g>',R?"Кристалл льда":"Muz kristali")},
+  {svg:lowpoly(hexMol(650,470,170,true,0)+hexMol(1000,470,170,true,0)+lpTherm(1350,280,140)+'<g class="ap d1"><text x="1350" y="250" text-anchor="middle" class="lt" font-size="48" fill="#1e3a5f">0 °C</text></g><g class="ap d2"><text x="300" y="800" class="lt" font-size="56" fill="#e63946">+ Q</text></g>',R?"Нагреваем":"Isitamiz")},
+  {svg:lowpoly(hexMol(650,470,170,true,.5)+hexMol(1000,470,170,true,.5)+lpTherm(1350,280,140)+'<g class="ap d1"><text x="1350" y="250" text-anchor="middle" class="lt" font-size="48" fill="#1e3a5f">0 °C</text><text x="800" y="820" text-anchor="middle" class="lt" font-size="52" fill="#1e3a5f">'+(R?"решётка рушится":"panjara buzilmoqda")+'</text></g>',R?"Плавление":"Erish",true)},
+  {svg:lowpoly(hexMol(650,470,170,true,1)+hexMol(1000,470,170,true,1)+lpTherm(1350,280,140)+'<g class="ap d1"><rect x="380" y="560" width="840" height="140" rx="20" fill="#1e3a5f"/><text x="800" y="652" text-anchor="middle" class="lt" font-size="62" fill="#ffd6a5">λ = 334 kJ/kg</text></g>',R?"Вода!":"Suv!",true)},
+  {svg:lowpoly('<g class="ap">'+hexMol(650,470,170,false,0)+hexMol(1000,470,170,false,0)+'</g><g class="ap d1"><text x="800" y="820" text-anchor="middle" class="lt" font-size="56" fill="#1e3a5f">− Q = λm</text></g>',R?"Кристаллизация":"Qotish")}
+ ];
+ return F._player(host,S,fd,"ice")};
+
+/* =========================================================
+   MO‘M QALAM (bolalar rasmi, qog‘oz to‘qimasi): suv aylanishi (T41)
+   ========================================================= */
+function crayon(inner,title){return '<svg class="crS" '+VB+'><defs><filter id="crf"><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="7"/></filter><filter id="crp"><feTurbulence baseFrequency=".04" numOctaves="3" seed="3"/><feColorMatrix values="0 0 0 0 .97  0 0 0 0 .95  0 0 0 0 .89  0 0 0 .25 0"/></filter>'+
+ '<style>.crS .cr{filter:url(#crf)}.crS .ct{font-family:"Comic Sans MS","Patrick Hand","Exo 2",cursive;font-weight:700}.crS .ap{animation:crap .8s ease both}.crS .d1{animation-delay:.7s}.crS .d2{animation-delay:1.5s}@keyframes crap{from{opacity:0;transform:scale(.8)}}@keyframes crup{0%{transform:translateY(0);opacity:0}30%{opacity:1}100%{transform:translateY(-300px);opacity:0}}@keyframes crdn{0%{transform:translateY(0);opacity:0}20%{opacity:1}100%{transform:translateY(340px);opacity:0}}@keyframes crsun{to{transform:rotate(360deg)}}</style></defs>'+
+ '<rect width="1600" height="900" fill="#fbf7ee"/><rect width="1600" height="900" filter="url(#crp)"/><g class="cr">'+inner+'</g>'+(title?'<g class="ap"><text x="800" y="96" text-anchor="middle" class="ct" font-size="64" fill="#3d405b">'+title+'</text></g>':'')+'</svg>'}
+function crSun(x,y){var r="";for(var i=0;i<12;i++){var a=i/12*Math.PI*2;r+='<path d="M'+(x+Math.cos(a)*90).toFixed(0)+' '+(y+Math.sin(a)*90).toFixed(0)+'L'+(x+Math.cos(a)*140).toFixed(0)+' '+(y+Math.sin(a)*140).toFixed(0)+'" stroke="#f4a261" stroke-width="14" stroke-linecap="round"/>'}return '<g style="transform-origin:'+x+'px '+y+'px;animation:crsun 20s linear infinite">'+r+'</g><circle cx="'+x+'" cy="'+y+'" r="75" fill="#ffd166" stroke="#f4a261" stroke-width="8"/>'}
+function crSea(){return '<path d="M0 700Q100 670 200 700T400 700T600 700T800 700T1000 700T1200 700T1400 700T1600 700V900H0Z" fill="#48cae4" stroke="#0077b6" stroke-width="8"/>'}
+function crCloud(x,y,s,c){return '<g transform="translate('+x+','+y+') scale('+(s||1)+')"><path d="M-160 40Q-200 -30 -120 -50Q-110 -120 -20 -110Q40 -170 110 -100Q190 -110 190 -20Q240 30 170 60Z" fill="'+(c||"#fff")+'" stroke="#6c757d" stroke-width="8"/></g>'}
+F.cloud=function(host,fd){var R=PL.ru;
+ var S=[
+  {svg:crayon(crSun(1300,250)+crSea()+[0,1,2,3,4].map(function(i){return '<path d="M'+(400+i*160)+' 680q-20 -40 0 -80q20 -40 0 -80" stroke="#90e0ef" stroke-width="12" fill="none" stroke-linecap="round" style="animation:crup 3s '+(i*.5)+'s ease-out infinite"/>'}).join(""),R?"Испарение":"Bug‘lanish")},
+  {svg:crayon(crSun(1350,220)+crSea()+'<g class="ap d1">'+crCloud(700,300,1.3)+'</g><g class="ap d2"><text x="700" y="480" text-anchor="middle" class="ct" font-size="48" fill="#3d405b">'+(R?"холодно наверху":"yuqorida sovuq")+'</text></g>',R?"Облако":"Bulut")},
+  {svg:crayon(crSea()+crCloud(700,280,1.4,"#adb5bd")+crCloud(1100,240,1.1,"#adb5bd")+Array.from({length:18},function(_,i){return '<path d="M'+(500+i*45)+' '+(380+(i%3)*20)+'l-10 40" stroke="#0077b6" stroke-width="10" stroke-linecap="round" style="animation:crdn 1.4s '+((i%6)*.2)+'s linear infinite"/>'}).join(""),R?"Дождь":"Yomg‘ir")},
+  {svg:crayon('<rect x="0" y="0" width="1600" height="900" fill="#14213d" opacity=".12"/><circle cx="1300" cy="220" r="80" fill="#e9ecef" stroke="#adb5bd" stroke-width="6"/><path d="M0 760H1600V900H0Z" fill="#80b918" stroke="#55a630" stroke-width="8"/>'+Array.from({length:22},function(_,i){var x=60+i*70;return '<path d="M'+x+' 770q-10 -70 -30 -110M'+(x+14)+' 770q6 -80 24 -120" stroke="#2b9348" stroke-width="10" fill="none" stroke-linecap="round"/><circle class="ap d1" cx="'+(x-30)+'" cy="660" r="9" fill="#caf0f8" stroke="#0096c7" stroke-width="3"/>'}).join(""),R?"Роса":"Shudring")},
+  {svg:crayon(crSun(260,230)+crSea()+crCloud(1100,260,1.2)+'<g class="ap d1"><path d="M480 600Q600 300 900 260" stroke="#e76f51" stroke-width="12" fill="none" stroke-dasharray="20 18"/><path d="M1180 380Q1250 560 1100 680" stroke="#e76f51" stroke-width="12" fill="none" stroke-dasharray="20 18"/><path d="M905 255l-40-4 20 34z" fill="#e76f51"/><path d="M1095 690l12-38 26 30z" fill="#e76f51"/></g>',R?"Круговорот воды":"Suvning aylanishi")}
+ ];
+ return F._player(host,S,fd,"cloud")};
+
 })();
