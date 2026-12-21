@@ -44,48 +44,93 @@
 </div>
 
 <div class="adm-app" id="aApp" hidden>
-  <header class="adm-top">
-    <div class="adm-brand"><span class="adm-logo"><svg class="i" viewBox="0 0 24 24"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span><div><small data-t="Interaktiv darsliklar">Interaktiv darsliklar</small><b data-t="Admin panel">Admin panel</b></div></div>
-    <div class="adm-actions">
-      <span class="chip adm-who" id="aWho"></span>
-      <button class="btn" id="aLang"></button>
-      <button class="btn" id="aTheme" aria-label="Rang"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
-      <button class="btn" id="aOut"><svg class="i" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg><span data-t="Chiqish">Chiqish</span></button>
+  <header class="a-top">
+    <div class="a-brand">
+      <span class="a-logo"><svg class="i" viewBox="0 0 24 24"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
+      <div><small data-t="Interaktiv darsliklar">Interaktiv darsliklar</small><b data-t="Admin panel">Admin panel</b></div>
+    </div>
+    <nav class="a-nav" id="aNav" role="tablist">
+      <button role="tab" data-sec="users"><svg class="i" viewBox="0 0 24 24"><circle cx="9" cy="7" r="3"/><path d="M3 21v-2a6 6 0 0112 0v2"/><path d="M16 3.1a4 4 0 010 7.8M21 21v-2a6 6 0 00-4-5.6"/></svg><span data-t="O‘qituvchilar">O‘qituvchilar</span><em id="nUsers">0</em></button>
+      <button role="tab" data-sec="videos"><svg class="i" viewBox="0 0 24 24"><rect x="2" y="5" width="15" height="14" rx="2"/><path d="M17 10l5-3v10l-5-3z"/></svg><span data-t="Videolar">Videolar</span></button>
+      <button role="tab" data-sec="security"><svg class="i" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg><span data-t="Xavfsizlik">Xavfsizlik</span><i class="a-dot" id="nPwDot" hidden></i></button>
+    </nav>
+    <div class="a-acts">
+      <span class="a-who" id="aWho"></span>
+      <button class="a-ib" id="aLang" title="Til"></button>
+      <button class="a-ib" id="aTheme" aria-label="Rang"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+      <button class="a-ib a-out" id="aOut"><svg class="i" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg><span data-t="Chiqish">Chiqish</span></button>
     </div>
   </header>
-  <main class="adm-main">
-    <div class="adm-banner" id="aDemo" hidden data-t="DEMO rejim: server ulanmagan, o‘zgarishlar faqat shu brauzerda saqlanadi.">DEMO rejim: server ulanmagan, o‘zgarishlar faqat shu brauzerda saqlanadi.</div>
-    <div class="adm-banner warn" id="aDefPw" hidden><span data-t="Siz boshlang‘ich paroldan foydalanyapsiz. Xavfsizlik uchun uni pastdagi «Xavfsizlik» bo‘limida almashtiring.">Siz boshlang‘ich paroldan foydalanyapsiz. Xavfsizlik uchun uni pastdagi «Xavfsizlik» bo‘limida almashtiring.</span></div>
-    <div class="adm-stats">
-      <div class="stat"><span data-t="Ruxsat berilganlar">Ruxsat berilganlar</span><b id="sUsers">0</b></div>
-      <div class="stat"><span data-t="Video biriktirilgan mavzular">Video biriktirilgan mavzular</span><b id="sVids">0 / 30</b></div>
-      <div class="stat"><span data-t="Oxirgi qo‘shilgan">Oxirgi qo‘shilgan</span><b id="sLast" class="sm">—</b></div>
-    </div>
-    <div class="adm">
-      <section class="panel">
-        <h3><svg class="i" viewBox="0 0 24 24"><circle cx="9" cy="7" r="3"/><path d="M3 21v-2a6 6 0 0112 0v2"/><path d="M16 3.1a4 4 0 010 7.8M21 21v-2a6 6 0 00-4-5.6"/></svg><span data-t="Ruxsat berilgan emaillar">Ruxsat berilgan emaillar</span></h3>
-        <p class="note" style="margin-top:0" data-t="Email qo‘shganingizda unga shaxsiy kirish kodi yaratiladi. Kodni o‘qituvchiga bering: u saytga email va shu kod bilan kiradi. Ro‘yxatda yo‘q emaillarga «Siz kira olmaysiz» sahifasi chiqadi.">Email qo‘shganingizda unga shaxsiy kirish kodi yaratiladi. Kodni o‘qituvchiga bering: u saytga email va shu kod bilan kiradi. Ro‘yxatda yo‘q emaillarga «Siz kira olmaysiz» sahifasi chiqadi.</p>
-        <form class="addf" id="addF"><input id="addE" type="email" required placeholder="email@gmail.com" autocomplete="off"><input id="addN" type="text"><button class="btn gold" type="submit" data-t="Qo‘shish">Qo‘shish</button>
-          <div class="gpick" id="addG"><span data-t="Ochiladigan sinflar:">Ochiladigan sinflar:</span></div></form>
-        <div class="lib-search" style="margin-bottom:.8rem"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg><input id="eQ" type="search"></div>
-        <div class="elist" id="eList"><div class="spinner" style="margin:1rem auto"></div></div>
-      </section>
-      <section class="panel">
-        <h3><svg class="i" viewBox="0 0 24 24"><rect x="2" y="5" width="15" height="14" rx="2"/><path d="M17 10l5-3v10l-5-3z"/></svg><span data-t="Mavzular videolari">Mavzular videolari</span></h3>
-        <p class="note" style="margin-top:0" data-t="Har mavzuga YouTube havolasini qo‘ying. U saytdagi «Video dars» bo‘limida chiqadi.">Har mavzuga YouTube havolasini qo‘ying. U saytdagi «Video dars» bo‘limida chiqadi.</p>
-        <div class="vtabs" id="vTabs" role="tablist"></div>
-        <p class="vnote" id="vNote"></p>
-        <div id="vList"></div>
-      </section>
-    </div>
-    <section class="panel adm-sec">
-      <h3><svg class="i" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg><span data-t="Xavfsizlik: admin parolini almashtirish">Xavfsizlik: admin parolini almashtirish</span></h3>
-      <form class="pwf" id="pwF">
-        <input id="pwOld" type="password" required autocomplete="current-password">
-        <input id="pwNew" type="password" required minlength="8" autocomplete="new-password">
-        <input id="pwNew2" type="password" required minlength="8" autocomplete="new-password">
-        <button class="btn gold" type="submit" data-t="Parolni almashtirish">Parolni almashtirish</button>
-      </form>
+
+  <main class="a-main">
+    <div class="a-banner" id="aDemo" hidden><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16v.01"/></svg><span data-t="DEMO rejim: server ulanmagan, o‘zgarishlar faqat shu brauzerda saqlanadi.">DEMO rejim</span></div>
+    <div class="a-banner warn" id="aDefPw" hidden><svg class="i" viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v4M12 17v.01"/></svg><span data-t="Siz boshlang‘ich paroldan foydalanyapsiz. Uni «Xavfsizlik» bo‘limida almashtiring.">Siz boshlang‘ich paroldan foydalanyapsiz.</span><button class="a-link" data-go="security" data-t="Almashtirish">Almashtirish</button></div>
+
+    <!-- ============ O‘QITUVCHILAR ============ -->
+    <section class="a-sec" id="secUsers" data-secp="users">
+      <div class="a-stats">
+        <div class="a-stat"><span class="a-sic c1"><svg class="i" viewBox="0 0 24 24"><circle cx="9" cy="7" r="3"/><path d="M3 21v-2a6 6 0 0112 0v2"/></svg></span><div><b id="sUsers">0</b><span data-t="O‘qituvchilar">O‘qituvchilar</span></div></div>
+        <div class="a-stat"><span class="a-sic c2"><svg class="i" viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg></span><div><b id="sActive">0</b><span data-t="Saytga kirgan">Saytga kirgan</span></div></div>
+        <div class="a-stat"><span class="a-sic c3"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><b id="sIdle">0</b><span data-t="Hali kirmagan">Hali kirmagan</span></div></div>
+        <div class="a-stat"><span class="a-sic c4"><svg class="i" viewBox="0 0 24 24"><rect x="2" y="5" width="15" height="14" rx="2"/><path d="M17 10l5-3v10l-5-3z"/></svg></span><div><b id="sVids">0</b><span data-t="Qo‘shimcha videolar">Qo‘shimcha videolar</span></div></div>
+      </div>
+
+      <div class="a-grid">
+        <div class="a-card a-add">
+          <div class="a-ch"><h2 data-t="Yangi o‘qituvchi">Yangi o‘qituvchi</h2><p data-t="Email qo‘shilganda shaxsiy kirish kodi yaratiladi. O‘qituvchi saytga email va shu kod bilan kiradi.">…</p></div>
+          <form id="addF" class="a-form" autocomplete="off">
+            <label class="a-fl"><span>Email</span><input id="addE" type="email" required placeholder="ustoz@gmail.com"></label>
+            <label class="a-fl"><span data-t="Izoh">Izoh</span><input id="addN" type="text"></label>
+            <div class="a-fl"><span data-t="Ochiladigan fan va sinflar">Ochiladigan fan va sinflar</span><div class="a-gp" id="addG"></div></div>
+            <button class="a-btn gold wide" type="submit" id="addGo"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span data-t="Qo‘shish va kod olish">Qo‘shish va kod olish</span></button>
+          </form>
+        </div>
+
+        <div class="a-card a-list">
+          <div class="a-lh">
+            <h2 data-t="Ruxsat berilganlar">Ruxsat berilganlar</h2>
+            <div class="a-tools">
+              <label class="a-search"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg><input id="eQ" type="search"></label>
+              <div class="a-seg" id="eF"><button data-ef="all" class="on" data-t="Hammasi">Hammasi</button><button data-ef="in" data-t="Kirgan">Kirgan</button><button data-ef="new" data-t="Kirmagan">Kirmagan</button></div>
+            </div>
+          </div>
+          <div id="eList" class="a-rows"><div class="spinner" style="margin:2rem auto"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ VIDEOLAR ============ -->
+    <section class="a-sec" id="secVideos" data-secp="videos" hidden>
+      <div class="a-card">
+        <div class="a-ch row">
+          <div><h2 data-t="Mavzular videolari">Mavzular videolari</h2><p id="vNote"></p></div>
+        </div>
+        <div class="a-vsel">
+          <div class="a-seg big" id="vSubj"></div>
+          <div class="a-pills" id="vTabs"></div>
+        </div>
+        <div class="a-vbar">
+          <div class="a-prog"><div class="a-progt"><b id="vCount">0 / 0</b><span id="vBook"></span></div><div class="a-pbar"><i id="vBar"></i></div></div>
+          <label class="a-search"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg><input id="vQ" type="search"></label>
+          <label class="a-tog"><input type="checkbox" id="vEmpty"><span data-t="Faqat videosizlar">Faqat videosizlar</span></label>
+        </div>
+        <div id="vList" class="a-vlist"></div>
+      </div>
+    </section>
+
+    <!-- ============ XAVFSIZLIK ============ -->
+    <section class="a-sec" id="secSecurity" data-secp="security" hidden>
+      <div class="a-card a-narrow">
+        <div class="a-ch"><h2 data-t="Admin parolini almashtirish">Admin parolini almashtirish</h2><p data-t="Yangi parol kamida 8 belgidan iborat bo‘lsin. Harf, raqam va belgilarni aralashtiring.">…</p></div>
+        <form class="a-form" id="pwF">
+          <label class="a-fl"><span data-t="Joriy parol">Joriy parol</span><input id="pwOld" type="password" required autocomplete="current-password"></label>
+          <label class="a-fl"><span data-t="Yangi parol">Yangi parol</span><input id="pwNew" type="password" required minlength="8" autocomplete="new-password"></label>
+          <div class="a-meter"><i id="pwBar"></i></div><small class="a-hint" id="pwHint"></small>
+          <label class="a-fl"><span data-t="Yangi parolni takrorlang">Yangi parolni takrorlang</span><input id="pwNew2" type="password" required minlength="8" autocomplete="new-password"></label>
+          <label class="a-tog"><input type="checkbox" id="pwShow"><span data-t="Parollarni ko‘rsatish">Parollarni ko‘rsatish</span></label>
+          <button class="a-btn gold wide" type="submit" data-t="Parolni almashtirish">Parolni almashtirish</button>
+        </form>
+      </div>
     </section>
   </main>
 </div>
