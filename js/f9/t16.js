@@ -1,7 +1,7 @@
 /* Fizika 9 · 16-mavzu: Termodinamikada ish (darslik, 53–54-betlar) · ikki tilli */
 (function(){
 var PV='<svg viewBox="0 0 360 200"><g font-family="Exo 2" font-weight="800" font-size="15"><path d="M50 15V175H340" stroke="#e2e8f0" stroke-width="3" fill="none"/><rect x="110" y="70" width="160" height="105" fill="#fbbf24" fill-opacity=".35"/><path d="M110 70H270" stroke="#fb7185" stroke-width="5"/><text x="20" y="25" fill="#e2e8f0">p</text><text x="330" y="195" fill="#e2e8f0">V</text><text x="180" y="135" fill="#fbbf24">A = pΔV</text><text x="100" y="195" fill="#e2e8f0">V₁</text><text x="260" y="195" fill="#e2e8f0">V₂</text></g></svg>';
-PH.add({bi:1,n:16,page:53,title:L("Termodinamikada ish","Работа в термодинамике"),video:L("https://youtu.be/iP90GqmzwjE","https://youtu.be/T72IA5QmUZU"),
+PH.add({bi:1,n:16,page:53,title:L("Termodinamikada ish","Работа в термодинамике"),video:L("https://youtu.be/_2xbVzsQn7Q","https://youtu.be/T72IA5QmUZU"),
 hook:{q:L("Bug‘ mashinasi yoki avtomobil dvigateli qanday qilib issiqlikdan harakat oladi?","Как паровая машина или двигатель автомобиля получают движение из теплоты?"),
  a:L("Qizdirilgan gaz kengayib, porshenni itaradi — ya’ni <b>ish bajaradi</b>. O‘zgarmas bosimda bu ish A = p·ΔV ga teng va p–V grafigida jarayon chizig‘i ostidagi <b>yuzaga</b> teng.","Нагретый газ расширяется и толкает поршень — то есть <b>совершает работу</b>. При постоянном давлении эта работа A = p·ΔV и равна <b>площади</b> под линией процесса на графике p–V.")},
 goals:[L("Termodinamik ish formulasini keltirib chiqarish","Выводить формулу работы в термодинамике"),L("Ishning ishorasini aniqlash","Определять знак работы"),L("p–V grafigida ishni yuza sifatida topish","Находить работу как площадь на графике p–V")],

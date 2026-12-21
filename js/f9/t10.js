@@ -1,7 +1,7 @@
 /* Fizika 9 · 10-mavzu: Izotermik jarayon (darslik, 33–34-betlar) · ikki tilli */
 (function(){
 var GR='<svg viewBox="0 0 360 200"><g font-family="Exo 2" font-weight="800" font-size="15"><path d="M50 15V175H340" stroke="#e2e8f0" stroke-width="3" fill="none"/><path d="M70 30Q110 130 320 158" stroke="#a78bfa" stroke-width="4" fill="none"/><path d="M85 20Q140 110 320 140" stroke="#fb7185" stroke-width="4" fill="none"/><text x="20" y="25" fill="#e2e8f0">p</text><text x="330" y="195" fill="#e2e8f0">V</text><text x="240" y="160" fill="#a78bfa">T₁</text><text x="250" y="118" fill="#fb7185">T₂ > T₁</text></g></svg>';
-PH.add({bi:1,n:10,page:33,title:L("Izotermik jarayon","Изотермический процесс"),video:L("https://youtu.be/T_sPs4PwgJY","https://youtu.be/RETZXUDfDhc"),
+PH.add({bi:1,n:10,page:33,title:L("Izotermik jarayon","Изотермический процесс"),video:L("https://youtu.be/1XoOcr32X6A","https://youtu.be/RETZXUDfDhc"),
 hook:{q:L("Shpritsning uchini barmoq bilan berkitib porshenni bossangiz, nega uni oxirigacha bosa olmaysiz?","Если зажать пальцем носик шприца и давить на поршень, почему его не удаётся вдавить до конца?"),
  a:L("Hajm kamaygan sari ichidagi havo bosimi ortadi. Temperatura o‘zgarmasa, hajm 2 marta kamaysa — bosim 2 marta ortadi: <b>pV = const</b> (Boyl–Mariott qonuni).","С уменьшением объёма давление воздуха внутри растёт. Если температура не меняется, при уменьшении объёма в 2 раза давление вырастает в 2 раза: <b>pV = const</b> (закон Бойля–Мариотта).")},
 goals:[L("Izojarayon va izotermik jarayon ta’rifini bilish","Знать определения изопроцесса и изотермического процесса"),L("Boyl–Mariott qonunini qo‘llash","Применять закон Бойля–Мариотта"),L("Izoterma grafiklarini o‘qish","Читать графики изотерм")],

@@ -1,6 +1,6 @@
 /* Fizika 9 · 3-mavzu: Modda miqdori (darslik, 12–15-betlar) · ikki tilli */
 (function(){
-PH.add({bi:1,n:3,page:12,title:L("Modda miqdori","Количество вещества"),video:L("https://youtu.be/j-OKVREJ3AE","https://youtu.be/DIIfSEOP1r4"),
+PH.add({bi:1,n:3,page:12,title:L("Modda miqdori","Количество вещества"),video:L("https://youtu.be/R7pA1YITpE4","https://youtu.be/DIIfSEOP1r4"),
 hook:{q:L("Bir stakan suvda (180 g) nechta molekula bor? Taxmin qiling: million? milliard?","Сколько молекул в стакане воды (180 г)? Попробуйте угадать: миллион? миллиард?"),
  a:L("180 g suv — bu 10 mol, ya’ni 10 · 6,02·10²³ ≈ <b>6·10²⁴</b> ta molekula! Agar ularni sekundiga bittadan sanasak, Koinot yoshidan ming millionlab marta ko‘p vaqt kerak bo‘ladi. Shuning uchun molekulalar «dona» bilan emas, <b>mol</b> bilan sanaladi.","180 г воды — это 10 моль, то есть 10 · 6,02·10²³ ≈ <b>6·10²⁴</b> молекул! Если считать по одной в секунду, понадобятся миллиарды возрастов Вселенной. Поэтому молекулы считают не «штуками», а <b>молями</b>.")},
 goals:[L("Mol, Avogadro doimiysi va molyar massa tushunchalarini bilish","Знать понятия моль, постоянная Авогадро, молярная масса"),L("Molekulalar soni va konsentratsiyasini hisoblash","Вычислять число молекул и их концентрацию"),L("Formulalarni masalalarda qo‘llash","Применять формулы в задачах")],

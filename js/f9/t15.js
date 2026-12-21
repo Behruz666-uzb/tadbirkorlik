@@ -1,6 +1,6 @@
 /* Fizika 9 · 15-mavzu: Ichki energiya (darslik, 50–52-betlar) · ikki tilli */
 (function(){
-PH.add({bi:1,n:15,page:50,title:L("Ichki energiya","Внутренняя энергия"),video:L("https://youtu.be/CsbtrXW6CpA","https://youtu.be/WQF4pYIGCoM"),
+PH.add({bi:1,n:15,page:50,title:L("Ichki energiya","Внутренняя энергия"),video:L("https://youtu.be/o-ocdlQPG_A","https://youtu.be/WQF4pYIGCoM"),
 hook:{q:L("Qo‘llaringizni bir-biriga ishqalasangiz isiydi, issiq choy esa stolda soviydi. Ikkala holda ham nima o‘zgaradi?","Потрите ладони — они нагреются; горячий чай на столе остывает. Что меняется в обоих случаях?"),
  a:L("Jismlarning <b>ichki energiyasi</b> — ularni tashkil etuvchi molekulalar energiyasi. Ishqalanganda u <b>ish bajarish</b> hisobiga ortadi, choyda esa <b>issiqlik uzatish</b> natijasida kamayadi.","<b>Внутренняя энергия</b> тел — энергия составляющих их молекул. При трении она растёт за счёт <b>совершения работы</b>, у чая — убывает в результате <b>теплопередачи</b>.")},
 goals:[L("Termodinamika va ichki energiya tushunchalarini bilish","Знать понятия термодинамики и внутренней энергии"),L("Ideal gaz ichki energiyasini hisoblash","Вычислять внутреннюю энергию идеального газа"),L("Ichki energiyani o‘zgartirish usullarini tushuntirish","Объяснять способы изменения внутренней энергии")],

@@ -1,6 +1,6 @@
 /* Fizika 9 · 8-mavzu: Masalalar yechish (darslik, 28–29-betlar) · ikki tilli */
 (function(){
-PH.add({bi:1,n:8,page:28,title:L("Masalalar yechish","Решение задач"),video:L("https://youtu.be/JdiEmx272j0","https://youtu.be/tYFXMbFyano"),
+PH.add({bi:1,n:8,page:28,title:L("Masalalar yechish","Решение задач"),video:L("https://youtu.be/OOPH2Ms5wRA","https://youtu.be/tYFXMbFyano"),
 hook:{q:L("Kosmosdagi siyrak gazda temperatura millionlab gradus bo‘lishi mumkin, lekin u yerda kosmonavt «kuyib» qolmaydi. Nega?","В разреженном газе космоса температура может достигать миллионов градусов, но космонавт там не «сгорит». Почему?"),
  a:L("Temperatura — bitta molekulaning o‘rtacha energiyasi o‘lchovi. Lekin molekulalar juda kam (n juda kichik), shuning uchun bosim p = nkT va jismga uzatiladigan issiqlik juda kichik.","Температура — мера средней энергии одной молекулы. Но молекул очень мало (n очень мала), поэтому давление p = nkT и передаваемое телу тепло ничтожны.")},
 goals:[L("Ē = (3/2)kT, p = nkT, ῡ = √(3RT/M) formulalarini qo‘llash","Применять формулы Ē = (3/2)kT, p = nkT, ῡ = √(3RT/M)"),L("Temperaturani Kelvin shkalasiga o‘tkazishni unutmaslik","Не забывать переводить температуру в кельвины"),L("Nisbatlar orqali masala yechish","Решать задачи через отношения")],

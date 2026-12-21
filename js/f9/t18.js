@@ -1,6 +1,6 @@
 /* Fizika 9 · 18-mavzu: Masalalar yechish (darslik, 60–62-betlar) · ikki tilli */
 (function(){
-PH.add({bi:1,n:18,page:60,title:L("Masalalar yechish","Решение задач"),video:L("https://youtu.be/Bu0gZ_QDjik","https://youtu.be/NiAV1pNMA6w"),
+PH.add({bi:1,n:18,page:60,title:L("Masalalar yechish","Решение задач"),video:L("https://youtu.be/YbU5p0ZFGm0","https://youtu.be/NiAV1pNMA6w"),
 hook:{q:L("Gaz 1-holatdan 3-holatga ikki xil yo‘l bilan o‘tdi: avval izoxorik, keyin izobarik, yoki aksincha. Qaysi yo‘lda ichki energiya ko‘proq o‘zgaradi?","Газ перешёл из состояния 1 в состояние 3 двумя путями: сначала изохорно, потом изобарно, или наоборот. На каком пути внутренняя энергия изменится сильнее?"),
  a:L("Ikkalasida ham bir xil! ΔU = U₃ − U₁ = (3/2)(p₃V₃ − p₁V₁) faqat boshlang‘ich va oxirgi holatga bog‘liq. Lekin bajarilgan <b>ish</b> va olingan <b>issiqlik</b> yo‘lga bog‘liq.","Одинаково! ΔU = U₃ − U₁ = (3/2)(p₃V₃ − p₁V₁) зависит только от начального и конечного состояний. А вот <b>работа</b> и <b>теплота</b> зависят от пути.")},
 goals:[L("Ichki energiya, ish va issiqlik miqdoriga oid masalalar yechish","Решать задачи на внутреннюю энергию, работу и количество теплоты"),L("p–V grafiklarini tahlil qilish","Анализировать графики p–V"),L("Issiqlik balansini tuzish","Составлять тепловой баланс")],

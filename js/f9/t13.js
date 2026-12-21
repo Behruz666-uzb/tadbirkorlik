@@ -1,6 +1,6 @@
 /* Fizika 9 · 13-mavzu: Amaliy mashg‘ulot. Molekulalar o‘lchamini baholash (darslik, 38–39-betlar) · ikki tilli */
 (function(){
-PH.add({bi:1,n:13,page:38,title:L("Amaliy mashg‘ulot. Molekulalar o‘lchamini baholash","Практическое занятие. Оценка размеров молекул"),video:L("https://youtu.be/YXBlRPlKOv0","https://youtu.be/yzuUQfpaAAg"),
+PH.add({bi:1,n:13,page:38,title:L("Amaliy mashg‘ulot. Molekulalar o‘lchamini baholash","Практическое занятие. Оценка размеров молекул"),video:L("https://youtu.be/ly601UifNBI","https://youtu.be/yzuUQfpaAAg"),
 hook:{q:L("Molekulani ko‘ra olmasak, uning o‘lchamini qanday o‘lchaymiz?","Как измерить размер молекулы, если её нельзя увидеть?"),
  a:L("Bilvosita! Moy tomchisini suvga tomizsak, u bir molekula qalinligidagi yupqa qatlamga yoyiladi. Tomchi hajmi va dog‘ yuzasini o‘lchab, <b>d = V/S</b> ni hisoblaymiz.","Косвенно! Капля масла на воде растекается слоем толщиной в одну молекулу. Измерив объём капли и площадь пятна, вычисляем <b>d = V/S</b>.")},
 goals:[L("Molekula o‘lchamini tajribada baholash","Оценить размер молекулы на опыте"),L("Tomchi hajmini menzurka yordamida aniqlash","Определить объём капли с помощью мензурки"),L("Natijani jadval qiymati bilan solishtirish","Сравнить результат с табличным значением")],

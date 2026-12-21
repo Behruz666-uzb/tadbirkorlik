@@ -1,7 +1,7 @@
 /* Fizika 9 · 5-mavzu: Ideal gaz (darslik, 18–20-betlar) · ikki tilli */
 (function(){
 var BOX='<svg viewBox="0 0 360 200"><rect x="40" y="20" width="200" height="160" fill="none" stroke="#e2e8f0" stroke-width="5"/>'+[[80,60],[150,90],[200,140],[110,150],[180,50],[70,120]].map(function(p,i){return '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="6" fill="#38bdf8"/><path d="M'+p[0]+' '+p[1]+'l'+[22,-18,25,-20,15,-24][i]+' '+[14,20,-12,-16,22,10][i]+'" stroke="#38bdf8" stroke-width="2"/>'}).join("")+'<path d="M240 100h70" stroke="#fbbf24" stroke-width="5"/><path d="M310 100l-12-8v16z" fill="#fbbf24"/><text x="262" y="88" fill="#fbbf24" font-family="Exo 2" font-weight="800" font-size="18">p</text></svg>';
-PH.add({bi:1,n:5,page:18,title:L("Ideal gaz","Идеальный газ"),video:L("https://youtu.be/GZONnjOFHNM","https://youtu.be/rYyrdMDIOmE"),
+PH.add({bi:1,n:5,page:18,title:L("Ideal gaz","Идеальный газ"),video:L("https://youtu.be/B7xsuFR8bk0","https://youtu.be/rYyrdMDIOmE"),
 hook:{q:L("Avtomobil shinasini nima «shishirib» turadi — havo «og‘irligi»mi?","Что держит шину автомобиля надутой — «вес» воздуха?"),
  a:L("Yo‘q! Shina ichidagi son-sanoqsiz havo molekulalari sekundiga milliardlab marta devorlarga urilib turadi. Har bir zarba juda kichik, lekin ularning birgalikdagi ta’siri — <b>gaz bosimi</b> — mashinani ko‘tarib turadi.","Нет! Бесчисленные молекулы воздуха внутри шины миллиарды раз в секунду ударяются о стенки. Каждый удар ничтожен, но вместе они создают <b>давление газа</b>, которое держит автомобиль.")},
 goals:[L("Ideal gaz modelini tushunish","Понимать модель идеального газа"),L("Gaz bosimining paydo bo‘lishini MKN asosida tushuntirish","Объяснять давление газа на основе МКТ"),L("MKNning asosiy tenglamasini qo‘llash","Применять основное уравнение МКТ")],

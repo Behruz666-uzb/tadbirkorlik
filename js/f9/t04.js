@@ -1,6 +1,6 @@
 /* Fizika 9 · 4-mavzu: Masalalar yechish (darslik, 16–17-betlar) · ikki tilli */
 (function(){
-PH.add({bi:1,n:4,page:16,title:L("Masalalar yechish","Решение задач"),video:L("https://youtu.be/JsLZRaay04w","https://youtu.be/4IMrq9aKZSc"),
+PH.add({bi:1,n:4,page:16,title:L("Masalalar yechish","Решение задач"),video:L("https://youtu.be/WCbZcje5mMY","https://youtu.be/4IMrq9aKZSc"),
 hook:{q:L("Grafit qalamda (uzunligi 15 cm, kesimi 4 mm²) nechta uglerod atomi bor?","Сколько атомов углерода в графитовом стержне карандаша (длина 15 см, сечение 4 мм²)?"),
  a:L("V = lS = 6·10⁻⁷ m³, m = ρV = 1600·6·10⁻⁷ = 9,6·10⁻⁴ kg; N = m/m₀ = 9,6·10⁻⁴ / 2·10⁻²⁶ ≈ <b>4,8·10²²</b> ta atom!","V = lS = 6·10⁻⁷ м³, m = ρV = 1600·6·10⁻⁷ = 9,6·10⁻⁴ кг; N = m/m₀ = 9,6·10⁻⁴ / 2·10⁻²⁶ ≈ <b>4,8·10²²</b> атомов!")},
 goals:[L("Molekulalar soni, massasi va konsentratsiyasiga oid masalalar yechish","Решать задачи на число, массу и концентрацию молекул"),L("Birliklarni XBSga to‘g‘ri o‘tkazish","Правильно переводить единицы в СИ"),L("Zichlik, hajm va modda miqdorini bog‘lash","Связывать плотность, объём и количество вещества")],

@@ -1,6 +1,6 @@
 /* Fizika 9 · 2-mavzu: Molekulaning massasi va o‘lchami (darslik, 7–11-betlar) · ikki tilli */
 (function(){
-PH.add({bi:1,n:2,page:7,title:L("Molekulaning massasi va o‘lchami","Масса и размер молекул"),video:L("https://youtu.be/vWaVF5QaDsk","https://youtu.be/W30qdMh2t0Y"),
+PH.add({bi:1,n:2,page:7,title:L("Molekulaning massasi va o‘lchami","Масса и размер молекул"),video:L("https://youtu.be/g9ShcaRml5w","https://youtu.be/W30qdMh2t0Y"),
 hook:{q:L("Agar molekulani olmadek kattalashtirsak, xuddi shuncha marta kattalashtirilgan olma qanday bo‘ladi?","Если увеличить молекулу до размеров яблока, каким станет яблоко, увеличенное во столько же раз?"),
  a:L("Yer sayyorasidek! Molekulalar shunchalik kichikki, ularni eng kuchli optik mikroskopda ham ko‘rib bo‘lmaydi. Suv molekulasining diametri ≈ 3·10⁻¹⁰ m, massasi ≈ 3·10⁻²⁶ kg.","Размером с Землю! Молекулы так малы, что их не разглядеть даже в самый сильный оптический микроскоп. Диаметр молекулы воды ≈ 3·10⁻¹⁰ м, масса ≈ 3·10⁻²⁶ кг.")},
 goals:[L("Molekula ta’rifini bilish","Знать определение молекулы"),L("Molekula o‘lchamini moy qatlami usulida baholash","Оценивать размер молекулы методом масляной плёнки"),L("Massa atom birligi va nisbiy molekulyar massani tushunish","Понимать атомную единицу массы и относительную молекулярную массу")],

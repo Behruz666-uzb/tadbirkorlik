@@ -1,6 +1,6 @@
 /* Fizika 9 · 23-mavzu: Masalalar yechish (darslik, 70–71-betlar) · ikki tilli */
 (function(){
-PH.add({bi:1,n:23,page:70,title:L("Masalalar yechish","Решение задач"),video:L("https://youtu.be/rgm2nWqzDmw","https://youtu.be/OJPPihdtmyg"),
+PH.add({bi:1,n:23,page:70,title:L("Masalalar yechish","Решение задач"),video:L("https://youtu.be/ctlwDk65Y60","https://youtu.be/OJPPihdtmyg"),
 hook:{q:L("Velosiped nasosini tez bossangiz, uning tagi qiziydi. Bu issiqlik qayerdan keladi — ishqalanishdanmi?","Если быстро качать велосипедный насос, его низ нагревается. Откуда тепло — только от трения?"),
  a:L("Asosan havoning <b>adiabatik siqilishidan</b>: Q ≈ 0, shuning uchun bajarilgan ish butunlay ichki energiyaga aylanadi — ΔU = A′.","В основном от <b>адиабатного сжатия</b> воздуха: Q ≈ 0, поэтому работа целиком идёт на внутреннюю энергию — ΔU = A′.")},
 goals:[L("Termodinamikaning birinchi qonuniga oid masalalar yechish","Решать задачи на первый закон термодинамики"),L("Ish, issiqlik va ichki energiyaning ishorasini to‘g‘ri olish","Правильно учитывать знаки работы, теплоты и внутренней энергии"),L("Yonish issiqligi va FIKni hisoblash","Вычислять теплоту сгорания и КПД")],

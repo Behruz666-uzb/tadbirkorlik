@@ -1,6 +1,6 @@
 /* Fizika 9 · 17-mavzu: Issiqlik miqdori (darslik, 55–59-betlar) · ikki tilli */
 (function(){
-PH.add({bi:1,n:17,page:55,title:L("Issiqlik miqdori","Количество теплоты"),video:L("https://youtu.be/demojkGPxPQ","https://youtu.be/ETCtHMPquyQ"),
+PH.add({bi:1,n:17,page:55,title:L("Issiqlik miqdori","Количество теплоты"),video:L("https://youtu.be/a-r1OdWMZ_g","https://youtu.be/ETCtHMPquyQ"),
 hook:{q:L("Nima uchun dengiz bo‘yida yozda kechalari iliq, qishda esa qirg‘oq nisbatan mo‘tadil bo‘ladi?","Почему у моря летние ночи тёплые, а зима мягче, чем в глубине материка?"),
  a:L("Suvning <b>solishtirma issiqlik sig‘imi</b> juda katta — 4200 J/(kg·°C), quruqlikdan 4–5 marta ko‘p. Suv sekin isiydi va sekin soviydi, katta issiqlik zaxirasini saqlaydi.","У воды очень большая <b>удельная теплоёмкость</b> — 4200 Дж/(кг·°C), в 4–5 раз больше, чем у суши. Вода медленно нагревается и медленно остывает, сохраняя большой запас теплоты.")},
 goals:[L("Issiqlik almashinuvi va issiqlik miqdori ta’riflarini bilish","Знать определения теплообмена и количества теплоты"),L("Q = cm(t₂ − t₁) formulasini qo‘llash","Применять формулу Q = cm(t₂ − t₁)"),L("Issiqlik balansi tenglamasini tuzish","Составлять уравнение теплового баланса")],

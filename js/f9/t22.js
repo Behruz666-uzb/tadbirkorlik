@@ -1,6 +1,6 @@
 /* Fizika 9 · 22-mavzu: Termodinamikaning birinchi qonuni (darslik, 67–69-betlar) · ikki tilli */
 (function(){
-PH.add({bi:1,n:22,page:67,title:L("Termodinamikaning birinchi qonuni","Первый закон термодинамики"),video:L("https://youtu.be/S_g1aOUkoJA","https://youtu.be/-ES4mpQk1XM"),
+PH.add({bi:1,n:22,page:67,title:L("Termodinamikaning birinchi qonuni","Первый закон термодинамики"),video:L("https://youtu.be/QMaepLUGM7E","https://youtu.be/-ES4mpQk1XM"),
 hook:{q:L("Abadiy dvigatel — yoqilg‘isiz, energiyasiz ishlaydigan mashina yasash mumkinmi? Asrlar davomida ixtirochilar urinib ko‘rgan.","Можно ли создать вечный двигатель — машину, работающую без топлива и энергии? Изобретатели пытались веками."),
  a:L("Yo‘q! Energiya yo‘qdan paydo bo‘lmaydi. Termodinamikaning birinchi qonuniga ko‘ra, ish faqat issiqlik yoki ichki energiya hisobiga bajariladi: <b>Q = ΔU + A</b>. Shuning uchun «birinchi tur abadiy dvigateli» mumkin emas.","Нет! Энергия не возникает из ничего. По первому закону термодинамики работа совершается только за счёт теплоты или внутренней энергии: <b>Q = ΔU + A</b>. Поэтому «вечный двигатель первого рода» невозможен.")},
 goals:[L("Energiyaning saqlanish qonunini bilish","Знать закон сохранения энергии"),L("Termodinamikaning birinchi qonunini ta’riflash va qo‘llash","Формулировать и применять первый закон термодинамики"),L("Qonunni izojarayonlarga tatbiq qilish","Применять закон к изопроцессам")],

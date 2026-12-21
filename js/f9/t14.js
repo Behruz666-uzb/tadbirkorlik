@@ -1,6 +1,6 @@
 /* Fizika 9 · 14-mavzu: Masalalar yechish (I bob yakuni) (darslik, 40–49-betlar) · ikki tilli */
 (function(){
-PH.add({bi:1,n:14,page:40,title:L("Masalalar yechish","Решение задач"),video:L("https://youtu.be/WCEhKCvWeIY","https://youtu.be/M6LZas6_ptQ"),
+PH.add({bi:1,n:14,page:40,title:L("Masalalar yechish","Решение задач"),video:L("https://youtu.be/AOtbmYQhwSc","https://youtu.be/M6LZas6_ptQ"),
 hook:{q:L("Sinf xonasidagi (6×8×3 m) havoning massasi qancha? Taxmin qiling: 2 kg? 20 kg? 200 kg?","Какова масса воздуха в классе (6×8×3 м)? Угадайте: 2 кг? 20 кг? 200 кг?"),
  a:L("m = pVM/(RT) = 10⁵·144·0,029/(8,31·293) ≈ <b>170 kg</b>! Havo «yengil» tuyuladi, lekin sinfdagi havo ikki kishining vaznicha keladi.","m = pVM/(RT) = 10⁵·144·0,029/(8,31·293) ≈ <b>170 кг</b>! Воздух кажется «лёгким», но в классе его масса — как у двух человек.")},
 goals:[L("I bob formulalarini takrorlash","Повторить формулы I главы"),L("Holat tenglamasi va izojarayon qonunlariga oid masalalar yechish","Решать задачи на уравнение состояния и законы изопроцессов"),L("Grafik masalalarni tahlil qilish","Анализировать графические задачи")],

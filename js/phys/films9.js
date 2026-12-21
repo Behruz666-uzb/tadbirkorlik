@@ -108,4 +108,28 @@ F.arrow=function(host,fd){var R=PL.ru;
  ];
  return F._player(host,S,fd,"arrow")};
 
+
+/* =========================================================
+   RETRO PLAKAT (1950-yillar, quyosh nurlari fonida): Otto dvigateli (T26)
+   ========================================================= */
+var RC="#f4e9d0",RT="#1f6f78",RO="#e76f51",RY="#f4a261",RK="#22223b";
+function retro(inner,title,sub){var rays="";for(var i=0;i<24;i++){var a=i/24*Math.PI*2,b=(i+.5)/24*Math.PI*2;rays+='<path d="M800 520L'+(800+Math.cos(a)*1400).toFixed(0)+' '+(520+Math.sin(a)*1400).toFixed(0)+'L'+(800+Math.cos(b)*1400).toFixed(0)+' '+(520+Math.sin(b)*1400).toFixed(0)+'Z" fill="'+(i%2?RC:"#efdfbb")+'"/>'}
+ return '<svg class="rtS" '+VB+'><defs><style>.rtS .rt{font-family:"Bebas Neue","Oswald","Impact",sans-serif;letter-spacing:.06em}.rtS .rp{animation:rtp .7s cubic-bezier(.2,1.4,.4,1) both;transform-box:fill-box;transform-origin:center}.rtS .d1{animation-delay:.7s}.rtS .d2{animation-delay:1.4s}.rtS .d3{animation-delay:2.1s}.rtS .rot{transform-box:fill-box;transform-origin:center;animation:rtrot 3s linear infinite}@keyframes rtp{from{opacity:0;transform:scale(.6)}}@keyframes rtrot{to{transform:rotate(360deg)}}@keyframes rtpis{0%,100%{transform:translateY(0)}50%{transform:translateY(var(--py))}}@keyframes rtbang{0%,100%{opacity:0;transform:scale(.4)}20%,60%{opacity:1;transform:scale(1)}}</style></defs>'+
+ rays+inner+(title?'<g class="rp"><rect x="0" y="0" width="1600" height="130" fill="'+RT+'"/><text x="800" y="96" text-anchor="middle" class="rt" font-size="84" fill="'+RC+'">'+title+'</text></g>':'')+(sub?'<g class="rp d2"><rect x="1040" y="170" width="520" height="90" rx="14" fill="'+RO+'" stroke="'+RK+'" stroke-width="6"/><text x="1300" y="232" text-anchor="middle" class="rt" font-size="50" fill="'+RC+'">'+sub+'</text></g>':'')+'</svg>'}
+function rcyl(x,y,py,gas,valves,spark){var s='<g><path d="M'+(x-120)+' '+y+'V'+(y+380)+'M'+(x+120)+' '+y+'V'+(y+380)+'" stroke="'+RK+'" stroke-width="18"/><path d="M'+(x-120)+' '+y+'H'+(x-50)+'M'+(x+50)+' '+y+'H'+(x+120)+'" stroke="'+RK+'" stroke-width="18"/>';
+ if(gas)s+='<rect x="'+(x-110)+'" y="'+(y+8)+'" width="220" height="'+(py-y-8)+'" fill="'+gas+'"/>';
+ s+='<rect x="'+(x-112)+'" y="'+py+'" width="224" height="70" rx="8" fill="'+RT+'" stroke="'+RK+'" stroke-width="8"/><path d="M'+x+' '+(py+60)+'L'+(x+40)+' '+(y+470)+'" stroke="'+RK+'" stroke-width="26" stroke-linecap="round"/><circle cx="'+x+'" cy="'+(y+500)+'" r="70" fill="none" stroke="'+RK+'" stroke-width="12"/>';
+ if(valves)s+='<path d="M'+(x-70)+' '+(y-60)+'V'+(y+(valves[0]?30:0))+'M'+(x+70)+' '+(y-60)+'V'+(y+(valves[1]?30:0))+'" stroke="'+RO+'" stroke-width="14"/>';
+ if(spark)s+='<g style="animation:rtbang 1.2s ease-out infinite;transform-box:fill-box;transform-origin:center"><polygon points="'+x+','+(y+20)+' '+(x+30)+','+(y+70)+' '+(x+90)+','+(y+60)+' '+(x+45)+','+(y+100)+' '+(x+70)+','+(y+160)+' '+x+','+(y+120)+' '+(x-70)+','+(y+160)+' '+(x-45)+','+(y+100)+' '+(x-90)+','+(y+60)+' '+(x-30)+','+(y+70)+'" fill="'+RY+'" stroke="'+RK+'" stroke-width="6"/></g>';
+ return s+'</g>'}
+F.otto=function(host,fd){var R=PL.ru;
+ var S=[
+  {svg:retro('<g class="rp d1"><circle cx="800" cy="460" r="230" fill="'+RO+'" stroke="'+RK+'" stroke-width="12"/><text x="800" y="500" text-anchor="middle" class="rt" font-size="150" fill="'+RC+'">1876</text></g>',R?"НИКОЛАУС ОТТО":"NIKOLAUS OTTO",R?"ЧЕТЫРЕ ТАКТА":"TO‘RT TAKT")},
+  {svg:retro(rcyl(800,220,500,"#9bd3ae",[1,0],false)+'<g class="rp d1"><text x="1180" y="420" class="rt" font-size="110" fill="'+RT+'">1</text></g>',R?"ВПУСК":"SO‘RISH",R?"бензин + воздух":"benzin + havo")},
+  {svg:retro(rcyl(800,220,300,"#ffe08a",[0,0],false)+'<g class="rp d1"><text x="1180" y="420" class="rt" font-size="110" fill="'+RT+'">2</text></g>',R?"СЖАТИЕ":"SIQISH",R?"смесь нагревается":"aralashma qiziydi")},
+  {svg:retro(rcyl(800,220,500,"#ffb4a2",[0,0],true)+'<g class="rp d1"><text x="1180" y="420" class="rt" font-size="110" fill="'+RO+'">3</text></g>',R?"РАБОЧИЙ ХОД!":"ISH YO‘LI!",R?"газы толкают поршень":"gazlar porshenni itaradi")},
+  {svg:retro(rcyl(800,220,300,"#c9c9c9",[0,1],false)+'<g class="rp d1"><text x="1180" y="420" class="rt" font-size="110" fill="'+RT+'">4</text></g><g class="rp d2"><path d="M870 160q60-60 130-20q60 40 130-10" stroke="#888" stroke-width="22" fill="none" stroke-linecap="round"/></g>',R?"ВЫПУСК":"CHIQARISH",R?"…и снова сначала":"…va yana boshidan")}
+ ];
+ return F._player(host,S,fd,"otto")};
+
 })();
