@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>O‘zbekiston tarixi · Interaktiv darslik</title>
+<meta name="description" content="O‘zbekiston tarixi darsligi bo‘yicha elektron doska uchun interaktiv darslar: xronologiya, interaktiv sxemalar, o‘yinlar va testlar">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23231a14'/%3E%3Cpath d='M18 14h26a4 4 0 0 1 4 4v28a4 4 0 0 1-4 4H22a4 4 0 0 1-4-4z' fill='%23f3e3c3'/%3E%3Cpath d='M25 24h16M25 31h16M25 38h10' stroke='%23e8794a' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/fonts.css">
+<meta name="theme-color" content="#1b140f">
+<link rel="stylesheet" href="css/phys.css">
+<link rel="stylesheet" href="css/tarix.css">
+<style>[hidden]{display:none!important}
+/* O‘zbekiston tarixi — iliq «pergament» ranglari */
+:root:not([data-theme=light]){--bg:#110d0a;--bg2:#19130e;--panel:#201812;--panel2:#2a2018;--line:rgba(240,210,170,.14);--line2:rgba(240,210,170,.3);--cyan:#f0a64a;--muted:#b9a58c}
+:root[data-theme=light]{--bg:#f6efe3;--bg2:#efe4d2;--panel:#fffaf2;--panel2:#f7eedf;--line:rgba(110,70,30,.14);--line2:rgba(110,70,30,.28);--text:#2a1c10;--muted:#7a6448;--cyan:#c2620e}
+:root:not([data-theme=light]) body{background-image:radial-gradient(1200px 600px at 80% -10%,rgba(240,166,74,.10),transparent 60%),radial-gradient(900px 500px at -10% 110%,rgba(232,121,74,.08),transparent 60%),linear-gradient(rgba(240,210,170,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(240,210,170,.05) 1px,transparent 1px)}
+</style>
+</head>
+<body>
+<div class="gate" id="pLoading"><div class="spin" aria-label="Yuklanmoqda"></div></div>
+<div id="papp" hidden>
+  <header class="ptop" id="ptop"></header>
+  <main id="pmain"></main>
+</div>
+<aside class="ptools" id="ptools" hidden></aside>
+<nav class="pdock" id="pdock" aria-label="Bo‘limlar" hidden></nav>
+<div class="psheet" id="psheet" hidden></div>
+<div id="pover"></div>
+<div class="score" id="score" hidden></div>
+
+<script>window.PH_SUBJ={id:"tarix",name:"O‘zbekiston tarixi",ic:"scroll",kindIc:"scroll",langs:["uz"],offline:false,
+ blurb:"Xronologiya, interaktiv sxemalar, multfilmlar, o‘yinlar va testlar — elektron doska uchun.",
+ sec:{sim:"Interaktiv",simIc:"clock",problems:"Savol-topshiriqlar",probIc:"theory"},lbl:{sol:"Javob rejasi"}};</script>
+<script src="js/config.js"></script>
+<script src="js/tarix/courses.js"></script>
+<script src="js/phys/i18n.js"></script>
+<script src="js/phys/ui.js"></script>
+<script src="js/phys/games.js"></script>
+<script src="js/phys/games2.js"></script>
+<script src="js/phys/films.js"></script>
+<script src="js/tarix/widgets.js"></script>
+<script src="js/tarix/films.js"></script>
+<script src="js/phys/app.js"></script>
+</body>
+</html>

@@ -32,15 +32,19 @@ window.TBAuth={
  signOut:function(){ls("tb-token",null);location.reload()}
 };
 var ECON=["8","9","11"];
-function subjGate(me,econ){TB.gate("none");var g=$("gSubject");g.hidden=false;
- Array.prototype.forEach.call(g.querySelectorAll("[data-subj]"),function(b){b.onclick=function(){var s=b.getAttribute("data-subj");ss("tb-subj",s);if(s==="fizika"){location.href="fizika.html";return}g.hidden=true;enter(me)}})}
+/* boshqa fanlar: sahifa va unga tegishli sinflar */
+var SUBJ_PAGES={fizika:{href:"fizika.html",g:["f8","f9","f10"]},tarix:{href:"tarix.html",g:["t11"]}};
+function subjOf(me){var all=me.grades||[],admin=me.role==="admin";return Object.keys(SUBJ_PAGES).filter(function(k){return admin||SUBJ_PAGES[k].g.some(function(x){return all.indexOf(x)>=0})})}
+function subjGate(me,econ){TB.gate("none");var g=$("gSubject");g.hidden=false;var mine=subjOf(me),hasEcon=me.role==="admin"||(me.grades||[]).some(function(x){return ECON.indexOf(x)>=0});
+ Array.prototype.forEach.call(g.querySelectorAll("[data-subj]"),function(b){var s=b.getAttribute("data-subj");b.hidden=s==="iqtisod"?!hasEcon:mine.indexOf(s)<0;
+  b.onclick=function(){ss("tb-subj",s);if(SUBJ_PAGES[s]){location.href=SUBJ_PAGES[s].href;return}g.hidden=true;enter(me)}})}
 function enter(me){var all=me.grades||[],G=window.TBGrade,admin=me.role==="admin",
-  gs=all.filter(function(g){return ECON.indexOf(g)>=0}),phys=admin||all.indexOf("f10")>=0||all.indexOf("f8")>=0||all.indexOf("f9")>=0;
+  gs=all.filter(function(g){return ECON.indexOf(g)>=0}),other=subjOf(me),phys=other.length>0;
  if(!admin&&!all.length){TB.gate("gDenied",me.email);return}
  /* fan tanlash: faqat fizika berilgan bo‘lsa — darhol fizikaga; ikkalasi bo‘lsa — tanlash oynasi */
- if(!admin&&!gs.length&&phys){location.replace("fizika.html");return}
- if(phys&&(admin||gs.length)){var pick=ss("tb-subj");
-  if(pick==="fizika"){location.replace("fizika.html");return}
+ if(!admin&&!gs.length&&other.length===1){location.replace(SUBJ_PAGES[other[0]].href);return}
+ if(phys&&(admin||gs.length||other.length>1)){var pick=ss("tb-subj");
+  if(SUBJ_PAGES[pick]&&other.indexOf(pick)>=0){location.replace(SUBJ_PAGES[pick].href);return}
   if(pick!=="iqtisod"){subjGate(me);return}
   if(!$("subjFab")){var f=document.createElement("button");f.id="subjFab";f.type="button";f.textContent=T("Fanlar");f.onclick=function(){ss("tb-subj",null);subjGate(me)};document.body.appendChild(f)}}
  /* joriy sinf ruxsat etilmagan bo‘lsa — ruxsat berilgan birinchi sinfga o‘tamiz */

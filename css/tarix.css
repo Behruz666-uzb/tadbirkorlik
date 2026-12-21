@@ -1,0 +1,16 @@
+/* O‘zbekiston tarixi — interaktiv mashg‘ulotlar uslubi */
+.tx .tl-card{background:var(--panel2);border:1px solid var(--line2);border-radius:16px;padding:1rem 1.1rem;display:grid;gap:.45rem}
+.tx .tl-card h3{font:800 1.2rem/1.3 var(--f-h);color:var(--text)}.tx .tl-card p{margin:0;line-height:1.55;color:var(--text)}
+.tx .tl-d{font:800 .95rem var(--f-m);color:var(--cyan);letter-spacing:.04em}
+.tx .tl-nav{display:flex;align-items:center;justify-content:space-between;gap:.5rem}.tx .tl-nav span{font:700 .95rem var(--f-m);color:var(--muted)}
+.tx .tl-opts{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}.tx .tl-opts .pbtn{white-space:normal;min-height:3.2rem;font-size:.95rem}
+.tx .pbtn.good{background:#16a34a;border-color:#16a34a;color:#fff}.tx .pbtn.bad{background:#e11d48;border-color:#e11d48;color:#fff}.tx .pbtn.dim{opacity:.45}
+.tx .fl-b{width:100%;justify-content:flex-start;min-height:2.6rem;font-size:.95rem}.tx .fl-b.on{background:var(--cyan);color:#1a120c;border-color:var(--cyan)}
+.tx .fl-list{display:grid;gap:.35rem}
+.tx .dot{display:inline-block;width:.8rem;height:.8rem;border-radius:50%;margin-right:.45rem;vertical-align:-1px}
+.tx svg [data-ev]:hover circle,.tx svg [data-n]:hover rect{filter:brightness(1.15)}
+@keyframes txpop{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:none}}
+.tx svg circle{transform-box:fill-box;transform-origin:center}
+/* kutubxona: uzun mavzu nomlari kartaga sig‘ishi uchun */
+.lt b{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.lt.soon b{-webkit-line-clamp:3}

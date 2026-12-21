@@ -1,0 +1,186 @@
+/* =========================================================
+   O‘zbekiston tarixi — interaktiv mashg‘ulotlar (PH.SIMS ichida, «Interaktiv» bo‘limi)
+     timeline — xronologiya: voqealar lentasi, tafsilotlar, «Sanani top» viktorinasi
+     flag     — Davlat bayrog‘i: har bir element ma’nosi + davlat ramzlari sanalari
+     power    — davlat hokimiyati tizimi: Prezident va uch hokimiyat tarmog‘i
+     parl     — parlament rivojlanish bosqichlari (o‘rinlar diagrammasi)
+     ballot   — referendum va saylov: byulleten, ovoz berish, tarixiy natija
+   Matnlar mavzu faylidan (cfg) olinadi — vidjetlar faqat ko‘rsatish va o‘zaro ta’sir uchun.
+   ========================================================= */
+(function(){
+"use strict";
+var U=PU,$=U.$,$$=U.$$,S=PH.SIMS,esc=U.esc;
+function css(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim()||"#f0a64a"}
+function shell(host,side,id,vb){host.innerHTML='<div class="sim tx"><div class="sim-stage"><svg id="'+id+'" viewBox="'+(vb||"0 0 1000 700")+'" preserveAspectRatio="xMidYMid meet"></svg></div><div class="sim-side">'+side+'</div></div>';return $("#"+id,host)}
+function chips(name,list,cur){return '<div class="chips">'+list.map(function(x,i){return '<button data-'+name+'="'+i+'"'+(i===cur?' class="on"':'')+'>'+x+'</button>'}).join("")+'</div>'}
+function bindC(host,name,fn){$$("[data-"+name+"]",host).forEach(function(b){b.onclick=function(){$$("[data-"+name+"]",host).forEach(function(x){x.classList.toggle("on",x===b)});fn(+b.getAttribute("data-"+name))}})}
+function txt(x,y,t,o){o=o||{};return '<text x="'+x+'" y="'+y+'"'+(o.a?' text-anchor="'+o.a+'"':'')+' fill="'+(o.c||css("--text"))+'" style="font:'+(o.w||700)+' '+(o.s||22)+'px '+(o.f||"var(--f-b)")+'"'+(o.attr||"")+'>'+t+'</text>'}
+/* matnni qatorlarga bo‘lish (SVG uchun) */
+function wrap(s,n){var w=String(s).split(" "),L=[],c="";w.forEach(function(x){if((c+" "+x).trim().length>n&&c){L.push(c);c=x}else c=(c+" "+x).trim()});if(c)L.push(c);return L}
+var GOLD="#f0a64a",TER="#e8794a",SKY="#38bdf8",GRN="#4ade80",VIO="#a78bfa",RED="#fb7185";
+
+/* =========================================================
+   1. XRONOLOGIYA
+   cfg.events: [[sana, qisqa nom, to‘liq matn, (ixtiyoriy) "key"]]
+   ========================================================= */
+S.timeline=function(host,cfg){
+ var E=cfg.events,cur=0,mode=0,q=null,score=[0,0];
+ var sv=shell(host,chips("tm",["Voqealar","Sanani top"],0)+'<div id="tlSide"></div>',"tlsv","0 0 1000 520");
+ var n=E.length,x0=70,x1=930,Y=230;
+ function X(i){return n<2?500:x0+(x1-x0)*i/(n-1)}
+ function draw(){var c=css("--c")||GOLD,h='<defs><linearGradient id="tlg" x1="0" x2="1"><stop offset="0" stop-color="'+TER+'"/><stop offset="1" stop-color="'+GOLD+'"/></linearGradient></defs>';
+  h+='<rect x="40" y="'+(Y-6)+'" width="920" height="12" rx="6" fill="url(#tlg)" opacity=".85"/>';
+  E.forEach(function(e,i){var x=X(i),up=i%2===0,on=i===cur&&mode===0,ly=up?Y-62:Y+70,L=wrap(e[1],15).slice(0,3);
+   h+='<g class="tl-ev" data-ev="'+i+'" style="cursor:pointer">';
+   h+='<path d="M'+x+' '+(Y+(up?-14:14))+'V'+(up?ly+12:ly-34)+'" stroke="'+(on?GOLD:css("--line2"))+'" stroke-width="'+(on?4:2)+'"/>';
+   h+='<circle cx="'+x+'" cy="'+Y+'" r="'+(on?22:15)+'" fill="'+(on?GOLD:css("--panel"))+'" stroke="'+(e[3]?TER:GOLD)+'" stroke-width="5"/>';
+   if(e[3])h+='<circle cx="'+x+'" cy="'+Y+'" r="6" fill="'+(on?css("--panel"):TER)+'"/>';
+   var dy=up?ly-(L.length)*24:ly+30;
+   h+=txt(x,up?ly:ly-6,mode===1&&q&&q.i===i?"?":esc(e[0]),{a:"middle",s:23,w:800,c:on?GOLD:TER,f:"var(--f-m)"});
+   L.forEach(function(l,k){h+=txt(x,up?ly-30-(L.length-1-k)*24:ly+24+k*24,esc(l),{a:"middle",s:20,w:on?800:600,c:on?css("--text"):css("--muted")})});
+   h+='<rect x="'+(x-60)+'" y="'+(up?ly-110:Y)+'" width="120" height="'+(up?Y-ly+110:ly-Y+110)+'" fill="transparent"/>';
+   h+='</g>'});
+  if(mode===0){var e=E[cur],L2=wrap(e[1],38).slice(0,2);
+   h+='<g>'+txt(500,440,esc(e[0]),{a:"middle",s:32,w:800,c:GOLD,f:"var(--f-m)"})+L2.map(function(l,k){return txt(500,478+k*30,esc(l),{a:"middle",s:25,w:700})}).join("")+'</g>'}
+  sv.innerHTML=h;
+  $$("[data-ev]",sv).forEach(function(g){g.onclick=function(){if(mode===0){cur=+g.getAttribute("data-ev");U.flip();draw();side()}}})}
+ function side(){var s=$("#tlSide",host);
+  if(mode===0){var e=E[cur];
+   s.innerHTML='<div class="tl-card"><div class="tl-d">'+esc(e[0])+'</div><h3>'+e[1]+'</h3><p>'+e[2]+'</p></div>'+
+    '<div class="tl-nav"><button class="pbtn ghost" id="tlP"'+(cur?'':' disabled')+'>‹ Oldingi</button><span>'+(cur+1)+' / '+n+'</span><button class="pbtn" id="tlN"'+(cur<n-1?'':' disabled')+'>Keyingi ›</button></div>'+
+    (cfg.note?'<p class="note">'+cfg.note+'</p>':'');
+   $("#tlP",host).onclick=function(){if(cur>0){cur--;U.flip();draw();side()}};
+   $("#tlN",host).onclick=function(){if(cur<n-1){cur++;U.flip();draw();side()}}}
+  else{if(!q)newQ();
+   s.innerHTML='<div class="tl-card"><div class="tl-d">Savol</div><h3>«'+E[q.i][1]+'» qachon bo‘lgan?</h3></div><div class="tl-opts">'+q.o.map(function(k){return '<button class="pbtn ghost" data-qo="'+k+'">'+esc(E[k][0])+'</button>'}).join("")+'</div>'+
+    '<div class="rd-i hl"><span>To‘g‘ri javoblar</span><b>'+score[0]+' / '+score[1]+'</b></div><p class="note" id="tlFb"></p>';
+   $$("[data-qo]",host).forEach(function(b){b.onclick=function(){if(q.done)return;q.done=true;var k=+b.getAttribute("data-qo"),ok=k===q.i;score[1]++;if(ok){score[0]++;U.ok()}else U.no();
+    $$("[data-qo]",host).forEach(function(x){var kk=+x.getAttribute("data-qo");x.classList.add(kk===q.i?"good":(kk===k?"bad":"dim"))});
+    $("#tlFb",host).innerHTML=(ok?"<b>To‘g‘ri!</b> ":"<b>Aslida:</b> ")+esc(E[q.i][0])+" — "+E[q.i][2]+'<br><button class="pbtn" id="tlQn" style="margin-top:.6rem">Keyingi savol ›</button>';
+    $(".rd-i b",host).textContent=score[0]+" / "+score[1];
+    $("#tlQn",host).onclick=function(){newQ();draw();side()};draw()}})}}
+ function newQ(){var i=Math.floor(Math.random()*n),o=[i];while(o.length<Math.min(4,n)){var k=Math.floor(Math.random()*n);if(o.indexOf(k)<0&&E[k][0]!==E[i][0])o.push(k)}q={i:i,o:U.shuffle(o),done:false}}
+ bindC(host,"tm",function(m){mode=m;q=null;draw();side()});
+ draw();side();
+ function key(e){if(mode)return;if(e.key==="ArrowRight"&&cur<n-1){cur++;draw();side()}if(e.key==="ArrowLeft"&&cur>0){cur--;draw();side()}}
+ return function(){}};
+
+/* =========================================================
+   2. DAVLAT BAYROG‘I (1991-yil 18-noyabr)
+   Nisbat 1:2; moviy, oq, yashil yo‘llar orasida ingichka qizil hoshiyalar;
+   moviy yo‘lda — yangi oy va 12 yulduz (3 + 4 + 5).
+   ========================================================= */
+S.flag=function(host,cfg){
+ var P=cfg.parts,cur=-1;
+ var sv=shell(host,'<h4>Davlat bayrog‘i</h4><div id="flS"></div>'+(cfg.dates?'<h4>Davlat ramzlari</h4><div class="rd">'+cfg.dates.map(function(d){return '<div class="rd-i"><span>'+d[1]+'</span><b style="font-size:1rem">'+d[0]+'</b></div>'}).join("")+'</div>':''),"flsv");
+ var W=900,H=450,X0=50,Y0=110,bl=H*0.32,rd=H*0.02,wt=H-2*bl-2*rd;
+ function star(cx,cy,r){var p="";for(var i=0;i<10;i++){var a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*.42:r;p+=(i?"L":"M")+(cx+rr*Math.cos(a)).toFixed(1)+" "+(cy+rr*Math.sin(a)).toFixed(1)}return p+"Z"}
+ function draw(){var h='',sel=function(i){return cur===i?' stroke="'+GOLD+'" stroke-width="6"':''};
+  h+='<rect x="'+X0+'" y="'+Y0+'" width="'+W+'" height="'+bl+'" fill="#0099b5" data-p="0"'+sel(0)+'/>';
+  h+='<rect x="'+X0+'" y="'+(Y0+bl)+'" width="'+W+'" height="'+rd+'" fill="#ce1126" data-p="3"/>';
+  h+='<rect x="'+X0+'" y="'+(Y0+bl+rd)+'" width="'+W+'" height="'+wt+'" fill="#ffffff" data-p="1"'+sel(1)+'/>';
+  h+='<rect x="'+X0+'" y="'+(Y0+bl+rd+wt)+'" width="'+W+'" height="'+rd+'" fill="#ce1126" data-p="3"/>';
+  h+='<rect x="'+X0+'" y="'+(Y0+bl+2*rd+wt)+'" width="'+W+'" height="'+bl+'" fill="#1eb53a" data-p="2"'+sel(2)+'/>';
+  if(cur===3)h+='<rect x="'+X0+'" y="'+(Y0+bl-8)+'" width="'+W+'" height="'+(rd+16)+'" fill="none" stroke="'+GOLD+'" stroke-width="5"/><rect x="'+X0+'" y="'+(Y0+bl+rd+wt-8)+'" width="'+W+'" height="'+(rd+16)+'" fill="none" stroke="'+GOLD+'" stroke-width="5"/>';
+  /* yangi oy */
+  var cx=X0+105,cy=Y0+bl/2,R=bl*0.36;
+  h+='<g data-p="4" style="cursor:pointer"><circle cx="'+cx+'" cy="'+cy+'" r="'+R+'" fill="#fff"/><circle cx="'+(cx+R*0.32)+'" cy="'+cy+'" r="'+(R*0.86)+'" fill="#0099b5"/>'+(cur===4?'<circle cx="'+cx+'" cy="'+cy+'" r="'+(R+10)+'" fill="none" stroke="'+GOLD+'" stroke-width="5"/>':'')+'</g>';
+  /* 12 yulduz: yuqorida 3, o‘rtada 4, pastda 5 (o‘ngga tekislangan) */
+  var sx=X0+330,dx=40,r=12,rows=[3,4,5];h+='<g data-p="5" style="cursor:pointer">';
+  rows.forEach(function(k,j){for(var i=0;i<k;i++){h+='<path d="'+star(sx-i*dx,Y0+bl*0.22+j*bl*0.28,r)+'" fill="#fff"/>'}});
+  h+='<rect x="'+(sx-4*dx-20)+'" y="'+(Y0+8)+'" width="'+(4*dx+40)+'" height="'+(bl-16)+'" fill="transparent"'+(cur===5?' stroke="'+GOLD+'" stroke-width="5" rx="10"':'')+'/></g>';
+  h+='<rect x="'+X0+'" y="'+Y0+'" width="'+W+'" height="'+H+'" fill="none" stroke="'+css("--line2")+'" stroke-width="2"/>';
+  h+=txt(500,70,cur<0?"Bayroqning istalgan qismini bosing":esc(P[cur][0]),{a:"middle",s:30,w:800,c:cur<0?css("--muted"):GOLD,f:"var(--f-h)"});
+  h+=txt(500,630,"Nisbati 1 : 2 · 1991-yil 18-noyabrda qabul qilingan",{a:"middle",s:20,w:600,c:css("--muted")});
+  sv.innerHTML=h;
+  $$("[data-p]",sv).forEach(function(e){e.style.cursor="pointer";e.addEventListener("click",function(ev){ev.stopPropagation();cur=+e.getAttribute("data-p");U.flip();draw();side()})})}
+ function side(){var s=$("#flS",host);
+  s.innerHTML=cur<0?'<p class="note">Rasmda moviy, oq, yashil yo‘llarni, qizil hoshiyalarni, yangi oyni yoki yulduzlarni bosing.</p>'+P.map(function(p,i){return '<button class="pbtn ghost fl-b" data-fp="'+i+'">'+p[0]+'</button>'}).join(""):
+   '<div class="tl-card"><div class="tl-d">'+P[cur][0]+'</div><p>'+P[cur][1]+'</p></div><div class="fl-list">'+P.map(function(p,i){return '<button class="pbtn ghost fl-b'+(i===cur?" on":"")+'" data-fp="'+i+'">'+p[0]+'</button>'}).join("")+'</div>';
+  $$("[data-fp]",host).forEach(function(b){b.onclick=function(){cur=+b.getAttribute("data-fp");U.flip();draw();side()}})}
+ draw();side();return function(){}};
+
+/* =========================================================
+   3. DAVLAT HOKIMIYATI TIZIMI
+   cfg.nodes: {id:[nom, izoh]} — pres, leg, lh, sen, exe, jud
+   ========================================================= */
+S.power=function(host,cfg){
+ var N=cfg.nodes,cur="pres";
+ var sv=shell(host,'<h4>Davlat hokimiyati</h4><div id="pwS"></div>',"pwsv");
+ var B={pres:[350,40,300,96,GOLD],leg:[40,230,290,90,SKY],exe:[355,230,290,90,GRN],jud:[670,230,290,90,VIO],lh:[40,400,138,120,SKY],sen:[192,400,138,120,SKY],pm:[355,400,290,120,GRN],sud:[670,400,290,120,VIO]};
+ function box(id){var b=B[id],on=cur===id,L=wrap(N[id][0],id==="lh"||id==="sen"?11:22);
+  return '<g data-n="'+id+'" style="cursor:pointer"><rect x="'+b[0]+'" y="'+b[1]+'" width="'+b[2]+'" height="'+b[3]+'" rx="16" fill="'+(on?b[4]:css("--panel"))+'" stroke="'+b[4]+'" stroke-width="'+(on?0:4)+'"/>'+
+   L.map(function(l,k){return txt(b[0]+b[2]/2,b[1]+b[3]/2+8+(k-(L.length-1)/2)*26,esc(l),{a:"middle",s:21,w:800,c:on?"#1a120c":css("--text")})}).join("")+'</g>'}
+ function line(a,b2){var A=B[a],Bb=B[b2];return '<path d="M'+(A[0]+A[2]/2)+' '+(A[1]+A[3])+'V'+((A[1]+A[3]+Bb[1])/2)+'H'+(Bb[0]+Bb[2]/2)+'V'+Bb[1]+'" fill="none" stroke="'+css("--line2")+'" stroke-width="3"/>'}
+ function draw(){var h=line("pres","leg")+line("pres","exe")+line("pres","jud")+line("leg","lh")+line("leg","sen")+line("exe","pm")+line("jud","sud");
+  h+=txt(185,215,"QONUN CHIQARUVCHI",{a:"middle",s:15,w:800,c:SKY,f:"var(--f-m)"})+txt(500,215,"IJRO ETUVCHI",{a:"middle",s:15,w:800,c:GRN,f:"var(--f-m)"})+txt(815,215,"SUD",{a:"middle",s:15,w:800,c:VIO,f:"var(--f-m)"});
+  ["pres","leg","exe","jud","lh","sen","pm","sud"].forEach(function(id){h+=box(id)});
+  h+=txt(500,600,"Uch hokimiyat mustaqil, lekin o‘zaro bog‘liq",{a:"middle",s:24,w:700,c:css("--muted")});
+  h+=txt(500,640,"Prezident ularning faoliyatini muvofiqlashtiradi",{a:"middle",s:24,w:700,c:css("--muted")});
+  sv.innerHTML=h;$$("[data-n]",sv).forEach(function(g){g.onclick=function(){cur=g.getAttribute("data-n");U.flip();draw();side()}})}
+ function side(){$("#pwS",host).innerHTML='<div class="tl-card"><div class="tl-d">'+N[cur][0]+'</div><p>'+N[cur][1]+'</p></div><p class="note">Sxemadagi istalgan bo‘g‘inni bosing.</p>'}
+ draw();side();return function(){}};
+
+/* =========================================================
+   4. PARLAMENT BOSQICHLARI — o‘rinlar diagrammasi (yarim doira)
+   cfg.stages: [[yillar, nomi, [[palata, o‘rin, rang], ...], izoh]]
+   ========================================================= */
+S.parl=function(host,cfg){
+ var ST=cfg.stages,cur=0,raf=0;
+ var sv=shell(host,chips("pa",ST.map(function(s){return s[0]}),0)+'<div id="paS"></div>',"pasv");
+ function seats(total){/* yarim doira bo‘ylab qatorlar */var rows=Math.max(4,Math.round(Math.sqrt(total/2.2))),R0=150,R1=400,pts=[],len=0,rr=[];
+  for(var j=0;j<rows;j++){var r=R0+(R1-R0)*j/(rows-1);rr.push(r);len+=r}
+  var left=total;rr.forEach(function(r,j){var k=j===rows-1?left:Math.round(total*r/len);left-=k;
+   for(var i=0;i<k;i++){var a=Math.PI-(k===1?Math.PI/2:Math.PI*i/(k-1));pts.push([500+r*Math.cos(a),560-r*Math.sin(a),a])}});
+  pts.sort(function(p,q){return q[2]-p[2]});return pts}
+ function draw(){var s=ST[cur],tot=s[2].reduce(function(a,c){return a+c[1]},0),P=seats(tot),rad=Math.max(4,Math.min(13,1400/Math.sqrt(tot)/4.2)),h='',k=0;
+  s[2].forEach(function(c){for(var i=0;i<c[1];i++,k++){var p=P[k];h+='<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="'+rad.toFixed(1)+'" fill="'+c[2]+'" style="animation:txpop .5s '+(k/tot*.6).toFixed(2)+'s both"/>'}});
+  h+=txt(500,520,String(tot),{a:"middle",s:64,w:900,c:css("--text"),f:"var(--f-h)"})+txt(500,555,"o‘rin",{a:"middle",s:22,w:600,c:css("--muted")});
+  h+=txt(500,615,esc(s[1]),{a:"middle",s:30,w:800,c:GOLD,f:"var(--f-h)"});
+  var lx=500-s[2].length*150+(s[2].length>1?0:0);
+  s[2].forEach(function(c,i){var x=s[2].length>1?330+i*340:500;h+='<circle cx="'+(x-110)+'" cy="657" r="10" fill="'+c[2]+'"/>'+txt(x-92,665,esc(c[0])+" — "+c[1],{s:22,w:700})});
+  sv.innerHTML=h}
+ function side(){var s=ST[cur];$("#paS",host).innerHTML='<div class="tl-card"><div class="tl-d">'+s[0]+'</div><h3>'+s[1]+'</h3><p>'+s[3]+'</p></div>'+s[2].map(function(c){return '<div class="rd-i"><span><i class="dot" style="background:'+c[2]+'"></i>'+c[0]+'</span><b>'+c[1]+'</b></div>'}).join("")}
+ bindC(host,"pa",function(i){cur=i;U.flip();draw();side()});
+ draw();side();return function(){}};
+
+/* =========================================================
+   5. REFERENDUM VA SAYLOV — byulleten
+   cfg.refs: [[sana, savol, natija matni]]; cfg.election: {title, cands:[...], note}
+   ========================================================= */
+S.ballot=function(host,cfg){
+ var R=cfg.refs,mode=0,cur=0,voted=null;
+ var sv=shell(host,chips("bm",["Referendum byulleteni","Saylov byulleteni"],0)+'<div id="baX"></div><div id="baS"></div>',"basv");
+ function paper(inner,title){return '<g><rect x="230" y="40" width="540" height="600" rx="10" fill="#fbf7ee" stroke="#cdbb98" stroke-width="3"/>'+
+  '<rect x="230" y="40" width="540" height="70" rx="10" fill="#efe5cf"/>'+txt(500,85,title,{a:"middle",s:24,w:800,c:"#4a3520",f:"var(--f-h)"})+inner+'</g>'}
+ function draw(){var h='';
+  if(mode===0){var r=R[cur],L=wrap(r[1],34);
+   var inner=txt(500,150,esc(r[0]),{a:"middle",s:20,w:700,c:"#8a6a45",f:"var(--f-m)"})+L.map(function(l,k){return txt(500,200+k*32,esc(l),{a:"middle",s:24,w:700,c:"#2a1c10"})}).join("");
+   var y=230+L.length*32;
+   ["HA","YO‘Q"].forEach(function(o,i){var x=330+i*220;inner+='<g data-v="'+i+'" style="cursor:pointer"><rect x="'+x+'" y="'+y+'" width="120" height="70" rx="10" fill="#fff" stroke="#8a6a45" stroke-width="3"/>'+txt(x+60,y+45,o,{a:"middle",s:26,w:900,c:"#2a1c10",f:"var(--f-h)"})+(voted===i?'<path d="M'+(x+25)+' '+(y+35)+'l25 22 45-50" stroke="#ce1126" stroke-width="9" fill="none" stroke-linecap="round"/>':'')+'</g>'});
+   if(voted!=null){var RL=wrap(r[2],44);inner+=RL.map(function(l,k){return txt(500,y+120+k*28,esc(l),{a:"middle",s:20,w:700,c:"#1e6b3a"})}).join("")}
+   h=paper(inner,"REFERENDUM BYULLETENI")}
+  else{var E=cfg.election,inner=txt(500,150,esc(E.title),{a:"middle",s:20,w:700,c:"#8a6a45"});
+   E.cands.forEach(function(c,i){var y=185+i*86;inner+='<g data-v="'+i+'" style="cursor:pointer"><rect x="270" y="'+y+'" width="460" height="70" rx="8" fill="#fff" stroke="#cdbb98" stroke-width="2"/>'+txt(300,y+44,esc(c),{s:22,w:700,c:"#2a1c10"})+'<rect x="660" y="'+(y+15)+'" width="40" height="40" rx="4" fill="none" stroke="#8a6a45" stroke-width="3"/>'+(voted===i?'<path d="M666 '+(y+35)+'l12 12 20-24" stroke="#ce1126" stroke-width="6" fill="none" stroke-linecap="round"/>':'')+'</g>'});
+   h=paper(inner,"SAYLOV BYULLETENI")}
+  sv.innerHTML=h;
+  $$("[data-v]",sv).forEach(function(g){g.onclick=function(){voted=+g.getAttribute("data-v");U.tick&&U.tick();U.ok();draw();side()}})}
+ function side(){var x=$("#baX",host),s=$("#baS",host);
+  if(mode===0){x.innerHTML='<h4>Referendumlar</h4>'+chips("br",R.map(function(r){return r[0]}),cur);
+   bindC(host,"br",function(i){cur=i;voted=null;U.flip();draw();side()});
+   s.innerHTML='<p class="note">'+(voted==null?"Byulletendagi savolni o‘qing va «HA» yoki «YO‘Q» ni belgilang — so‘ng tarixiy natija ochiladi.":"<b>Tarixiy natija:</b> "+R[cur][2])+'</p><p class="note">'+cfg.refNote+'</p>'}
+  else{x.innerHTML='';s.innerHTML='<p class="note">'+cfg.election.note+'</p>'}}
+ bindC(host,"bm",function(m){mode=m;voted=null;draw();side()});
+ draw();side();return function(){}};
+
+/* =========================================================
+   Kutubxona sahifasi uchun bezak (tarix.html)
+   ========================================================= */
+if(window.PH_SUBJ&&PH_SUBJ.id==="tarix")PH_SUBJ.hero=function(){
+ var st="";for(var j=0;j<3;j++)for(var i=0;i<3+j;i++){var cx=118-i*15,cy=12+j*13,p="";for(var k=0;k<10;k++){var a=-Math.PI/2+k*Math.PI/5,r=k%2?2.6:6;p+=(k?"L":"M")+(cx+r*Math.cos(a)).toFixed(1)+" "+(cy+r*Math.sin(a)).toFixed(1)}st+='<path d="'+p+'Z" fill="#fff"/>'}
+ return '<svg class="hero-art" viewBox="0 0 520 300" aria-hidden="true">'+
+ '<g transform="translate(40 30) rotate(-4 160 90)"><path d="M0 0h320v150H0z" fill="#0099b5"/><path d="M0 52h320v4H0zM0 100h320v4H0z" fill="#ce1126"/><path d="M0 56h320v44H0z" fill="#fff"/><path d="M0 104h320v46H0z" fill="#1eb53a"/>'+
+ '<circle cx="30" cy="26" r="16" fill="#fff"/><circle cx="36" cy="26" r="14" fill="#0099b5"/>'+st+'</g>'+
+ '<g transform="translate(0 0)"><path d="M40 240H480" stroke="'+GOLD+'" stroke-width="6" stroke-linecap="round"/>'+
+ [[70,"1990"],[160,"1991"],[250,"1992"],[340,"2016"],[430,"2023"]].map(function(p,i){return '<circle cx="'+p[0]+'" cy="240" r="'+(i===1?13:9)+'" fill="'+(i===1?TER:"#1a120c")+'" stroke="'+GOLD+'" stroke-width="4"/><text x="'+p[0]+'" y="'+(i%2?272:222)+'" text-anchor="middle" fill="currentColor" style="font:800 17px var(--f-m)" opacity=".8">'+p[1]+'</text>'}).join("")+'</g></svg>'};
+})();

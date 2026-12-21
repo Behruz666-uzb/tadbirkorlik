@@ -15,6 +15,9 @@ var U=PU,$=U.$,$$=U.$$,esc=U.esc,ic=U.ic,tr=PL.tr,L=PL.L,RU=PL.ru;
 var C=window.TB_CONFIG||{},API=(C.apiBase||"")+"/api";
 var PH=window.PH;
 var COURSE=null,cleanup=[];
+/* Fan sozlamalari: fizika.html — standart; tarix.html kabi boshqa fan sahifalari window.PH_SUBJ bilan almashtiradi */
+var SJ=Object.assign({id:"fizika",name:"Fizika",ic:"atom",offline:true,sec:{},lbl:{},blurb:null,hero:null,kindIc:null,langs:["uz","ru"]},window.PH_SUBJ||{});
+var CKEY=SJ.id==="fizika"?"ph-course":"ph-course-"+SJ.id;
 PH.onCleanup=function(f){cleanup.push(f)};
 PH.add=function(t){if(t.bi)t.lang=PL.ru?"ru":"uz";PH.topics[t.lang==="ru"?"ru":"uz"][t.n]=t};
 /* ikki tilli mavzu fayllari uchun: L("o‘zbekcha","ruscha") — joriy tildagi matnni qaytaradi */
@@ -30,7 +33,7 @@ function loadTopic(n){if(topic(n))return Promise.resolve(topic(n));if(loading[n]
  return loading[n]}
 function ready(n){return COURSE.ready.indexOf(n)>=0}
 function kindOf(n){return COURSE.kinds.charAt(n-1)||"n"}
-var KIND={n:{t:"Yangi mavzu",ic:"atom"},p:{t:"Masalalar yechish",ic:"calc"},l:{t:"Laboratoriya",ic:"flask"},a:{t:"Amaliy mashg‘ulot",ic:"hand"}};
+var KIND={n:{t:"Yangi mavzu",ic:SJ.kindIc||"atom"},p:{t:"Masalalar yechish",ic:"calc"},l:{t:"Laboratoriya",ic:"flask"},a:{t:"Amaliy mashg‘ulot",ic:"hand"}};
 function chOf(n){var c=COURSE.ch;for(var i=0;i<c.length;i++)if(n>=c[i].from&&n<=c[i].to)return c[i];return c[0]}
 function titleOf(n){var T=COURSE.titles[RU?"ru":"uz"];return T[n-1]||""}
 
@@ -48,9 +51,9 @@ function courseSw(){var m=myCourses();if(m.length<2)return "";return '<div class
 function subjectBtn(){var s=subjects();return s.length>1?'<button class="pbtn ghost" id="subjBtn">'+ic("grid")+'<span>'+tr("Fanlar")+'</span></button>':""}
 function renderLib(){var m=$("#pmain"),c=COURSE,seen=seenList();
  var h='<section class="lib"><div class="lhero"><div class="lh-t"><div class="eyebrow">'+esc(L(c.label))+' · '+esc(L(c.authors))+'</div><h1>'+esc(L(c.book))+'<em>'+esc(L(c.label))+'</em></h1>'+
- '<p>'+(RU?"Симуляторы, задачи с пошаговым решением, игры и тесты для интерактивной доски.":"Simulyatorlar, qadam-baqadam yechiladigan masalalar, o‘yinlar va testlar — elektron doska uchun.")+'</p>'+
+ '<p>'+(SJ.blurb?tr(SJ.blurb):(RU?"Симуляторы, задачи с пошаговым решением, игры и тесты для интерактивной доски.":"Simulyatorlar, qadam-baqadam yechiladigan masalalar, o‘yinlar va testlar — elektron doska uchun."))+'</p>'+
  courseSw()+'<div class="lh-tools"><label class="lsearch">'+ic("search")+'<input id="libQ" type="search" placeholder="'+tr("Mavzu qidirish…")+'" value="'+esc(libQ)+'"></label>'+subjectBtn()+offBtn()+'</div>'+
- '<div class="legend">'+["n","p","l","a"].map(function(k){return '<span class="lg k-'+k+'">'+ic(KIND[k].ic)+tr(KIND[k].t)+'</span>'}).join("")+'</div></div>'+hero()+'</div>';
+ '<div class="legend">'+["n","p","l","a"].filter(function(k){return COURSE.kinds.indexOf(k)>=0}).map(function(k){return '<span class="lg k-'+k+'">'+ic(KIND[k].ic)+tr(KIND[k].t)+'</span>'}).join("")+'</div></div>'+(SJ.hero?SJ.hero():hero())+'</div>';
  c.ch.forEach(function(ch){var items=[];for(var n=ch.from;n<=ch.to;n++){var t=titleOf(n);if(libQ&&(n+" "+t).toLowerCase().indexOf(libQ.toLowerCase())<0)continue;items.push(n)}
   if(!items.length)return;
   h+='<div class="lch" style="--c:'+ch.c+'"><div class="lch-h"><span class="lch-n">'+ch.n+'</span>'+ic(ch.ic,"lch-ic")+'<h2>'+esc(L(ch))+'</h2><small>'+ch.from+'–'+ch.to+'</small></div><div class="ltiles">'+
@@ -68,7 +71,7 @@ function markSeen(n){var s=seenList();if(s.indexOf(n)<0){s.push(n);U.store("ph-s
 
 /* ---------- tepa panel ---------- */
 function topbar(t,secs,cur){var el=$("#ptop");
- if(!t){el.className="ptop lib-top";el.innerHTML='<div class="pt-brand">'+ic("atom")+'<b>'+tr("Fizika")+'</b><span>'+tr("Interaktiv darslik")+'</span></div>';dock(null);return}
+ if(!t){el.className="ptop lib-top";el.innerHTML='<div class="pt-brand">'+ic(SJ.ic)+'<b>'+tr(SJ.name)+'</b><span>'+tr("Interaktiv darslik")+'</span></div>';dock(null);return}
  var ch=chOf(t.n),k=kindOf(t.n);
  el.className="ptop";el.style.setProperty("--c",ch.c);
  el.innerHTML='<button class="pbtn ghost icon" id="toLib" aria-label="'+tr("Kutubxona")+'">'+ic("back")+'</button><div class="pt-t"><small>'+ic(KIND[k].ic)+tr("Mavzu")+' '+t.n+' · '+tr(KIND[k].t)+'</small><b>'+esc(t.title)+'</b></div>';
@@ -102,17 +105,17 @@ function fillSheet(t,secs,cur){var sh=$("#psheet"),ch=chOf(t.n),pv=prevReady(t.n
 var SECDEF=[
  {id:"intro",t:"Kirish",ic:"intro",has:function(t){return t.hook||t.goals}},
  {id:"theory",t:"Nazariya",ic:"theory",has:function(t){return t.theory&&t.theory.length}},
- {id:"sim",t:"Simulyator",ic:"sim",has:function(t){return t.sims&&t.sims.length}},
+ {id:"sim",t:SJ.sec.sim||"Simulyator",ic:SJ.sec.simIc||"sim",has:function(t){return t.sims&&t.sims.length}},
  {id:"film",t:"Multfilm",ic:"film",has:function(t){return t.film&&PH.FILMS[t.film.art]}},
  {id:"video",t:"Video dars",ic:"video",has:function(){return true}},
- {id:"problems",t:"Masalalar",ic:"calc",has:function(t){return t.problems&&t.problems.length}},
+ {id:"problems",t:SJ.sec.problems||"Masalalar",ic:SJ.sec.probIc||"calc",has:function(t){return t.problems&&t.problems.length}},
  {id:"games",t:"O‘yinlar",ic:"game",has:function(t){return t.games&&t.games.length}},
  {id:"test",t:"Yakuniy test",ic:"test",has:function(t){return t.test&&t.test.length}}
 ];
 function secsOf(t){return SECDEF.filter(function(s){return s.has(t)})}
 function renderLesson(n,sec){var m=$("#pmain");m.innerHTML='<div class="lesson-load"><div class="spin"></div></div>';
  loadTopic(n).then(function(t){if(!t)throw 0;var secs=secsOf(t);if(!secs.some(function(s){return s.id===sec}))sec=secs[0].id;
-  topbar(t,secs,sec);markSeen(n);document.title=t.title+" · "+tr("Fizika");
+  topbar(t,secs,sec);markSeen(n);document.title=t.title+" · "+tr(SJ.name);
   var ch=chOf(n);m.innerHTML='<section class="lesson" style="--c:'+ch.c+'"><div class="sec sec-'+sec+'" id="sec"></div></section>';
   var b=$("#sec");({intro:secIntro,theory:secTheory,sim:secSim,film:secFilm,video:secVideo,problems:secProblems,games:secGames,test:secTest})[sec](t,b);
   $$("[data-go]",m).forEach(function(x){x.onclick=function(){nav(x.dataset.go)}})})
@@ -177,7 +180,7 @@ document.addEventListener("keydown",function(e){if(!keyH||/INPUT|TEXTAREA|SELECT
 
 /* ----- Simulyator ----- */
 function secSim(t,b){var S=t.sims,cur=0;
- b.innerHTML=(S.length>1?'<div class="tabs">'+S.map(function(s,i){return '<button data-sim="'+i+'">'+ic("sim")+s.title+'</button>'}).join("")+'</div>':'')+'<div class="simtask" id="simTask"></div><div class="simhost" id="simHost"></div>';
+ b.innerHTML=(S.length>1?'<div class="tabs">'+S.map(function(s,i){return '<button data-sim="'+i+'">'+ic(SJ.sec.simIc||"sim")+s.title+'</button>'}).join("")+'</div>':'')+'<div class="simtask" id="simTask"></div><div class="simhost" id="simHost"></div>';
  function open(i){cur=i;$$("[data-sim]",b).forEach(function(x){x.classList.toggle("on",+x.dataset.sim===i)});cleanRun();var s=S[i],f=PH.SIMS[s.type];
   $("#simTask").innerHTML=s.task?'<b>'+ic("bulb")+'</b><span>'+s.task+'</span>':'';$("#simTask").hidden=!s.task;
   if(f){var stop=f($("#simHost"),s,t);if(stop)cleanup.push(stop)}}
@@ -204,7 +207,7 @@ function secProblems(t,b){var P=t.problems,cur=0,st={};
   $$("[data-pr]",b).forEach(function(x){x.classList.toggle("on",+x.dataset.pr===cur)});
   $("#prHost").innerHTML='<div class="prob"><div class="pr-text">'+(p.tag?'<span class="pr-tag">'+p.tag+'</span>':'')+(s.orig?'':'<span class="pr-tag var">'+tr("Yangi variant")+'</span>')+'<p>'+fill(p.text,v)+'</p>'+(p.art?'<div class="pr-art">'+fill(p.art,v)+'</div>':'')+'</div>'+
   '<div class="pr-grid'+(p.given.length?'':' nogiven')+'"><div class="pr-given"><h4>'+tr("Berilgan")+'</h4>'+p.given.map(function(g){return '<div class="gv"><span class="fx">'+g[0]+'</span><span>= '+fill(g[1],v)+' '+(g[2]||"")+'</span></div>'}).join("")+'<div class="gv find"><span class="fx">'+p.find+'</span><span>— ?</span></div></div>'+
-  '<div class="pr-sol"><h4>'+tr("Yechish")+'</h4><ol class="steps">'+p.steps.map(function(x,k){return '<li class="'+(k<s.step?"on":"")+'"><span class="sn">'+(k+1)+'</span><div>'+fill(x,v)+'</div></li>'}).join("")+'</ol>'+
+  '<div class="pr-sol"><h4>'+tr(SJ.lbl.sol||"Yechish")+'</h4><ol class="steps">'+p.steps.map(function(x,k){return '<li class="'+(k<s.step?"on":"")+'"><span class="sn">'+(k+1)+'</span><div>'+fill(x,v)+'</div></li>'}).join("")+'</ol>'+
   '<div class="pr-ans'+(s.step>=n?" on":"")+'">'+ic("check")+'<b>'+tr("Javob")+':</b> <span class="fx">'+fill(p.answer,v)+'</span></div>'+
   '<div class="pr-ctl"><button class="pbtn gold" id="prStep"'+(s.step>=n?" disabled":"")+'>'+ic("next")+tr("Keyingi qadam")+'</button><button class="pbtn ghost" id="prAll">'+tr("Hammasini ochish")+'</button>'+
   (s.step?'<button class="pbtn ghost" id="prHide">'+tr("Yechimni yashirish")+'</button>':'')+
@@ -253,7 +256,7 @@ function nav(tok){try{history.replaceState(null,"","#"+tok)}catch(e){location.ha
 PH.nav=nav;
 function route(){cleanRun();keyH=null;var h=(location.hash||"").replace("#",""),m=/^t(\d\d)(?:-(\w+))?$/.exec(h);
  window.scrollTo(0,0);
- if(m&&ready(+m[1]))renderLesson(+m[1],m[2]||"");else{document.title=tr("Fizika")+" · "+L(COURSE.label);renderLib()}}
+ if(m&&ready(+m[1]))renderLesson(+m[1],m[2]||"");else{document.title=tr(SJ.name)+" · "+L(COURSE.label);renderLib()}}
 window.addEventListener("hashchange",route);
 
 /* =========================================================
@@ -261,7 +264,7 @@ window.addEventListener("hashchange",route);
    ========================================================= */
 var TM={left:180,total:180,run:false,iv:null};
 function tools(){var el=$("#ptools");el.hidden=false;el.className="ptools pfab";
- var T=[["lib","lib","Kutubxona"],["timer","timer","Taymer"],["dice","dice","Kim javob beradi?"],["teams","teams","Jamoalar"],["sound",U.muted()?"mute":"sound","Ovoz"],["full","full","To‘liq ekran"],["lang",null,"Til"],["theme","theme","Rang"]];
+ var T=[["lib","lib","Kutubxona"],["timer","timer","Taymer"],["dice","dice","Kim javob beradi?"],["teams","teams","Jamoalar"],["sound",U.muted()?"mute":"sound","Ovoz"],["full","full","To‘liq ekran"],["lang",null,"Til"],["theme","theme","Rang"]].filter(function(x){return x[0]!=="lang"||SJ.langs.length>1});
  if(!PH.user.demo)T.push(["out","out","Chiqish"]);
  el.innerHTML='<div class="fab-ring" aria-hidden="true"></div>'+T.map(function(x,k){return '<button class="fab-it" data-tl="'+x[0]+'" style="--i:'+k+'" aria-label="'+tr(x[2])+'">'+(x[1]?ic(x[1]):'<span class="tl-lang">'+(RU?"UZ":"RU")+'</span>')+'<span class="fab-l">'+tr(x[2])+'</span></button>'}).join("")+
   '<button class="fab-ball" id="fabBall" aria-label="'+tr("Asboblar")+'">'+ic("plus")+'<span class="tl-timer" id="miniT" hidden></span></button>';
@@ -314,10 +317,10 @@ function teamsM(){var M=U.modal(tr("Jamoalar"),'<div class="tmm"><label class="t
  $("#tmOn").onchange=function(){U.teams.toggle(this.checked)};$("#tnA").oninput=function(){U.teams.rename(0,this.value)};$("#tnB").oninput=function(){U.teams.rename(1,this.value)};$("#tmZ").onclick=function(){U.teams.reset()}}
 
 /* ---------- fan tanlash ---------- */
-var SUBJ=[{id:"iqtisod",t:"Iqtisodiyot",grades:["8","9","11"],href:"index.html",ic:"lib",c:"#f4b73f"},{id:"fizika",t:"Fizika",grades:["f8","f9","f10"],href:"fizika.html",ic:"atom",c:"#22d3ee"}];
+var SUBJ=[{id:"iqtisod",t:"Iqtisodiyot",grades:["8","9","11"],href:"index.html",ic:"lib",c:"#f4b73f"},{id:"fizika",t:"Fizika",grades:["f8","f9","f10"],href:"fizika.html",ic:"atom",c:"#22d3ee"},{id:"tarix",t:"O‘zbekiston tarixi",grades:["t11"],href:"tarix.html",ic:"scroll",c:"#e8794a"}];
 function subjects(){var u=PH.user||{},g=u.grades||[];return SUBJ.filter(function(s){return u.demo||u.admin||s.grades.some(function(x){return g.indexOf(x)>=0})})}
 function pickSubject(){var M=U.modal(tr("Fan tanlang"),'<div class="subj">'+subjects().map(function(s){return '<a class="subj-c" href="'+s.href+'" style="--c:'+s.c+'">'+ic(s.ic,"big")+'<b>'+tr(s.t)+'</b></a>'}).join("")+'</div>');
- $$(".subj-c",M.el).forEach(function(a){a.addEventListener("click",function(){try{sessionStorage.setItem("tb-subj",a.getAttribute("href")==="fizika.html"?"fizika":"iqtisod")}catch(e){}})})}
+ $$(".subj-c",M.el).forEach(function(a){a.addEventListener("click",function(){try{sessionStorage.setItem("tb-subj",{"fizika.html":"fizika","tarix.html":"tarix"}[a.getAttribute("href")]||"iqtisod")}catch(e){}})})}
 
 /* =========================================================
    OFLAYN REJIM (internetsiz ishlash) — sw.js bilan MessageChannel orqali
@@ -326,7 +329,7 @@ function swAsk(msg,onMsg){if(!("serviceWorker" in navigator)||!navigator.service
  navigator.serviceWorker.getRegistration().then(function(reg){var w=reg&&(reg.active||reg.waiting||reg.installing);if(!w){onMsg({type:"error",msg:"nosw"});return}
   var ch=new MessageChannel();ch.port1.onmessage=function(e){onMsg(e.data||{})};w.postMessage(msg,[ch.port2])}).catch(function(){onMsg({type:"error",msg:"nosw"})})}
 function offStatus(cb){swAsk({cmd:"status"},function(d){cb(d.type==="status"?d:null)})}
-function offBtn(){return "serviceWorker" in navigator?'<button class="pbtn ghost offb" id="offBtn">'+ic("down")+'<span>'+tr("Internetsiz ishlash")+'</span><i class="offdot"></i></button>':""}
+function offBtn(){return SJ.offline&&"serviceWorker" in navigator?'<button class="pbtn ghost offb" id="offBtn">'+ic("down")+'<span>'+tr("Internetsiz ishlash")+'</span><i class="offdot"></i></button>':""}
 function offlineM(){var M=U.modal(tr("Internetsiz ishlash"),'<div class="offm"><p>'+tr("Darslikni kompyuterga bir marta yuklab oling — keyin 8, 9, 10-sinf fizika mavzulari, simulyatorlar, multfilmlar va testlar internetsiz ham ochiladi.")+'</p>'+
   '<div class="offbar"><i id="offFill"></i></div><p class="offst" id="offSt">'+tr("Tekshirilmoqda…")+'</p>'+
   '<button class="pbtn" id="offGo" disabled>'+ic("down")+'<span>'+tr("Yuklab olish")+'</span></button>'+
@@ -358,9 +361,9 @@ function offlineM(){var M=U.modal(tr("Internetsiz ishlash"),'<div class="offm"><
 function api(path){var h={},tok=U.store("tb-token");if(tok)h.authorization="Bearer "+tok;
  return fetch(API+path,{headers:h,cache:"no-store"}).then(function(r){return r.json().catch(function(){return {}}).then(function(d){if(!r.ok){var e=new Error(d.message||r.status);e.status=r.status;throw e}return d})})}
 function myCourses(){var g=(PH.user&&PH.user.grades)||[];return PH_ORDER.filter(function(id){return g.indexOf(id)>=0})}
-function pickCourse(){var mine=myCourses(),st=U.store("ph-course");if(st&&mine.indexOf(st)>=0)return PH_COURSES[st];
+function pickCourse(){var mine=myCourses(),st=U.store(CKEY);if(st&&mine.indexOf(st)>=0)return PH_COURSES[st];
  return PH_COURSES[mine.indexOf("f10")>=0?"f10":(mine[0]||PH_ORDER[0])]}
-function switchCourse(id){if(COURSE&&COURSE.id===id)return;U.store("ph-course",id);location.hash="";location.reload()}
+function switchCourse(id){if(COURSE&&COURSE.id===id)return;U.store(CKEY,id);location.hash="";location.reload()}
 function start(user){PH.user=user;COURSE=pickCourse();
  var th=U.store("ph-theme");if(th)document.documentElement.setAttribute("data-theme",th);
  $("#pLoading").hidden=true;$("#papp").hidden=false;tools();U.teams.draw();
