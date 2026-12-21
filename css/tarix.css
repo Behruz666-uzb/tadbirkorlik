@@ -78,3 +78,4 @@
 body,h1,h2,h3,b,.lt-n,.lch-n{font-variant-numeric:lining-nums}
 .lt.soon{padding-bottom:1.7rem}
 .chips button,.tabs button,.csw-b,.pbtn,.pdock *,.lt-n,.tl-d,.eyebrow,small{font-variant-numeric:lining-nums}
+@keyframes txbar{from{transform:scaleY(0)}}

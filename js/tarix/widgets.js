@@ -173,6 +173,48 @@ S.ballot=function(host,cfg){
  bindC(host,"bm",function(m){mode=m;voted=null;draw();side()});
  draw();side();return function(){}};
 
+
+/* =========================================================
+   6. KARTALAR — mavzu tarkibiy qismlari (yo‘nalishlar, tashkilotlar, shaxslar)
+   cfg.items: [[sarlavha, qisqa izoh, batafsil matn, (ixtiyoriy) yil/belgi]]
+   ========================================================= */
+S.cards=function(host,cfg){
+ var I=cfg.items,cur=-1,seen={},n=I.length,cols=cfg.cols||(n<=4?2:n<=6?3:4),rows=Math.ceil(n/cols);
+ var sv=shell(host,'<div id="cdS"></div>',"cdsv","0 0 1000 620");
+ var PAL=[GOLD,TER,GRN,"#e07a5f","#6f9cf0",RED,VIO,"#e9c46a"];
+ function draw(){var gx=30,gy=cfg.title?80:30,W=(940-(cols-1)*20)/cols,H=Math.min(170,(560-gy+30-(rows-1)*20)/rows),h='';
+  if(cfg.title)h+=txt(500,52,esc(cfg.title),{a:"middle",s:28,w:800,c:GOLD,f:"var(--f-h)"});
+  I.forEach(function(it,i){var x=gx+(i%cols)*(W+20),y=gy+Math.floor(i/cols)*(H+20),c=PAL[i%PAL.length],on=i===cur,L=wrap(it[0],Math.floor(W/14)).slice(0,3);
+   h+='<g data-cd="'+i+'" style="cursor:pointer"><rect x="'+x+'" y="'+y+'" width="'+W+'" height="'+H+'" rx="18" fill="'+(on?c:css("--panel2"))+'" stroke="'+c+'" stroke-width="'+(on?0:3)+'"/>'+
+    '<rect x="'+(x+6)+'" y="'+(y+6)+'" width="'+(W-12)+'" height="'+(H-12)+'" rx="13" fill="none" stroke="'+(on?"#1a120c":c)+'" stroke-opacity=".35"/>'+
+    (it[3]?txt(x+18,y+34,esc(it[3]),{s:20,w:800,c:on?"#1a120c":c,f:"var(--f-m)"}):txt(x+18,y+38,String(i+1),{s:30,w:900,c:on?"#1a120c":c,f:"var(--f-h)"}))+
+    (seen[i]&&!on?'<path d="M'+(x+W-34)+' '+(y+26)+'l7 7 13-14" stroke="'+GRN+'" stroke-width="4" fill="none" stroke-linecap="round"/>':'')+
+    L.map(function(l,k){return txt(x+W/2,y+H/2+14+(k-(L.length-1)/2)*26,esc(l),{a:"middle",s:21,w:800,c:on?"#1a120c":css("--text")})}).join("")+'</g>'});
+  var done=Object.keys(seen).length;h+=txt(500,605,done<n?"Ochilgan: "+done+" / "+n:"Barcha kartalar ochildi ✓",{a:"middle",s:20,w:700,c:done<n?css("--muted"):GRN});
+  sv.innerHTML=h;$$("[data-cd]",sv).forEach(function(g){g.onclick=function(){cur=+g.getAttribute("data-cd");if(!seen[cur]){seen[cur]=1;if(Object.keys(seen).length===n)U.ok();else U.flip()}draw();side()}})}
+ function side(){$("#cdS",host).innerHTML=cur<0?'<p class="note">'+(cfg.hint||"Kartalarni birma-bir bosing va har birining mazmunini o‘qing.")+'</p>':
+  '<div class="tl-card">'+(I[cur][3]?'<div class="tl-d">'+esc(I[cur][3])+'</div>':'')+'<h3>'+I[cur][0]+'</h3><p><b>'+I[cur][1]+'</b></p>'+(I[cur][2]?'<p>'+I[cur][2]+'</p>':'')+'</div>'}
+ draw();side();return function(){}};
+
+/* =========================================================
+   7. DIAGRAMMA — darslikdagi raqamlar bo‘yicha ustunli diagramma
+   cfg.sets: [[nomi, birlik, [[yorliq, qiymat], ...], izoh]]
+   ========================================================= */
+S.bars=function(host,cfg){
+ var SE=cfg.sets,cur=0;
+ var sv=shell(host,(SE.length>1?chips("bs",SE.map(function(x){return x[0]}),0):'')+'<div id="bsS"></div>',"bssv","0 0 1000 620");
+ function fmt(v){return U.num(v)}
+ function draw(){var s=SE[cur],D=s[2],mx=Math.max.apply(null,D.map(function(d){return d[1]})),n=D.length,x0=90,x1=960,y0=520,top=110,bw=Math.min(120,(x1-x0)/n*0.62),h='';
+  h+=txt(500,50,esc(s[0]),{a:"middle",s:28,w:800,c:GOLD,f:"var(--f-h)"})+txt(500,84,esc(s[1]),{a:"middle",s:18,w:600,c:css("--muted")});
+  for(var g=0;g<=4;g++){var yy=y0-(y0-top)*g/4;h+='<path d="M'+x0+' '+yy+'H'+x1+'" stroke="'+css("--line")+'" stroke-width="'+(g?1:2)+'"/>'}
+  D.forEach(function(d,i){var cx=x0+(x1-x0)*(i+.5)/n,hh=(y0-top)*d[1]/mx,c=i===n-1?GOLD:TER;
+   h+='<rect x="'+(cx-bw/2)+'" y="'+(y0-hh)+'" width="'+bw+'" height="'+hh+'" rx="8" fill="'+c+'" style="transform-origin:'+cx+'px '+y0+'px;animation:txbar .8s '+(i*.08)+'s both"/>'+
+    txt(cx,y0-hh-12,fmt(d[1]),{a:"middle",s:22,w:800,c:css("--text"),f:"var(--f-m)"})+wrap(d[0],12).slice(0,2).map(function(l,k){return txt(cx,y0+30+k*22,esc(l),{a:"middle",s:18,w:700,c:css("--muted")})}).join("")});
+  sv.innerHTML=h}
+ function side(){$("#bsS",host).innerHTML='<div class="tl-card"><h3>'+SE[cur][0]+'</h3><p>'+SE[cur][3]+'</p></div>'}
+ bindC(host,"bs",function(i){cur=i;U.flip();draw();side()});
+ draw();side();return function(){}};
+
 /* =========================================================
    Kutubxona sahifasi uchun bezak (tarix.html)
    ========================================================= */
