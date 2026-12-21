@@ -14,13 +14,13 @@ function vbox(box){var pts=[],i;for(i=0;i<=8;i++){var lo=box[0]+(box[2]-box[0])*
  var xs=pts.map(function(p){return p[0]}),ys=pts.map(function(p){return p[1]}),x0=Math.min.apply(null,xs),x1=Math.max.apply(null,xs),y0=Math.min.apply(null,ys),y1=Math.max.apply(null,ys),w=x1-x0,h=y1-y0,R=16/9;
  if(w/h>R){var nh=w/R;y0-=(nh-h)/2;h=nh}else{var nw=h*R;x0-=(nw-w)/2;w=nw}return [x0,y0,w,h]}
 /* bitta kadr: fills {davlat:rang|[rang,kechikish]}, labels [[matn,lon,lat,o‘lcham,rang]], title, extra(svg, 1600×900 koordinatada) */
-function scene(box,fills,labels,title,extra,cls){var V=vbox(box),k=V[2]/1600,h='';
+function scene(box,fills,labels,title,extra,cls,inner){var V=vbox(box),k=V[2]/1600,h='';
  Object.keys(G.c).forEach(function(n){var f=fills[n],c=f?(f.join?f[0]:f):LAND,d=f&&f.join?f[1]:0;
   h+='<path d="'+G.c[n]+'" fill="'+c+'" stroke="'+(f?"#fff":COAST)+'" stroke-width="'+((f?2.2:1.2)*k)+'" stroke-linejoin="round"'+(f?' class="mfIn" style="animation-delay:'+d+'s"':'')+'/>'});
  var L=(labels||[]).map(function(l,i){var p=G.p(l[1],l[2]),fs=(l[3]||26)*k;return '<text class="mfLb" style="animation-delay:'+(l[5]!=null?l[5]:.6+i*.12)+'s;font:800 '+fs+'px Onest,sans-serif" x="'+p[0]+'" y="'+p[1]+'" text-anchor="middle" dominant-baseline="middle" fill="'+(l[4]||"#fff")+'" paint-order="stroke" stroke="rgba(7,19,31,.85)" stroke-width="'+(6*k)+'" stroke-linejoin="round">'+l[0]+'</text>'}).join("");
  return '<svg class="mfS'+(cls?" "+cls:"")+'" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"><defs><style>.mfS .mfIn{animation:mfin .9s ease both}.mfS .mfLb{animation:mfap .8s ease both}.mfS .t{font-family:"Playfair Display",Georgia,serif;font-weight:900}.mfS .ap{animation:mfap 1s ease both}.mfS .d1{animation-delay:.8s}.mfS .d2{animation-delay:1.6s}'+
   '@keyframes mfin{from{fill-opacity:0}}@keyframes mfap{from{opacity:0;transform:translateY(10px)}}@keyframes mfcr{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(260px) rotate(14deg);opacity:0}}@keyframes mfpl{50%{opacity:.3}}</style></defs>'+
-  '<rect width="1600" height="900" fill="'+SEA+'"/><svg x="0" y="0" width="1600" height="900" viewBox="'+V.join(" ")+'" preserveAspectRatio="xMidYMid slice">'+h+L+'</svg>'+(extra||"")+
+  '<rect width="1600" height="900" fill="'+SEA+'"/><svg x="0" y="0" width="1600" height="900" viewBox="'+V.join(" ")+'" preserveAspectRatio="xMidYMid slice">'+h+(inner?inner(k):"")+L+'</svg>'+(extra||"")+
   (title?'<g class="ap"><rect x="'+(800-title.length*14-44)+'" y="26" width="'+(title.length*28+88)+'" height="78" rx="39" fill="'+INK+'" fill-opacity=".88" stroke="'+GOLD+'" stroke-width="3"/><text x="800" y="79" text-anchor="middle" class="t" font-size="44" fill="'+GOLD+'">'+title+'</text></g>':'')+'</svg>'}
 function fillAll(list,col,stagger){var o={};list.forEach(function(n,i){o[n]=stagger?[col,i*stagger]:col});return o}
 
@@ -53,4 +53,20 @@ F.yevropa=function(host,fd){
   {svg:scene([12,39.5,25,47.5],{Slovenia:["#e3a857",.2],Croatia:["#e9c46a",.5],"Bosnia and Herz.":["#d8a25a",.8],Macedonia:["#f0c27b",1.1],Serbia:["#e07a5f",1.4],Montenegro:["#ffd28a",1.7],Kosovo:["#ff9a7a",2]},[["Sloveniya",14.8,46.1,26],["Xorvatiya",16.2,45.4,28],["Bosniya",17.8,44.2,28],["Serbiya",20.9,44,30],["Chernogoriya 2006",19.3,42.75,22,"#ffe7a8",2],["Kosovo",20.9,42.6,20],["Makedoniya",21.7,41.6,24]],"Yugoslaviya: 1991 — 2006")}
  ];
  return F._player(host,S,fd,"yevropa")};
+
+/* ---------- Markaziy Osiyo (7-mavzu) ---------- */
+var CA=["Kazakhstan","Uzbekistan","Turkmenistan","Tajikistan","Kyrgyzstan"],CB=[45.5,35.5,85,55.5];
+var CAP=[["Toshkent",69.24,41.3],["Ostona",71.43,51.13],["Ashxobod",58.38,37.95],["Dushanbe",68.78,38.56],["Bishkek",74.6,42.87]];
+function dot(c,k,col){var p=G.p(c[1],c[2]);return '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+(9*k)+'" fill="'+(col||"#fff")+'" stroke="#b0322b" stroke-width="'+(4*k)+'"/>'}
+F.markaziy=function(host,fd){
+ var cc={Kazakhstan:"#38c3d3",Uzbekistan:"#e3a857",Turkmenistan:"#4fd0dd",Tajikistan:"#27a3b4",Kyrgyzstan:"#5bd8e4"};
+ var S=[
+  {svg:scene(CB,{Uzbekistan:["#e3a857",.3],Kyrgyzstan:["#5bd8e4",.6],Tajikistan:["#27a3b4",1],Turkmenistan:["#4fd0dd",1.4],Kazakhstan:["#38c3d3",1.8]},
+   [["31.08",63.5,41.8,30,"#fff",.5],["31.08",74.5,41.5,24,"#fff",.8],["09.09",71,38.6,22,"#fff",1.2],["26.10",59,39.3,26,"#fff",1.6],["16.12",68,48,40,"#fff",2]],"1991 · Besh mustaqil davlat")},
+  {svg:scene(CB,{Kazakhstan:"#38c3d3"},[["Ostona — 1998",71.4,50.2,30,"#ffe7a8"],["neft · gaz · metallurgiya",56,46.5,26],["Do‘stlik uyi",76,47,24,"#fff",1.6]],"Qozog‘iston",null,null,function(k){return dot(CAP[1],k,"#ffe7a8")})},
+  {svg:scene(CB,{Tajikistan:["#27a3b4",.2],Turkmenistan:["#4fd0dd",.6]},[["1992–1997: urush → tinchlik",71,37.4,24,"#ffe7a8"],["tabiiy gaz",59,39.3,28]],"Tojikiston va Turkmaniston")},
+  {svg:scene(CB,{Kyrgyzstan:"#5bd8e4"},[["Qumtor oltin koni",78.2,41.9,26,"#ffe7a8"],["2005 · 2010 · 2021",74.5,40.6,24]],"Qirg‘iziston",null,null,function(k){var p=G.p(78.2,41.85);return '<circle cx="'+p[0]+'" cy="'+(p[1]+16*k)+'" r="'+(16*k)+'" fill="#ffd34d" stroke="#8a6a1f" stroke-width="'+(3*k)+'" style="animation:mfpl 1.4s infinite"/>'})},
+  {svg:scene(CB,fillAll(CA,"#2f8a8f"),[["Maslahat uchrashuvlari",70,46.3,30,"#ffe7a8",1.4]].concat(CAP.map(function(c){return [c[0],c[1],c[2]+1.1,22,"#fff",.4]})),"Markaziy Osiyo — yagona mintaqa",null,null,function(k){var T=G.p(CAP[0][1],CAP[0][2]),o='';CAP.slice(1).forEach(function(c,i){var p=G.p(c[1],c[2]);o+='<path d="M'+T[0]+' '+T[1]+'L'+p[0]+' '+p[1]+'" stroke="#ffe7a8" stroke-width="'+(4*k)+'" stroke-dasharray="'+(14*k)+' '+(10*k)+'" class="mfLb" style="animation-delay:'+(.6+i*.25)+'s"/>'});return o+CAP.map(function(c){return dot(c,k)}).join("")})}
+ ];
+ return F._player(host,S,fd,"markaziy")};
 })();
