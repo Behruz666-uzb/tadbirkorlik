@@ -338,16 +338,45 @@ window.addEventListener("hashchange",route);
    ========================================================= */
 var TM={left:180,total:180,run:false,iv:null};
 function tools(){var el=$("#ptools");el.hidden=false;el.className="ptools pfab";
- var T=[["lib","lib","Kutubxona"],["timer","timer","Taymer"],["dice","dice","Kim javob beradi?"],["teams","teams","Jamoalar"],["sound",U.muted()?"mute":"sound","Ovoz"],["full","full","To‘liq ekran"],["lang",null,"Til"],["theme","theme","Rang"]].filter(function(x){return x[0]!=="lang"||SJ.langs.length>1});
+ var T=[["lib","lib","Kutubxona"],["pen","pen","Chizish"],["timer","timer","Taymer"],["dice","dice","Kim javob beradi?"],["teams","teams","Jamoalar"],["sound",U.muted()?"mute":"sound","Ovoz"],["full","full","To‘liq ekran"],["lang",null,"Til"],["theme","theme","Rang"]].filter(function(x){return x[0]!=="lang"||SJ.langs.length>1});
  if(!PH.user.demo)T.push(["out","out","Chiqish"]);
  el.innerHTML='<div class="fab-ring" aria-hidden="true"></div>'+T.map(function(x,k){return '<button class="fab-it" data-tl="'+x[0]+'" style="--i:'+k+'" aria-label="'+tr(x[2])+'">'+(x[1]?ic(x[1]):'<span class="tl-lang">'+(RU?"UZ":"RU")+'</span>')+'<span class="fab-l">'+tr(x[2])+'</span></button>'}).join("")+
   '<button class="fab-ball" id="fabBall" aria-label="'+tr("Asboblar")+'">'+ic("plus")+'<span class="tl-timer" id="miniT" hidden></span></button>';
- $$("[data-tl]",el).forEach(function(b){b.onclick=function(){({lib:function(){nav("")},timer:timer,dice:dice,teams:teamsM,sound:function(){U.muted(!U.muted());b.innerHTML=ic(U.muted()?"mute":"sound")+'<span class="fab-l">'+tr("Ovoz")+'</span>'},
+ $$("[data-tl]",el).forEach(function(b){b.onclick=function(){({lib:function(){nav("")},pen:penToggle,timer:timer,dice:dice,teams:teamsM,sound:function(){U.muted(!U.muted());b.innerHTML=ic(U.muted()?"mute":"sound")+'<span class="fab-l">'+tr("Ovoz")+'</span>'},
   full:function(){try{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen()}catch(e){}},
   lang:function(){PL.setLang(RU?"uz":"ru")},theme:function(){var c=document.documentElement.getAttribute("data-theme")==="light"?"dark":"light";document.documentElement.setAttribute("data-theme",c);U.store("ph-theme",c)},
   out:function(){U.store("tb-token",null);U.store("ph-user",null);location.href="index.html"}})[b.dataset.tl]();setTimeout(function(){fabOpen(false)},120)}});
  setupFab()}
 var fabOpen=function(){};
+/* ---------- Doskaga chizish (qalam) — iqtisod darsligidagidek ---------- */
+var PEN=null;
+function penInit(){if(PEN)return PEN;
+ var cv=document.createElement("canvas");cv.id="ppen";cv.hidden=true;var bar=document.createElement("div");bar.id="ppenbar";bar.className="ppenbar";bar.hidden=true;
+ document.body.appendChild(cv);document.body.appendChild(bar);
+ var cx=cv.getContext("2d"),P={col:"#f4b73f",w:6,er:false,down:false,lx:0,ly:0,hist:[]},COLS=["#f4b73f","#ff5d70","#2bd47f","#5ec9ff","#ffffff","#111a32"];
+ bar.innerHTML=COLS.map(function(c){return '<button data-pc="'+c+'" aria-label="'+tr("Rang")+'"><span class="sw" style="background:'+c+'"></span></button>'}).join("")+
+  '<button data-pw="1" aria-label="'+tr("Qalinlik")+'" title="'+tr("Qalinlik")+'"><span class="pw" id="ppW"></span></button>'+
+  '<button data-er="1" aria-label="'+tr("O‘chirg‘ich")+'" title="'+tr("O‘chirg‘ich")+'">'+ic("eraser")+'</button>'+
+  '<button data-un="1" aria-label="'+tr("Bekor qilish")+'" title="'+tr("Bekor qilish")+'">'+ic("back")+'</button>'+
+  '<button data-cl="1" aria-label="'+tr("Tozalash")+'" title="'+tr("Tozalash")+'">'+ic("trash")+'</button>'+
+  '<button data-px="1" class="px" aria-label="'+tr("Yopish")+'" title="'+tr("Yopish")+'">'+ic("close")+'</button>';
+ function size(){var r=window.devicePixelRatio||1,img=null;try{img=cv.width?cx.getImageData(0,0,cv.width,cv.height):null}catch(e){}cv.width=innerWidth*r;cv.height=innerHeight*r;cv.style.width=innerWidth+"px";cv.style.height=innerHeight+"px";cx.setTransform(r,0,0,r,0,0);if(img)try{cx.putImageData(img,0,0)}catch(e){}}
+ function mark(){$$("[data-pc]",bar).forEach(function(b){b.classList.toggle("on",!P.er&&b.dataset.pc===P.col)});$("[data-er]",bar).classList.toggle("on",P.er);var w=$("#ppW",bar);w.style.height=Math.max(3,P.w*.7)+"px"}
+ function snap(){try{P.hist.push(cx.getImageData(0,0,cv.width,cv.height));if(P.hist.length>25)P.hist.shift()}catch(e){}}
+ function off(){cx.clearRect(0,0,cv.width,cv.height);P.hist=[];cv.hidden=true;bar.hidden=true;document.documentElement.classList.remove("pen-on")}
+ function on(){cv.hidden=false;bar.hidden=false;document.documentElement.classList.add("pen-on");size();mark()}
+ bar.onclick=function(e){var b=e.target.closest("button");if(!b)return;
+  if(b.dataset.pc){P.col=b.dataset.pc;P.er=false}else if(b.dataset.pw){P.w=P.w===6?14:P.w===14?3:6}else if(b.dataset.er){P.er=!P.er}
+  else if(b.dataset.un){var h=P.hist.pop();cx.save();cx.setTransform(1,0,0,1,0,0);if(h)cx.putImageData(h,0,0);else cx.clearRect(0,0,cv.width,cv.height);cx.restore()}
+  else if(b.dataset.cl){snap();cx.save();cx.setTransform(1,0,0,1,0,0);cx.clearRect(0,0,cv.width,cv.height);cx.restore()}else if(b.dataset.px){off();return}mark()};
+ cv.addEventListener("pointerdown",function(e){snap();P.down=true;P.lx=e.clientX;P.ly=e.clientY;try{cv.setPointerCapture(e.pointerId)}catch(x){}
+  cx.globalCompositeOperation=P.er?"destination-out":"source-over";cx.fillStyle=P.col;cx.beginPath();cx.arc(e.clientX,e.clientY,(P.er?P.w*5:P.w)/2,0,Math.PI*2);cx.fill()});
+ cv.addEventListener("pointermove",function(e){if(!P.down)return;cx.globalCompositeOperation=P.er?"destination-out":"source-over";cx.strokeStyle=P.col;cx.lineWidth=P.er?P.w*5:P.w;cx.lineCap="round";cx.lineJoin="round";cx.beginPath();cx.moveTo(P.lx,P.ly);cx.lineTo(e.clientX,e.clientY);cx.stroke();P.lx=e.clientX;P.ly=e.clientY});
+ ["pointerup","pointercancel","pointerleave"].forEach(function(ev){cv.addEventListener(ev,function(){P.down=false})});
+ addEventListener("resize",function(){if(!cv.hidden)size()});
+ document.addEventListener("keydown",function(e){if(!cv.hidden&&e.key==="Escape")off()});
+ PEN={on:on,off:off,cv:cv};return PEN}
+function penToggle(){var p=penInit();if(p.cv.hidden)p.on();else p.off()}
 function setupFab(){var fab=$("#ptools"),ball=$("#fabBall"),rem=parseFloat(getComputedStyle(document.documentElement).fontSize)||16,pos=null;
  try{pos=JSON.parse(localStorage.getItem("ph-fab")||"null")}catch(e){}
  function items(){return $$(".fab-it",fab)}
