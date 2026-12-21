@@ -6,6 +6,11 @@
    ========================================================= */
 (function(){
 "use strict";
+/* Ish stoliga o‘rnatish: brauzer taklifini oldindan ushlab qolamiz (tugma bosilganda ko‘rsatiladi) */
+var instEv=null;
+function isApp(){try{return matchMedia("(display-mode: standalone)").matches||navigator.standalone===true}catch(e){return false}}
+window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();instEv=e;var b=document.getElementById("instGo");if(b)b.disabled=false});
+window.addEventListener("appinstalled",function(){instEv=null;try{U.toast(tr("Ish stolida «Fizika» ikonkasi paydo bo‘ldi"))}catch(e){}var s=document.getElementById("instSt");if(s)s.innerHTML=tr("O‘rnatildi — ish stolidagi «Fizika» ikonkasidan oching")});
 var U=PU,$=U.$,$$=U.$$,esc=U.esc,ic=U.ic,tr=PL.tr,L=PL.L,RU=PL.ru;
 var C=window.TB_CONFIG||{},API=(C.apiBase||"")+"/api";
 var PH=window.PH;
@@ -325,6 +330,8 @@ function offBtn(){return "serviceWorker" in navigator?'<button class="pbtn ghost
 function offlineM(){var M=U.modal(tr("Internetsiz ishlash"),'<div class="offm"><p>'+tr("Darslikni kompyuterga bir marta yuklab oling — keyin 8, 9, 10-sinf fizika mavzulari, simulyatorlar, multfilmlar va testlar internetsiz ham ochiladi.")+'</p>'+
   '<div class="offbar"><i id="offFill"></i></div><p class="offst" id="offSt">'+tr("Tekshirilmoqda…")+'</p>'+
   '<button class="pbtn" id="offGo" disabled>'+ic("down")+'<span>'+tr("Yuklab olish")+'</span></button>'+
+  '<div class="offinst"><b>'+tr("Ish stoliga o‘rnatish")+'</b><p id="instSt">'+(isApp()?tr("Darslik ilova sifatida ochilgan — ikonka ish stolida bor"):tr("Bitta tugma — ish stolida «Fizika» ikonkasi paydo bo‘ladi va darslik alohida oynada ochiladi."))+'</p>'+
+  (isApp()?'':'<button class="pbtn ghost" id="instGo"'+(instEv?'':' disabled')+'>'+ic("full")+'<span>'+tr("Ish stoliga o‘rnatish")+'</span></button><p class="offhint" id="instHint"'+(instEv?' hidden':'')+'>'+tr("Tugma faol bo‘lmasa: Chrome’da ⋮ → «Saqlash va ulashish» → «Sahifani ilova sifatida o‘rnatish»; Edge’da … → «Ilovalar» → «Bu saytni ilova sifatida o‘rnatish». Agar ikonka allaqachon bo‘lsa, qayta o‘rnatish shart emas.")+'</p>')+'</div>'+
   '<ul class="offnote"><li>'+tr("Videolar internetsiz ko‘rinmaydi (ular YouTube’da).")+'</li><li>'+tr("Brauzer tarixini tozalashda «Sayt ma’lumotlari»ni o‘chirmang.")+'</li><li>'+tr("Internet chiqqanda yangilanishlar o‘zi yuklanadi.")+'</li></ul></div>');
  var fill=$("#offFill",M.el),st=$("#offSt",M.el),go=$("#offGo",M.el);
  function show(have,total){var p=total?Math.round(have/total*100):0;fill.style.width=p+"%";return p}
@@ -337,6 +344,12 @@ function offlineM(){var M=U.modal(tr("Internetsiz ishlash"),'<div class="offm"><
   swAsk({cmd:"download"},function(d){if(d.type==="progress"){var p=show(d.done,d.total);st.textContent=tr("Yuklanmoqda")+": "+p+"%"}
    else if(d.type==="done"){if(d.errors){st.textContent=tr("Ba’zi fayllar yuklanmadi")+" ("+d.errors+"). "+tr("Internetni tekshirib, qayta bosing.");go.disabled=false}else{refresh();U.toast(tr("Tayyor — internetsiz ishlaydi"));var ob=$("#offBtn");if(ob)ob.classList.add("ok")}}
    else if(d.type==="error"){st.textContent=tr("Xatolik. Sahifani yangilab, qayta urinib ko‘ring.");go.disabled=false}})};
+ var ig=$("#instGo",M.el);if(ig)ig.onclick=function(){if(!instEv){var h=$("#instHint",M.el);if(h)h.hidden=false;return}
+  var ev=instEv;instEv=null;ig.disabled=true;ev.prompt();
+  (ev.userChoice||Promise.resolve({})).then(function(r){if(r&&r.outcome==="accepted"){$("#instSt",M.el).innerHTML='<b class="ok">'+ic("check")+tr("O‘rnatildi — ish stolidagi «Fizika» ikonkasidan oching")+'</b>';
+    /* internetsiz ishlash hali yuklanmagan bo‘lsa — avtomatik boshlaymiz */
+    offStatus(function(d){if(d&&!(d.have>=d.total&&d.on)&&navigator.onLine&&!go.disabled)go.click()})}
+   else{ig.disabled=true;var h=$("#instHint",M.el);if(h)h.hidden=false}})};
  refresh()}
 
 /* =========================================================
