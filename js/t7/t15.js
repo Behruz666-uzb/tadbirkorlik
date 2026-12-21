@@ -1,6 +1,6 @@
 /* O‘zbekiston tarixi 7 · 26–27-mavzular: Somoniylar davrida ijtimoiy-iqtisodiy hayot (darslik, 93–99-betlar) */
 (function(){
-PH.add({n:15,page:93,lessons:2,title:"Somoniylar davrida ijtimoiy-iqtisodiy hayot",video:"",
+PH.add({n:15,page:93,lessons:2,title:"Somoniylar davrida ijtimoiy-iqtisodiy hayot",video:"https://youtu.be/oOxREWL06E8",
 hook:{q:"Somoniylar davrida savdogarlar uzoq safarga ko‘p pul olib yurmagan. Ular qanday yo‘l tutgan? Bu bugungi qaysi tizimni eslatadi?",
  a:"Pulni shahardagi <b>sarrofga</b> topshirib, <b>chek</b> olishgan. Boshqa shaharga borgach, chekni sarrofga berib, pulni to‘liq qaytarib olishgan. Bu bugungi <b>bank o‘tkazmalari va plastik kartalarni</b> eslatadi. «Chek» — forscha so‘z."},
 goals:["Somoniylar davrida dehqonchilik va bog‘dorchilik yutuqlarini bilish","Shaharlar, hunarmandchilik va mashhur mahsulotlarni tavsiflash","Pul muomalasi va savdo aloqalarini tushuntirish","Me’morchilik yodgorliklari va islom madaniyati rivojini bayon qilish"],

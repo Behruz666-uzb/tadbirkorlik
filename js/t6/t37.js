@@ -1,6 +1,6 @@
 /* Qadimgi dunyo tarixi 6 · 43-§: Qadimgi Italiya va uning aholisi (darslik, 151–153-betlar) */
 (function(){
-PH.add({n:37,page:151,title:"Qadimgi Italiya va uning aholisi",video:"",
+PH.add({n:37,page:151,title:"Qadimgi Italiya va uning aholisi",video:"https://youtu.be/8Q_R45o8L4Y",
 film:{art:"rim",scenes:[{cap:["Italiya — Apennin yarimoroli; eng katta daryosi Po.","Shimoli-g‘arbda etrusklar, janubda yunon koloniyalari joylashgan."]},{cap:["Rivoyatga ko‘ra, egizak Romul va Remni Tibr bo‘yida ona bo‘ri topib emizgan.","Shuning uchun ona bo‘ri Rimning timsoli hisoblanadi."]},{cap:["Mil. avv. 753-yilda Tibr bo‘yidagi yettita tepalikda Rim shahriga asos solindi.","Kapitoliy tepaligida dushmandan himoya uchun qal’a qurildi."]},{cap:["Mag‘rur Tarkviniy hokimiyatni zo‘rlik bilan egalladi va xalq uni haydab yubordi.","Mil. avv. 509-yilda Rim respublikasi o‘rnatildi."]}]},
 hook:{q:"Nima uchun ona bo‘ri Rim shahrining timsoli hisoblanadi?",
  a:"Rivoyatga ko‘ra, Rim asoschilari egizak <b>Romul va Rem</b>ni chaqaloqligida savatga solib, Tibr daryosi bo‘yiga tashlab ketishgan. Ularni <b>ona bo‘ri</b> topib emizgan, keyin cho‘pon tarbiyalagan. Aka-ukalar mil. avv. 753-yilda shu yerda Rimga asos solgan."},

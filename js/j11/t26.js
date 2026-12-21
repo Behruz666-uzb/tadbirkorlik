@@ -1,6 +1,6 @@
 /* Jahon tarixi 11 · 26-mavzu: Afrika mamlakatlari (darslik, 107–110-betlar) */
 (function(){
-PH.add({n:26,page:107,title:"Afrika mamlakatlari",video:"",
+PH.add({n:26,page:107,title:"Afrika mamlakatlari",video:"https://youtu.be/Qk58Lfx_cyE",videoNote:"Video rus tilida.",
 hook:{q:"BMT hisob-kitobiga ko‘ra 2050-yilga kelib Afrika aholisi qanchaga yetadi?",
  a:"<b>2 milliard kishiga.</b> Qashshoqlik va dahshatli kasalliklarga qaramay, ko‘plab Afrika mamlakatlarida aholining yillik o‘sishi juda yuqori — bu demografik muammo qit‘aning eng katta sinovi."},
 goals:["Shimoliy Afrika mamlakatlari — Misr, Sudan, Liviyadagi o‘zgarishlarni bilish","Tropik va Janubiy Afrikadagi demokratlashuv va mojarolarni tushuntirish","Kongo DR misolida qashshoqlik va gender tengsizlik muammolarini bayon qilish","XXI asrda Afrika oldidagi dolzarb muammolarni sanab bera olish"],

@@ -1,6 +1,6 @@
 /* O‘zbekiston tarixi 7 · 32–33-mavzular: Saljuqiylar (darslik, 118–124-betlar) */
 (function(){
-PH.add({n:18,page:118,lessons:2,title:"Saljuqiylar",video:"",
+PH.add({n:18,page:118,lessons:2,title:"Saljuqiylar",video:"https://youtu.be/3ODHW8gncxY",
 hook:{q:"Nizomulmulk «Siyosatnoma»da podshoh haftada necha kun zulm ko‘rganlarni shaxsan qabul qilishi kerak, deb yozgan?",
  a:"<b>Haftada ikki kun.</b> Hukmdor arzchilarni vositachisiz o‘z qulog‘i bilan eshitib, hukm chiqarishi kerak. Shunda adolat ovozasi tarqaladi va zolimlar cho‘chiydi. Bu g‘oya bugungi <b>xalq qabulxonalarini</b> eslatadi."},
 goals:["Saljuqiylarning kelib chiqishi va Dandanaqon jangini bilish","Saljuqiylar saltanatining yuksalishi va parchalanishini bayon qilish","Nizomulmulk va «Siyosatnoma» ahamiyatini tushuntirish","Saljuqiylar davri xo‘jaligi va pul muomalasini bilish"],

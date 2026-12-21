@@ -1,6 +1,6 @@
 /* Qadimgi dunyo tarixi 6 · 25-§: Yunon koloniyalari (darslik, 93–94-betlar) */
 (function(){
-PH.add({n:23,page:93,title:"Yunon koloniyalari",video:"",
+PH.add({n:23,page:93,title:"Yunon koloniyalari",video:"https://youtu.be/X8D48j3zx6I",
 film:{art:"koloniya",scenes:[{cap:["Mil. avv. VIII asrdan yersiz va qarzdor yunonlar vatanini tark eta boshladi.","Ular kemalarda dengiz orqali yangi yerlar izlab yo‘lga chiqdi."]},{cap:["Yunonlar O‘rta Yer dengizi va Qora dengiz sohillarida koloniyalar tuzdi.","Sirakuza, Massaliya, Vizantiy, Olviya, Xersones, Pantikapey shular jumlasidan."]},{cap:["Har bir koloniya o‘z qonunlari va tangalariga ega yangi polisga aylandi.","Koloniyalarda ibodatxonalar va bozor maydonlari qurildi."]},{cap:["Koloniyalar Ellada bilan qizg‘in savdo qilgan.","Yunonlar zaytun moyi va vino berib, g‘alla, baliq va teri olgan."]}]},
 hook:{q:"Yunonlar yangi yurtga ko‘chishda o‘zlari bilan qamish savatchada nimani olib ketishgan?",
  a:"<b>Olovni!</b> Loy surtilgan savatchadagi o‘choq olovi ular umrbod tark etgan vatanning bir parchasi edi. Yangi shaharda shu olovdan birinchi o‘choq yoqilgan."},

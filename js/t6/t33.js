@@ -1,6 +1,6 @@
 /* Qadimgi dunyo tarixi 6 · 38–39-§: Qadimgi Xorazm (darslik, 132–136-betlar) */
 (function(){
-PH.add({n:33,page:132,lessons:2,title:"Qadimgi Xorazm",video:"",
+PH.add({n:33,page:132,lessons:2,title:"Qadimgi Xorazm",video:"https://youtu.be/86clGHsem0o",
 hook:{q:"O‘rta Osiyodagi eng qadimgi yozuv qayerdan topilgan?",
  a:"<b>Xorazmdan — Oybo‘yirqal’adan</b> (mil. avv. V–IV asrlar). Yozuv xum sirtiga bitilgan edi. Aramey alifbosiga asoslangan qadimgi Xorazm yozuvi <b>20 harfdan</b> iborat bo‘lgan."},
 goals:["Qadimgi Xorazm davlatining mustaqillikka erishishini bilish","Xorazm shaharlari, xo‘jaligi va hunarmandchiligini tavsiflash","Xorazm san’ati, yozuvi, fan va dinini tushuntirish"],

@@ -1,6 +1,6 @@
 /* Qadimgi dunyo tarixi 6 · 23–24-§: Qadimgi Yunonistonning yuksalishi (darslik, 88–92-betlar) */
 (function(){
-PH.add({n:22,page:88,lessons:2,title:"Qadimgi Yunonistonning yuksalishi",video:"",
+PH.add({n:22,page:88,lessons:2,title:"Qadimgi Yunonistonning yuksalishi",video:"https://youtu.be/TLxQUyor9WM",
 hook:{q:"Qadimgi Afinada bolani maktabga olib boruvchi qul qanday atalgan va bu so‘z bugun nimani bildiradi?",
  a:"<b>Pedagog</b> — yunoncha «bolani yo‘lda kuzatib boruvchi». Bugun bu so‘z <b>o‘qituvchi, tarbiyachi</b> ma’nosida ishlatiladi. Afinada davlat maktablari bo‘lmagan, ota-onalar o‘qitish uchun haq to‘lagan."},
 goals:["Yunon polislari va falangani tushuntirish","Afina davlati, aholisi va ta’lim tizimini tavsiflash","Sparta davlati va tarbiyasini Afina bilan taqqoslash"],

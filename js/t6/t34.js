@@ -1,6 +1,6 @@
 /* Qadimgi dunyo tarixi 6 · 40-§: Qadimgi Qang‘ va Davan davlatlari (darslik, 137–142-betlar) */
 (function(){
-PH.add({n:34,page:137,title:"Qadimgi Qang‘ va Davan davlatlari",video:"",
+PH.add({n:34,page:137,title:"Qadimgi Qang‘ va Davan davlatlari",video:"https://youtu.be/86clGHsem0o",
 hook:{q:"Xitoy imperatori Farg‘onaga qanday otlar uchun to‘rt yil urush olib borgan?",
  a:"<b>«Samoviy otlar»</b> uchun! Xitoy yilnomalariga ko‘ra, Davan (Farg‘ona) arg‘umoqlari shunchalik chopqir bo‘lganki, chopganda badanida ter o‘rniga qon tomchilari ko‘ringan. Ularni «qanotli otlar» ham deyishgan."},
 goals:["Qang‘ davlati, poytaxti va xo‘jaligini bilish","Davan davlati va «samoviy otlar» uchun urushni bayon qilish","Farg‘ona va Toshkent vohasining qadimgi madaniyatini tavsiflash"],

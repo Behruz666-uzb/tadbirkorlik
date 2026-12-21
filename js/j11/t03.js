@@ -1,6 +1,6 @@
 /* Jahon tarixi 11 · 3-mavzu: Sovet respublikalarida mustaqillikning e’lon qilinishi va SSSRning parchalanishi (darslik, 13–17-betlar) */
 (function(){
-PH.add({n:3,page:13,title:"Sovet respublikalarida mustaqillikning e’lon qilinishi va SSSRning parchalanishi",video:"",
+PH.add({n:3,page:13,title:"Sovet respublikalarida mustaqillikning e’lon qilinishi va SSSRning parchalanishi",video:"https://youtu.be/VQ0eSWeGQkE",
 hook:{q:"1991-yil 8-dekabrda qaysi uch respublika rahbarlari SSSR siyosiy birlik sifatida tugatilganini e’lon qildi?",
  a:"<b>Rossiya, Ukraina va Belorussiya</b> rahbarlari. Shu oyning o‘zida Olmaotada qabul qilingan deklaratsiyada SSSR xalqaro huquq subyekti sifatida faoliyatini tugatgani qayd etildi va Mustaqil Davlatlar Hamdo‘stligi (MDH) tuzildi."},
 goals:["SSSR parchalanishining sabablari va bosqichlarini tushuntirish","Sobiq sovet respublikalarida mustaqillik e’lon qilinishini xaritada ko‘rsatish","MDHning tashkil topishi va rolini baholash","Markaziy Osiyoda yaxshi qo‘shnichilik va integratsiyaning yangi bosqichini bilish"],

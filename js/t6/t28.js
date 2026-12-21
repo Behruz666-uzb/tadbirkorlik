@@ -1,6 +1,6 @@
 /* Qadimgi dunyo tarixi 6 · 31-§: Qadimgi Yunoniston olimlari va mutafakkirlari (darslik, 109–110-betlar) */
 (function(){
-PH.add({n:28,page:109,title:"Qadimgi Yunoniston olimlari va mutafakkirlari",video:"",
+PH.add({n:28,page:109,title:"Qadimgi Yunoniston olimlari va mutafakkirlari",video:"https://youtu.be/Rcd2wosMlHI",
 hook:{q:"Qaysi olim «Evrika!» deb qichqirgan va bu so‘z nimani anglatadi?",
  a:"<b>Arximed</b> — yunon fizigi va matematigi. «Evrika!» — <b>«Topdim, topdim!»</b> degani. Shundan beri olimlar biror masalaning yechimini topganda shu so‘zni takrorlaydi."},
 goals:["Yunon faylasuflari Geraklit, Demokrit, Diogen qarashlarini bilish","Arximed kashfiyotlarini tushuntirish","Gerodotning tarix faniga qo‘shgan hissasini baholash"],

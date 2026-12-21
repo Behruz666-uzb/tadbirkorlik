@@ -1,6 +1,6 @@
 /* Qadimgi dunyo tarixi 6 · 32-§: Qadimgi Yunoniston afsonalari (darslik, 111–113-betlar) */
 (function(){
-PH.add({n:29,page:111,title:"Qadimgi Yunoniston afsonalari",video:"",
+PH.add({n:29,page:111,title:"Qadimgi Yunoniston afsonalari",video:"https://youtu.be/BXYp0at9SXU",
 hook:{q:"Yunon afsonasiga ko‘ra, osmon gumbazini kim yelkasida ko‘tarib turadi?",
  a:"<b>Titan Atlant.</b> Shuning uchun bugun xaritalar to‘plami «atlas» deb ataladi, Atlantika okeani nomi ham shundan. Afsonalar qadimgi yunonlarning olam haqidagi tasavvurlarini ko‘rsatadi."},
 goals:["Yunon afsonalarining tarixni o‘rganishdagi ahamiyatini tushuntirish","Asosiy yunon ma’budlari va ularning homiyliklarini bilish","Afsonaviy mavjudotlar va qahramonlarni tavsiflash"],

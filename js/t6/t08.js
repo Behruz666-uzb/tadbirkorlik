@@ -1,6 +1,6 @@
 /* Qadimgi dunyo tarixi 6 · 8-§: Qadimgi Misrda din (darslik, 34–35-betlar) */
 (function(){
-PH.add({n:8,page:34,title:"Qadimgi Misrda din",video:"",
+PH.add({n:8,page:34,title:"Qadimgi Misrda din",video:"https://youtu.be/pf4HoKpqQSI",
 hook:{q:"Misrliklar ma’bud Ptaxni qaysi hayvon qiyofasida tasavvur qilgan?",
  a:"<b>Qora ho‘kiz — Apis</b> qiyofasida. Uning peshanasi va belida oq qashqasi bo‘lgan. Misrliklar ma’budning asl qiyofasini ko‘rib bo‘lmaydi, shuning uchun u Yer yuzida hayvon timsolida yashaydi, deb ishonishgan."},
 goals:["Qadimgi misrliklarning diniy tasavvurlarini bilish","Asosiy ma’budlar — Ptax, Amon-Ra, Osiris, Xapi ni tavsiflash","Kohinlarning jamiyatdagi o‘rnini tushuntirish"],

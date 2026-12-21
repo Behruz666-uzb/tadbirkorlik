@@ -1,6 +1,6 @@
 /* Jahon tarixi 11 · 28-mavzu: Barqaror rivojlanish va etno-ijtimoiy muammolar (darslik, 116–119-betlar) */
 (function(){
-PH.add({n:28,page:116,title:"XX asr oxiri — XXI asr birinchi choragida barqaror rivojlanish va etno-ijtimoiy muammolar",video:"",
+PH.add({n:28,page:116,title:"XX asr oxiri — XXI asr birinchi choragida barqaror rivojlanish va etno-ijtimoiy muammolar",video:"https://youtu.be/uc_AlS6O5HU",videoNote:"Video rus tilida.",
 hook:{q:"Jahonda aholisi 1 milliondan oshiq nechta davlat bor va ularning qanchasi bir millatli?",
  a:"<b>164 ta</b> davlat; ularning <b>yarmidan kamrog‘i</b> nisbatan bir millatli. Qolganlari ko‘p millatli — bu etno-ijtimoiy masalalarni dolzarb qiladi. O‘zbekistonda esa turli millatlarning tinch-totuv yashash an’anasi shakllangan."},
 goals:["Barqaror rivojlanish tushunchasi va xalqaro hamkorlikni bilish","Irqchilik va irqiy kamsitishga qarshi kurash misollarini keltirish","Etno-ijtimoiy mojarolarning sabablarini tushuntirish","BMTning 17 ta barqaror rivojlanish maqsadini bilish"],

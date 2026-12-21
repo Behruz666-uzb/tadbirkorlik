@@ -1,6 +1,6 @@
 /* Qadimgi dunyo tarixi 6 · 17-§: Qadimgi Xitoy sivilizatsiyalari (darslik, 66–68-betlar) */
 (function(){
-PH.add({n:17,page:66,title:"Qadimgi Xitoy sivilizatsiyalari",video:"",
+PH.add({n:17,page:66,title:"Qadimgi Xitoy sivilizatsiyalari",video:"https://youtu.be/EhwlXmXhOP8",
 hook:{q:"Ipak qurti nima yeydi va ipak qanday tayyorlanadi?",
  a:"Ipak qurti <b>tut bargi</b> bilan boqiladi. Qurt o‘z atrofiga ingichka tola o‘rab, <b>pilla</b> yasaydi. Pilladan yigirilgan tolalardan nihoyatda yengil va nafis mato — <b>shoyi</b> to‘qiladi. Bu sirni qadimgi xitoyliklar kashf etgan."},
 goals:["Xitoyda ilk davlatlar paydo bo‘lishini bilish","Shan va Chjou davlatlari haqida so‘zlash","Xitoy aholisining mashg‘ulotlari (choy, ipak, sholi) ni tavsiflash"],

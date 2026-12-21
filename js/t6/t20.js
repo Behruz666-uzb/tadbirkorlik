@@ -1,6 +1,6 @@
 /* Qadimgi dunyo tarixi 6 · 21-§: Zardushtiylik va «Avesto» (darslik, 81–84-betlar) */
 (function(){
-PH.add({n:20,page:81,title:"Zardushtiylik va «Avesto»",video:"",
+PH.add({n:20,page:81,title:"Zardushtiylik va «Avesto»",video:"https://youtu.be/MPHK4D0yiy8",
 hook:{q:"Zardushtiylar hayotining tub ma’nosi qaysi uch so‘z bilan ifodalangan?",
  a:"<b>Ezgu fikr, ezgu so‘z, ezgu amal.</b> Yolg‘on so‘zlamaslik, aldamaslik, va’daga vafo qilish va faqat yaxshi ishlarni qilish har bir insonning burchi hisoblangan."},
 goals:["Zardushtiylikning paydo bo‘lishi va asoschisini bilish","«Avesto»ning ma’nosi va qonun-qoidalarini tushuntirish","Zardushtiylik ma’budlari va marosimlarini tavsiflash"],

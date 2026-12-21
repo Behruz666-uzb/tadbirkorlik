@@ -1,6 +1,6 @@
 /* O‘zbekiston tarixi 7 · 1-mavzu: Ajdodlarimizning ma’naviy qadriyatlari — jahon sivilizatsiyasi asoslaridan biri (darslik, 3–7-betlar) */
 (function(){
-PH.add({n:1,page:3,lessons:1,title:"Ajdodlarimizning ma’naviy qadriyatlari — jahon sivilizatsiyasi asoslaridan biri",video:"",
+PH.add({n:1,page:3,lessons:1,title:"Ajdodlarimizning ma’naviy qadriyatlari — jahon sivilizatsiyasi asoslaridan biri",video:"https://youtu.be/j9-9q6tlhBY",
 hook:{q:"Yurtimiz turli davrlarda qanday nomlar bilan atalgan?",
  a:"Qadimdan <b>«Turon»</b> deb atalgan; arablar davridan <b>«Movarounnahr»</b> va <b>«Xuroson»</b>; XVIII–XIX asrlarda G‘arb olimlari va sayyohlari uni <b>«O‘rta Osiyo»</b> yoki <b>«Markaziy Osiyo»</b> deb nomlashgan."},
 goals:["7-sinf darsligi qamrab olgan davr (IV asr — XIII asr boshi) bilan tanishish","«O‘rta asrlar» tushunchasining kelib chiqishi va shartliligini tushunish","Yevropa va Turon o‘rta asrlari boshlanishidagi farqni bilish","Shu davrda mavjud bo‘lgan davlatlar va buyuk allomalarni sanab bera olish"],

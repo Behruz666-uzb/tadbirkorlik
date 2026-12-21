@@ -1,6 +1,6 @@
 /* Jahon tarixi 11 · 14-mavzu: Osiyo, Afrika va Lotin Amerikasi mamlakatlari rivojlanishining asosiy yo‘nalishlari (darslik, 59–62-betlar) */
 (function(){
-PH.add({n:14,page:59,title:"Osiyo, Afrika va Lotin Amerikasi mamlakatlari rivojlanishining asosiy yo‘nalishlari",video:"",
+PH.add({n:14,page:59,title:"Osiyo, Afrika va Lotin Amerikasi mamlakatlari rivojlanishining asosiy yo‘nalishlari",video:"https://youtu.be/Qk58Lfx_cyE",videoNote:"Video rus tilida.",
 hook:{q:"Afrika aholisi 1955-yilda 252 million kishi edi. 2025-yilga kelib qancha bo‘ldi va bu hodisa qanday ataladi?",
  a:"<b>1,54 milliard kishi</b> — olti barobardan ko‘proq o‘sish. Bu <b>«demografik portlash»</b>: tibbiyot yutuqlari tufayli umr ko‘rish uzaydi, bolalar o‘limi kamaydi, ammo resurslar cheklangan holda aholining shiddatli o‘sishi ko‘plab muammolar manbaiga aylandi."},
 goals:["Rivojlanayotgan mamlakatlarning jahondagi o‘rnini raqamlarda bilish","Modernizatsiya yo‘lidagi muammolar sabablarini tushuntirish","Mamlakatlarni rivojlanish darajasi bo‘yicha uch guruhga ajrata olish","Turkiy davlatlar hamkorligining ahamiyatini baholash"],

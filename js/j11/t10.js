@@ -1,6 +1,6 @@
 /* Jahon tarixi 11 · 10-mavzu: Germaniya Federativ Respublikasi (darslik, 45–47-betlar) */
 (function(){
-PH.add({n:10,page:45,title:"Germaniya Federativ Respublikasi",video:"",
+PH.add({n:10,page:45,title:"Germaniya Federativ Respublikasi",video:"https://youtu.be/w8xRLXsekhY",videoNote:"Video rus tilida.",
 hook:{q:"2005-yilda Germaniyada qanday «birinchi» voqea yuz berdi?",
  a:"<b>Angela Merkel</b> GFR kansleri etib saylandi — u Germaniyaning <b>birinchi ayol kansleri</b> va butun GFR tarixidagi eng yosh federal kansler bo‘ldi."},
 goals:["Germaniya birlashgandan keyingi ijtimoiy-iqtisodiy qiyinchiliklarni bilish","G. Shryoder, A. Merkel, O. Shols davrlarini solishtirish","XXI asrda Germaniya iqtisodiyoti oldidagi muammolarni tushuntirish","O‘zbekiston — Germaniya hamkorligini baholash"],

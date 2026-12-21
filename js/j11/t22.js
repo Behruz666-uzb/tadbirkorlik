@@ -1,6 +1,6 @@
 /* Jahon tarixi 11 · 22-mavzu: Suriya va Iroq (darslik, 92–94-betlar) */
 (function(){
-PH.add({n:22,page:92,title:"Suriya va Iroq",video:"",
+PH.add({n:22,page:92,title:"Suriya va Iroq",video:"https://youtu.be/-JxkXLmREZQ",
 hook:{q:"O‘zbekiston maxsus xizmatlari o‘tkazgan «Mehr» operatsiyalarining maqsadi nima edi?",
  a:"Suriya, Iroq va Afg‘onistondagi urush hududlarida, lagerlarda qiyin ahvolda qolgan <b>o‘zbekistonlik ayollar va bolalarni Vatanga qaytarish</b>. «Mehr-1»dan «Mehr-5»gacha beshta operatsiya orqali 500 nafardan ortiq ayol va bola olib kelindi; xalqaro tashkilotlar bu tashabbusni yuqori baholadi."},
 goals:["H. Asad va B. Asad davridagi Suriya rivojini bilish","Suriyada fuqarolar urushi sabablari va ishtirokchilarini tushuntirish","Iroqdagi 1999–2005-yillar voqealarini bayon qilish","«Mehr» insonparvarlik operatsiyasi ahamiyatini baholash"],

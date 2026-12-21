@@ -1,6 +1,6 @@
 /* Qadimgi dunyo tarixi 6 · 9-§: Piramidalar va daxmalar (darslik, 36–39-betlar) */
 (function(){
-PH.add({n:9,page:36,title:"Piramidalar va daxmalar",video:"",
+PH.add({n:9,page:36,title:"Piramidalar va daxmalar",video:"https://youtu.be/ACbXkoLWKIM",
 film:{art:"piramida",scenes:[{cap:["Memfis yaqinidagi Gizada uch fir’avn — Xufu, Xafra va Menkauraning piramidalari turibdi.","Ularni Sfinks qo‘riqlaydi; piramidalar to‘rt ming yildan ortiq saqlanib kelmoqda."]},{cap:["Xufu piramidasi ulkan tosh bloklardan qurilgan.","Minglab ishchilar toshlarni chanalarda qiyalik bo‘ylab yuqoriga sudrab chiqargan."]},{cap:["Piramida — fir’avnning maqbarasi.","Uning ichida tor yo‘laklar va fir’avn jasadi qo‘yilgan xona bor."]},{cap:["Yangi podsholik davrida fir’avnlar Shohlar vodiysidagi tosh maqbaralarga dafn etildi.","Tutanxamon maqbarasidan oltin niqob va sarkofag topilgan."]},{cap:["Misrliklar Osiris sudiga ishonishgan: tarozining bir pallasiga yurak, ikkinchisiga pat qo‘yilgan.","Pallalar teng bo‘lsa — inson ezgu ishlar qilgan."]}]},
 hook:{q:"«Hamma narsa vaqtdan qo‘rqadi, vaqt esa ...dan!» Bu maqol nima haqida?",
  a:"<b>Piramidalar haqida.</b> Ming yillar davomida shaharlar, saroylar va ibodatxonalar vayron bo‘ldi, ammo Giza piramidalari <b>to‘rt ming yildan ortiq</b> vaqt o‘zgarmay turibdi. Ular jahonning yetti mo‘jizasidan bugungacha saqlangan yagonasidir."},

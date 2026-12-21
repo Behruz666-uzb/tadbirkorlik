@@ -1,6 +1,6 @@
 /* O‘zbekiston tarixi 7 · 22–23-mavzular: Qarluqlar. O‘g‘uzlar. Tohiriylar (darslik, 80–85-betlar) */
 (function(){
-PH.add({n:13,page:80,lessons:2,title:"Qarluqlar. O‘g‘uzlar. Tohiriylar",video:"",
+PH.add({n:13,page:80,lessons:2,title:"Qarluqlar. O‘g‘uzlar. Tohiriylar",video:"https://youtu.be/XipDhmjExrw",
 hook:{q:"Tohir ibn Husayn qanday jasorati uchun «Zul yaminayn» — «Ikki qo‘lda kurashuvchi» faxriy laqabini olgan?",
  a:"811-yilda Ray yaqinida xalifa Aminning <b>Mohon ismli sarkardasini mag‘lub etgan</b> jangda ko‘rsatgan jasorati uchun. Keyin u Ma’munga taxtni olishda yordam berib, 821-yilda Xuroson noibi bo‘ldi va Tohiriylar sulolasiga asos soldi."},
 goals:["Qarluqlar davlati, uning poytaxti va xo‘jaligini bilish","O‘g‘uzlar davlati va uning tarixdagi o‘rnini tushuntirish","Tohiriylar sulolasining tashkil topishi va qulashini bayon qilish","Somonxudot nabiralari va safforiylar haqida ma’lumot berish"],

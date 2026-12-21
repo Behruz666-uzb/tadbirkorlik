@@ -1,6 +1,6 @@
 /* Qadimgi dunyo tarixi 6 · 47-§: Rim respublikasining qulashi (darslik, 165–168-betlar) */
 (function(){
-PH.add({n:41,page:165,title:"Rim respublikasining qulashi",video:"",
+PH.add({n:41,page:165,title:"Rim respublikasining qulashi",video:"https://youtu.be/RiCYPsYg1Gk",
 hook:{q:"«Qur’a tashlandi!» — bu so‘zlarni kim, qayerda va nima uchun aytgan?",
  a:"<b>Yuliy Sezar</b> mil. avv. 49-yilda Galliyadan qaytayotib, qo‘shini bilan <b>Rubikon daryosidan</b> kechib o‘tar ekan shunday degan. Bu bilan u qonunni buzib, yakkahokimlik uchun ochiq kurashni boshladi — orqaga yo‘l yo‘q edi."},
 goals:["Rim respublikasi qulashi sabablarini tushuntirish","Yuliy Sezar hokimiyati va o‘limi haqida so‘zlash","Oktavian Avgust imperiyaga asos solganini bilish"],

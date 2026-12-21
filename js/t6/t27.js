@@ -1,6 +1,6 @@
 /* Qadimgi dunyo tarixi 6 · 30-§: Qadimgi Yunoniston madaniyati (darslik, 105–108-betlar) */
 (function(){
-PH.add({n:27,page:105,title:"Qadimgi Yunoniston madaniyati",video:"",
+PH.add({n:27,page:105,title:"Qadimgi Yunoniston madaniyati",video:"https://youtu.be/YzrIbAxZd5o",
 hook:{q:"«Troya oti» va «Axilles tovoni» iboralari bugun nimani anglatadi?",
  a:"<b>«Troya oti»</b> — ichida yashirin xavf bo‘lgan, xosiyatsiz sovg‘a. <b>«Axilles tovoni»</b> — kuchli odam yoki narsaning nozik, zaif joyi. Ikkala ibora ham Gomerning «Iliada» dostonidagi voqealardan kelib chiqqan."},
 goals:["Gomerning «Iliada» va «Odisseya» dostonlarini bilish","Yunon teatri — tragediya va komediyani tushuntirish","Yunon me’morchiligi va haykaltaroshligi yutuqlarini sanash"],

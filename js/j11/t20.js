@@ -1,6 +1,6 @@
 /* Jahon tarixi 11 · 20-mavzu: Eron Islom Respublikasi (darslik, 84–87-betlar) */
 (function(){
-PH.add({n:20,page:84,title:"Eron Islom Respublikasi",video:"",
+PH.add({n:20,page:84,title:"Eron Islom Respublikasi",video:"https://youtu.be/coq68Nzfd4Y",videoNote:"Video rus tilida.",
 hook:{q:"Erondagi qaysi cho‘lda 2005-yili havo harorati 70,7 darajaga ko‘tarilgan?",
  a:"<b>Dashti Lut cho‘lida</b> — dunyodagi eng issiq hududlardan biri. Eron hududining deyarli yarmi cho‘ldan iborat."},
 goals:["1979-yilgi inqilob oqibatlarini bilish","M. Hotamiy, M. Ahmadinejod, H. Ruhoniy, I. Raisiy davrlarini solishtirish","Eron yadro dasturi atrofidagi muammolarni tushuntirish","Zamonaviy Eronning yutuqlari va muammolarini bayon qilish"],

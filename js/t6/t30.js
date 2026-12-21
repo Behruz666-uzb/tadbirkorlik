@@ -1,6 +1,6 @@
 /* Qadimgi dunyo tarixi 6 · 33–34-§: Ahamoniylarning O‘rta Osiyoga bosqinchilik yurishlari (darslik, 114–121-betlar) */
 (function(){
-PH.add({n:30,page:114,lessons:2,title:"Ahamoniylarning O‘rta Osiyoga bosqinchilik yurishlari",video:"",
+PH.add({n:30,page:114,lessons:2,title:"Ahamoniylarning O‘rta Osiyoga bosqinchilik yurishlari",video:"https://youtu.be/uR7pi3AhOFw",
 hook:{q:"Sak cho‘poni Shiroq fors qo‘shinini qayerga boshlab borgan va nima uchun?",
  a:"<b>Suvsiz cho‘lga!</b> Shiroq forslarga saklar orqasiga yashirin so‘qmoq bilan olib boraman, deb aldadi. Yetti kun cho‘lda adashib, tashnalikdan qiynalgan forslar aldanganini bildi. Shiroq: «Men yengdim! Saklarni halokatdan qutqardim», dedi. U o‘z hayotini Vatan uchun qurbon qildi."},
 goals:["Kir II va Doro I ning O‘rta Osiyoga yurishlarini bilish","To‘maris, Frada va Shiroq jasoratini bayon qilish","Ahamoniylar boshqaruvi (satrapiyalar) va bu davr madaniyatini tavsiflash"],

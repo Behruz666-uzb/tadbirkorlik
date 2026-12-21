@@ -1,6 +1,6 @@
 /* O‘zbekiston tarixi 7 · 5-mavzu: IV–V asrlarda xioniylar va kidariylar (darslik, 15–17-betlar) */
 (function(){
-PH.add({n:4,page:15,lessons:1,title:"IV–V asrlarda xioniylar va kidariylar",video:"",
+PH.add({n:4,page:15,lessons:1,title:"IV–V asrlarda xioniylar va kidariylar",video:"https://youtu.be/JnV_ys1vevs",
 hook:{q:"G‘arb tarixchilari xioniylarni qanday nom bilan ataydilar va nima uchun?",
  a:"<b>«Oq xunnlar»</b> deb. Ular xioniylarni xunnlarga qarindosh hisoblaydilar. Ayrim tadqiqotchilar xioniylarning asli vatanini Orol dengizi bo‘yida deb hisoblaydi."},
 goals:["Xioniylar davlatining paydo bo‘lishi va hududini bilish","Kidariylar kimlar ekanini va ularning poytaxtini aytib bera olish","Kidariylarning sosoniylar va eftaliylar bilan munosabatlarini tushuntirish","Kidariylar tangalari tarixiy manba sifatida ahamiyatini anglash"],

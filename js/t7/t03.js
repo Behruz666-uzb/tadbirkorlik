@@ -1,6 +1,6 @@
 /* O‘zbekiston tarixi 7 · 3–4-mavzular: IV–VII asrlarda Xorazm (darslik, 10–14-betlar) */
 (function(){
-PH.add({n:3,page:10,lessons:2,title:"IV–VII asrlarda Xorazm",video:"",
+PH.add({n:3,page:10,lessons:2,title:"IV–VII asrlarda Xorazm",video:"https://youtu.be/_OkMzWqMOUM",
 hook:{q:"Olim Istaxriy: «Xorazm Jayhunning butun foydasini ola bilgan mamlakatdir», — degan. Bu so‘zlar Gerodotning Misr va Nil haqidagi qaysi fikrini eslatadi?",
  a:"Gerodot <b>«Misr — Nilning in’omi»</b> degan. Xuddi shunday, Xorazm ham butun hayoti bilan <b>Amudaryoga (Jayhun)</b> bog‘liq: daryo suvi sahrolar orasidagi vohani obod qilgan, dehqonchilik va shaharlar unga tayangan."},
 goals:["Xorazmning tabiiy sharoiti va Amudaryoning ahamiyatini bilish","Afrig‘iylar sulolasi va uning davlat boshqaruvini tushuntirish","Tuproqqal’a poytaxti va xorazmshohlar qasrini tasvirlab bera olish","Xorazmdagi zardushtiylik ta’limi va Xubbi afsonasi bilan tanishish"],

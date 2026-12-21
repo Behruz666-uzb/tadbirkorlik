@@ -1,6 +1,6 @@
 /* Qadimgi dunyo tarixi 6 · 22-§: Antik tarixning boshlanishi (darslik, 85–87-betlar) */
 (function(){
-PH.add({n:21,page:85,title:"Antik tarixning boshlanishi",video:"",
+PH.add({n:21,page:85,title:"Antik tarixning boshlanishi",video:"https://youtu.be/GT5-E26j_4c",
 hook:{q:"Qadimgi yunonlar ma’budlar qaysi tog‘ cho‘qqisida yashaydi, deb ishongan?",
  a:"<b>Olimp tog‘ida</b> — Yunonistonning eng baland cho‘qqisida. Shuning uchun yunon ma’budlari «Olimp ma’budlari» deb ataladi. Bugungi Olimpiya o‘yinlari nomi esa Olimpiya shahri bilan bog‘liq."},
 goals:["Qadimgi Yunonistonning geografik o‘rni va tabiatini tavsiflash","Minoy va Miken sivilizatsiyalarini bilish","Yunonlar orasida dengizchilik rivojlanish sabablarini tushuntirish"],

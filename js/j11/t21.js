@@ -1,6 +1,6 @@
 /* Jahon tarixi 11 · 21-mavzu: Pokiston va Afg‘oniston (darslik, 88–91-betlar) */
 (function(){
-PH.add({n:21,page:88,title:"Pokiston va Afg‘oniston",video:"",
+PH.add({n:21,page:88,title:"Pokiston va Afg‘oniston",video:"https://youtu.be/coq68Nzfd4Y",videoNote:"Video rus tilida.",
 hook:{q:"2024-yili Markaziy Osiyoda birinchi bo‘lib qaysi shaharda xalqaro savdo markazi ochildi va u qaysi qo‘shni bilan bog‘liq?",
  a:"<b>Termizda</b> — «Termiz xalqaro savdo markazi» Afg‘oniston bilan savdo uchun ochildi. Ikki davlat o‘rtasidagi savdo aylanmasini 2025-yili 3 milliard dollarga yetkazish rejalashtirilgan; Termiz tumanida afg‘on fuqarolarini o‘qitish markazi ham ishlaydi."},
 goals:["1990–2020-yillarda Pokistondagi siyosiy jarayonlarni bilish","Pokiston iqtisodiyoti va SHHTga a’zoligini tushuntirish","SSSR tarqalgach Afg‘onistonda yuzaga kelgan vaziyatni bayon qilish","2021-yildan keyingi Afg‘oniston va O‘zbekiston munosabatlarini tavsiflash"],

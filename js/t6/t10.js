@@ -1,6 +1,6 @@
 /* Qadimgi dunyo tarixi 6 · 10-§: Qadimgi Misr madaniyati (darslik, 40–42-betlar) */
 (function(){
-PH.add({n:10,page:40,title:"Qadimgi Misr madaniyati",video:"",
+PH.add({n:10,page:40,title:"Qadimgi Misr madaniyati",video:"https://youtu.be/gImos2dTVRI",
 hook:{q:"Ming yillar davomida hech kim o‘qiy olmagan Misr iyerogliflari sirini qanday tosh ochib berdi?",
  a:"<b>Rozett bitiktoshi.</b> Unda bir xil matn qadimgi misr va qadimgi yunon tillarida yozilgan edi. Fransuz olimi <b>Jak-Fransua Shampolyon 1822-yilda</b> ularni taqqoslab, iyerogliflarni o‘qishga muvaffaq bo‘ldi. Tosh hozir Londondagi Britaniya muzeyida."},
 goals:["Misr yozuvi — iyerogliflarning xususiyatlarini bilish","Iyerogliflar sirining ochilishini bayon qilish","Misrliklarning astronomiya, geometriya, tibbiyot va o‘lchovlardagi yutuqlarini sanash"],

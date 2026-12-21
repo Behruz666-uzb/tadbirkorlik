@@ -1,6 +1,6 @@
 /* O‘zbekiston tarixi 7 · 18–19-mavzular: VII–VIII asr boshlarida Turonda siyosiy vaziyat (darslik, 62–71-betlar) */
 (function(){
-PH.add({n:11,page:62,lessons:2,title:"VII–VIII asr boshlarida Turonda siyosiy vaziyat",video:"",
+PH.add({n:11,page:62,lessons:2,title:"VII–VIII asr boshlarida Turonda siyosiy vaziyat",video:"https://youtu.be/xGt4T4LbP5s",
 hook:{q:"Narshaxiy yozishicha, arablar Buxoroga kelganda podshoh bo‘lgan malika qochganida bir poy etigini tashlab ketgan. Uning bahosi qancha bo‘lgan?",
  a:"<b>200 ming dirham!</b> Tillaga tikilib, qimmatbaho toshlar bilan bezatilgan bu etik o‘sha davrda Buxoro naqadar boy bo‘lganidan dalolat beradi. Bunday boyliklar arab istilochilarini Movarounnahrga jalb qilgan."},
 goals:["Sosoniylar qulashi va arablarning Movarounnahrga yo‘l ochilishini bilish","Arab istilosining bosqichlari va Qutayba ibn Muslim yurishlarini xronologik tartibda bayon qilish","Turon xalqlarining istilochilarga qarshi kurashini tushuntirish","Islomning tarqalishi va soliq siyosatini (xiroj, jiz’ya) tushunish"],

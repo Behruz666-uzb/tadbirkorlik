@@ -1,6 +1,6 @@
 /* O‘zbekiston tarixi 7 · 6–7-mavzular: Eftaliylar (darslik, 18–23-betlar) */
 (function(){
-PH.add({n:5,page:18,lessons:2,title:"Eftaliylar",video:"",
+PH.add({n:5,page:18,lessons:2,title:"Eftaliylar",video:"https://youtu.be/prgMhniJOiw",
 hook:{q:"568–569-yillarda Vizantiya imperatori turk elchisidan: «Eftaliylar shaharlarda yashaydimi yoki qishloqlarda?» — deb so‘radi. Elchi nima deb javob bergan?",
  a:"<b>«Ular shaharlik sulolalar, oliy hazratlari».</b> Eftaliylar davlatida shaharlar juda ko‘p bo‘lgan; vaqt o‘tishi bilan eftaliylar mahalliy aholi bilan aralashib ketgan."},
 goals:["Eftaliylar davlatining tashkil topishi, poytaxti va hududini bilish","Eftaliylar davlat boshqaruvi tizimini tushuntirish","Iqtisodiyot, savdo, tangalar va shishasozlik haqida bilish","Eftaliylar davridagi dinlar, ta’lim va shaharlarni tavsiflash"],

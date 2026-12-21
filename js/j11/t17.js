@@ -1,6 +1,6 @@
 /* Jahon tarixi 11 · 17-mavzu: Janubi-sharqiy Osiyo mamlakatlari (darslik, 72–75-betlar) */
 (function(){
-PH.add({n:17,page:72,title:"Janubi-sharqiy Osiyo mamlakatlari",video:"",
+PH.add({n:17,page:72,title:"Janubi-sharqiy Osiyo mamlakatlari",video:"https://youtu.be/BLoKAoBZISI",videoNote:"Video rus tilida.",
 hook:{q:"Maydoni atigi 735,7 kv. km bo‘lgan qaysi davlat Nyu-York va Londondan keyin dunyoning uchinchi moliya markaziga aylandi?",
  a:"<b>Singapur.</b> Davlat ta’limga katta mablag‘ sarfladi, asosiy o‘qish tili — ingliz tili. 1990-yillar oxirida ishsizlik 3% gacha kamaydi, YIM real o‘sishi yiliga 8% bo‘ldi; Singapur neftni qayta ishlash bo‘yicha uchinchi, port shahri sifatida ikkinchi o‘rinda."},
 goals:["JSHO mamlakatlarini va ularning rivojlanish yo‘llarini bilish","Vyetnam, Kambodja, Laosdagi islohotlarni tushuntirish","Malayziya, Indoneziya, Filippin va Singapur yutuqlarini solishtirish","«Osiyo yo‘lbarslari» tushunchasini izohlash"],

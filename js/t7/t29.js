@@ -1,6 +1,6 @@
 /* O‘zbekiston tarixi 7 · 53–54-mavzular: Abu Rayhon Beruniy (darslik, 180–185-betlar) */
 (function(){
-PH.add({n:29,page:180,lessons:2,title:"Abu Rayhon Beruniy",video:"",
+PH.add({n:29,page:180,lessons:2,title:"Abu Rayhon Beruniy",video:"https://youtu.be/_xXWQ4Thyo4",
 hook:{q:"Amerika Kolumb tomonidan 1492-yilda kashf etildi. Undan 450 yildan ko‘proq oldin g‘arbiy yarim sharda katta quruqlik borligini taxmin qilgan olim kim?",
  a:"<b>Abu Rayhon Beruniy.</b> U Yer sharining o‘lchamlari va ma’lum quruqliklarni tahlil qilib, okeanlar ortida katta quruqlik borligini asarlarida bir necha bor yozgan. Bu fikr XV–XVI asrlarda o‘z tasdig‘ini topdi."},
 goals:["Beruniyning hayoti, ustozlari va taxallusining ma’nosini bilish","Beruniyning asosiy asarlari va kashfiyotlarini sanash","Beruniyning G‘aznadagi faoliyatini bayon qilish","Beruniy merosining jahon ilmidagi o‘rnini baholash"],

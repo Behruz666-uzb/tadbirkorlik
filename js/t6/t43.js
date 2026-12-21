@@ -1,6 +1,6 @@
 /* Qadimgi dunyo tarixi 6 · 49–50-§: Qadimgi Rim madaniyati (darslik, 173–177-betlar) */
 (function(){
-PH.add({n:43,page:173,lessons:2,title:"Qadimgi Rim madaniyati",video:"",
+PH.add({n:43,page:173,lessons:2,title:"Qadimgi Rim madaniyati",video:"https://youtu.be/CWsCChFm07E",
 film:{art:"rimmad",scenes:[{cap:["Imperatorlar «termalar» deb atalgan ko‘rkam hammomlar qurdirgan.","Arzimas to‘lov evaziga har bir rimlik basseyn, sport zali va kutubxonadan foydalangan."]},{cap:["Tog‘ buloqlaridan suv nishab quvurlar orqali shaharga o‘zi oqib kelgan.","Jar va vodiylardan suvni akveduk — suv ko‘priklari o‘tkazgan."]},{cap:["Rimliklar betonni ixtiro qilgan — u qotgach toshdan ham mustahkam bo‘lgan.","Beton tufayli Panteonning ustunsiz ulkan gumbazi qurilgan."]},{cap:["Rimliklar o‘rmon, tog‘ va botqoqlar orqali mustahkam yo‘llar qurishgan.","Shundan «Barcha yo‘llar Rimga boradi» degan maqol paydo bo‘lgan."]},{cap:["Milodiy I asrda xristianlik vujudga keldi; avval xristianlar ta’qib qilindi.","313-yilda imperator Konstantin xristianlikni teng din deb e’lon qildi."]}]},
 hook:{q:"«Barcha yo‘llar Rimga boradi» degan maqol qayerdan kelib chiqqan?",
  a:"Milodiy I asrda Rim dunyodagi eng yirik va aholisi eng ko‘p shahar edi. Rimliklar <b>o‘rmon, tog‘ va botqoqlar</b> orqali butun imperiyaga mustahkam toshyo‘llar qurishgan — va ularning hammasi poytaxtga olib borardi."},

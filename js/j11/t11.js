@@ -1,6 +1,6 @@
 /* Jahon tarixi 11 · 11-mavzu: Buyuk Britaniya (darslik, 48–51-betlar) */
 (function(){
-PH.add({n:11,page:48,title:"Buyuk Britaniya",video:"",
+PH.add({n:11,page:48,title:"Buyuk Britaniya",video:"https://youtu.be/ucEW3YqQOPI",videoNote:"Video rus tilida.",
 hook:{q:"«Breksit» so‘zi qanday hosil bo‘lgan va nimani anglatadi?",
  a:"Inglizcha <b>Britain</b> (Britaniya) + <b>exit</b> (chiqish). Buyuk Britaniyaning Yevropa Ittifoqidan chiqishi: 2016-yilgi referendumda aholining 50% dan ortig‘i chiqish uchun ovoz berdi, a’zolik 2020-yilda rasman to‘xtatildi."},
 goals:["1990-yillarda konservatorlar va leyboristlar siyosatini solishtirish","E. Bler hukumatining ichki va tashqi siyosatini bilish","Breksit va hukumatlarning tez almashish sabablarini tushuntirish","O‘zbekiston — Buyuk Britaniya hamkorligini bilish"],

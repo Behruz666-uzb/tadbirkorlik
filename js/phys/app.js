@@ -192,11 +192,14 @@ function plBtnTxt(x){var many=$$(".pl-start").length>1;return ic("clock")+(many?
 function planHTML(t){var rows=lessonPlan(t),NL=t.lessons||1,tk="t"+U.pad(t.n)+"-",v=timerGet(),on=v&&v.n===t.n;
  function btn(p){var act=on&&(v.part||1)===p;return '<button class="pbtn '+(act?"":"gold")+' pl-start'+(act?" on":"")+'" data-part="'+p+'">'+ic("clock")+(act?tr("Taymer ishlamoqda"):(NL>1?p+'-'+tr("darsni boshlash"):tr("Darsni boshlash (45 daqiqa)")))+'</button>'}
  var btns='';for(var p=1;p<=NL;p++)btns+=btn(p);
- function list(rs){return '<ol class="pl-list">'+rs.map(function(r){var i=rows.indexOf(r),go=(r.id==="intro"||/^end/.test(r.id))?"":' data-go="'+tk+r.id+'"';
-  return '<li class="pl-row" style="--i:'+i+'" data-n="'+t.n+'" data-id="'+r.id+'"'+go+'><span class="pl-time">'+(r.from-(r.les-1)*LESSON)+'–'+(r.to-(r.les-1)*LESSON)+'′'+ic(r.ic)+'</span><b>'+tr(r.t)+(r.part?' <small>'+r.part+'-'+tr("slaydlar")+'</small>':(r.cont?' <small>('+tr("davomi")+')</small>':''))+(r.sec&&tr(r.sec)!==tr(r.t)?'<small>'+tr(r.sec)+'</small>':'')+'</b><em>'+r.m+' '+tr("daq.")+'</em></li>'}).join("")+'</ol>'}
- var body='';if(NL>1){for(var q=1;q<=NL;q++)body+='<div class="pl-les"><span class="pl-lh">'+q+'-'+tr("dars")+' · 45 '+tr("daq.")+'</span>'+list(rows.filter(function(r){return r.les===q}))+'</div>'}else body=list(rows);
- return '<div class="in-plan"><div class="pl-head"><div><div class="eyebrow">'+tr("Dars rejasi")+'</div><h3>'+ic("clock")+(NL>1?NL+' '+tr("dars")+' × 45 '+tr("daqiqa"):tr("45 daqiqalik dars"))+'</h3></div><div class="pl-btns">'+btns+'</div></div>'+
- '<div class="pl-bar">'+rows.map(function(r,i){return '<span class="'+(r.les>1&&rows[i-1]&&rows[i-1].les<r.les?"brk":"")+'" style="flex:'+r.m+';--i:'+i+'" title="'+esc(tr(r.t))+' · '+r.m+' '+tr("daq.")+'">'+r.m+'</span>'}).join("")+'</div>'+body+'</div>'}
+ var KIND={intro:"k-st",end:"k-st",end1:"k-st",theory:"k-learn",sim:"k-learn",film:"k-learn",video:"k-learn",problems:"k-prac",games:"k-prac",test:"k-test"};
+ function list(rs){return '<ol class="pl-list" style="--n:'+rs.length+'">'+rs.map(function(r){var i=rows.indexOf(r),go=(r.id==="intro"||/^end/.test(r.id))?"":' data-go="'+tk+r.id+'"',off=(r.les-1)*LESSON;
+  return '<li class="pl-row '+(KIND[r.id]||"k-learn")+'" style="--i:'+i+'" data-n="'+t.n+'" data-id="'+r.id+'"'+go+'><span class="pl-time">'+(r.from-off)+(r===rs[rs.length-1]?'–'+(r.to-off):'')+'′</span><span class="pl-dot">'+ic(r.ic)+'</span>'+
+   '<b>'+tr(r.t)+'</b><small>'+(r.part?r.part+'-'+tr("slaydlar"):(r.cont?tr("davomi"):(r.sec&&tr(r.sec)!==tr(r.t)?tr(r.sec):"&nbsp;")))+'</small><em>'+r.m+' '+tr("daq.")+'</em></li>'}).join("")+'</ol>'}
+ function bar(rs){return '<div class="pl-bar">'+rs.map(function(r){return '<span class="'+(KIND[r.id]||"k-learn")+'" style="flex:'+r.m+'" title="'+esc(tr(r.t))+' · '+r.m+' '+tr("daq.")+'"></span>'}).join("")+'</div>'}
+ var body='';for(var q=1;q<=NL;q++){var rq=rows.filter(function(r){return r.les===q});body+='<div class="pl-les">'+(NL>1?'<span class="pl-lh">'+q+'-'+tr("dars")+'</span>':'')+bar(rq)+list(rq)+'</div>'}
+ return '<div class="in-plan"><div class="pl-head"><div class="pl-ttl"><span class="pl-ic">'+ic("clock")+'</span><div><div class="eyebrow">'+tr("Dars rejasi")+'</div><h3>'+(NL>1?NL+' '+tr("dars")+' × 45 '+tr("daqiqa"):tr("45 daqiqalik dars"))+'</h3></div></div><div class="pl-btns">'+btns+'</div></div>'+body+
+ '<div class="pl-key"><span class="k-learn">'+tr("Yangi bilim")+'</span><span class="k-prac">'+tr("Mustahkamlash")+'</span><span class="k-test">'+tr("Baholash")+'</span></div></div>'}
 /* ----- Kirish ----- */
 function secIntro(t,b){var ch=chOf(t.n);
  b.innerHTML='<div class="intro"><div class="in-q"><div class="eyebrow">'+tr("Savol")+'</div><h2>'+(t.hook?t.hook.q:"")+'</h2>'+(t.hook&&t.hook.art?'<div class="in-art">'+t.hook.art+'</div>':'')+

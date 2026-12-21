@@ -1,6 +1,6 @@
 /* O‘zbekiston tarixi 7 · 30–31-mavzular: Qoraxoniylar (darslik, 108–117-betlar) */
 (function(){
-PH.add({n:17,page:108,lessons:2,title:"Qoraxoniylar",video:"",
+PH.add({n:17,page:108,lessons:2,title:"Qoraxoniylar",video:"https://youtu.be/U2oqnDFxXS0",
 hook:{q:"«Qutadg‘u bilig» asarida elchilarga qo‘yilgan talablar orasida shaxmat va nard ham bor. Nega elchi shaxmatni raqibidan yaxshi o‘ynashi kerak edi?",
  a:"Elchi — davlat yuzi. U <b>uzoqni ko‘ra bilishi, mantiqiy fikrlashi</b> va muzokarada raqibidan ustun chiqishi kerak. Shuningdek, astronomiya, matematika, geodeziyani bilish, harbiy san’atda benazir bo‘lish, hech qachon may ichmaslik va so‘zlarning ko‘chma ma’nolarini puxta bilish talab qilingan."},
 goals:["Qoraxoniylar davlatining tashkil topishi va hududini bilish","Somoniylar o‘rnida ikki yangi davlat paydo bo‘lishini tushuntirish","Qoraxoniylar boshqaruv tizimi (qoraxon, takin, mulkchilik) ni bayon qilish","Qoraxoniylar davri xo‘jaligi, madaniyati va allomalarini bilish"],

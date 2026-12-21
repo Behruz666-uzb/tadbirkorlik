@@ -1,6 +1,6 @@
 /* Qadimgi dunyo tarixi 6 · 29-§: Yunon fuqarolari tarbiyasi (darslik, 103–104-betlar) */
 (function(){
-PH.add({n:26,page:103,title:"Yunon fuqarolari tarbiyasi",video:"",
+PH.add({n:26,page:103,title:"Yunon fuqarolari tarbiyasi",video:"https://youtu.be/ZGawpbQQo_k",
 hook:{q:"Qadimgi Olimpiya o‘yinlari g‘oliblari oltin medal o‘rniga nima olgan?",
  a:"<b>Muqaddas zaytun novdalaridan to‘qilgan gulchambar.</b> Uch marta g‘olib bo‘lgan sportchi esa Olimpiya shahrida o‘z haykalini o‘rnatishga haqli bo‘lgan. O‘yinlar paytida butun Yunonistonda urushlar to‘xtatilgan."},
 goals:["Yunon maktablarining fuqaro tarbiyasidagi maqsadini bilish","Yigitlarning harbiy ta’limini tushuntirish","Qadimgi va zamonaviy Olimpiya o‘yinlarini taqqoslash"],

@@ -1,6 +1,6 @@
 /* Jahon tarixi 11 · 7-mavzu: Markaziy Osiyo davlatlari (darslik, 30–34-betlar) */
 (function(){
-PH.add({n:7,page:30,title:"Markaziy Osiyo davlatlari",video:"",
+PH.add({n:7,page:30,title:"Markaziy Osiyo davlatlari",video:"https://youtu.be/MgDuKCaTu-g",videoNote:"Video rus tilida.",
 hook:{q:"Qozog‘istonda 820 ga yaqin etno-madaniy birlashma bitta binoda joylashgan. U qanday nomlanadi va nimani anglatadi?",
  a:"<b>Tinchlik va totuvlik saroyi — Do‘stlik uyi.</b> Bu Qozog‘istondagi ko‘p millatli jamiyatning tinch-totuvligi ramzi. Mamlakatda 22 milliy tilda dars beriladigan yuzga yaqin maktab, MDHda yagona uyg‘ur, koreys va nemis teatrlari bor."},
 goals:["Markaziy Osiyo davlatlarining mustaqillik yillaridagi siyosiy rivojlanishini bilish","Har bir davlat iqtisodiyotining asosiy tarmoqlarini solishtirish","Tojikistondagi fuqarolar urushi va Qirg‘izistondagi inqiloblarni tushuntirish","O‘zbekistonning Markaziy Osiyodagi tashabbuslarini baholash"],

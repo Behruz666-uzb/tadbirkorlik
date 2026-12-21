@@ -1,6 +1,6 @@
 /* Qadimgi dunyo tarixi 6 · 3-§: Urug‘chilik jamiyati (darslik, 17–20-betlar) */
 (function(){
-PH.add({n:3,page:17,title:"Urug‘chilik jamiyati",video:"",
+PH.add({n:3,page:17,title:"Urug‘chilik jamiyati",video:"https://youtu.be/H4-2KHxGcMw",
 hook:{q:"Odam birinchi bo‘lib qaysi hayvonni qo‘lga o‘rgatgan va bu qanday bo‘lgan bo‘lishi mumkin?",
  a:"<b>Itni.</b> Darslikdagi hikoyaga ko‘ra, onasiz qolgan och kuchuk g‘or yonidagi suyaklarga kelib yurgan. Bir kecha u vovullab, g‘orga yaqinlashgan ayiqlardan odamlarni ogohlantirgan. Shundan keyin it odamning doimiy hamrohiga aylangan."},
 goals:["So‘nggi paleolit, mezolit va neolit davrlari yutuqlarini bilish","O‘rta Osiyodagi shu davr manzilgohlarini sanash","O‘zlashtiruvchi va ishlab chiqaruvchi xo‘jalikni farqlash"],

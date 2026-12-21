@@ -1,6 +1,6 @@
 /* Qadimgi dunyo tarixi 6 · 45-§: Rim respublikasida hayot (darslik, 158–160-betlar) */
 (function(){
-PH.add({n:39,page:158,title:"Rim respublikasida hayot",video:"",
+PH.add({n:39,page:158,title:"Rim respublikasida hayot",video:"https://youtu.be/xqP-2IooWLY",
 hook:{q:"Rimliklar shaharga tog‘lardagi buloq suvini qanday olib kelishgan?",
  a:"<b>Akveduklar</b> — bir necha qavatli ko‘prikka o‘xshash suv quvurlari orqali. Quvurlar nishab qilib qurilgan, shuning uchun suv o‘z-o‘zidan oqib kelgan. Boy uylarda hatto <b>markaziy isitish</b> va vodoprovod bo‘lgan."},
 goals:["Rim shaharlari va aholisi turmushini tavsiflash","Rimliklarning kiyimlari mavqeni qanday ko‘rsatganini tushuntirish","Rim ma’budlari va diniy marosimlarini bilish"],

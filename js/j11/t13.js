@@ -1,6 +1,6 @@
 /* Jahon tarixi 11 · 13-mavzu: Italiya (darslik, 55–57-betlar) */
 (function(){
-PH.add({n:13,page:55,title:"Italiya",video:"",
+PH.add({n:13,page:55,title:"Italiya",video:"https://youtu.be/105AOsAA-5I",videoNote:"Video rus tilida.",
 hook:{q:"1992-yilda Italiyada boshlangan qaysi kampaniya natijasida ikki yil ichida uch mingga yaqin amaldor, jumladan sobiq bosh vazirlar qamoqqa olindi?",
  a:"<b>«Halol qo‘llar»</b> kampaniyasi — hokimiyat yuqori qatlami va partiyalardagi ommaviy korrupsiyaga qarshi tergov. 20 ming kishi tergov ro‘yxatiga kiritildi, prezident F. Kossiga iste’foga chiqdi."},
 goals:["1990-yillarda Italiyada postindustrial jamiyat shakllanishini bilish","«Halol qo‘llar» kampaniyasi va uning oqibatlarini tushuntirish","XXI asrda Italiya iqtisodiyotining yutuq va muammolarini baholash","O‘zbekiston — Italiya strategik sherikligini bilish"],

@@ -1,6 +1,6 @@
 /* O‘zbekiston tarixi 7 · 16–17-mavzular: VI–VII asrlarda Turon xalqlari madaniy hayoti (darslik, 54–61-betlar) */
 (function(){
-PH.add({n:10,page:54,lessons:2,title:"VI–VII asrlarda Turon xalqlari madaniy hayoti",video:"",
+PH.add({n:10,page:54,lessons:2,title:"VI–VII asrlarda Turon xalqlari madaniy hayoti",video:"https://youtu.be/NHfPK88PX4s",
 hook:{q:"Turkiy run (ko‘kturk) yozuvi nechta harfdan iborat bo‘lgan va u nimaga yozish uchun qulay edi?",
  a:"Bir-biriga tutashib ketadigan <b>38–40 ta harfdan</b> iborat bo‘lgan va <b>tosh va yog‘ochga o‘yib yozish</b> uchun nihoyatda qulay edi. Kultegin va Bilga xoqon bitiklari shu yozuvda bitilgan."},
 goals:["Turonda ta’lim tizimining rivojlanishini bilish","Turli dinlar ibodatxonalari qoshidagi maktablarni tavsiflash","Yozuvlar, To‘nyuquq bitigi va san’at yodgorliklarini bilish","Turon xalqlarining hunarmandchiligi va kiyinish madaniyatini tasvirlab bera olish"],

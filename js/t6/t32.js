@@ -1,6 +1,6 @@
 /* Qadimgi dunyo tarixi 6 · 37-§: Salavkiylar davlati va Yunon-Baqtriya podsholigi (darslik, 128–131-betlar) */
 (function(){
-PH.add({n:32,page:128,title:"Salavkiylar davlati va Yunon-Baqtriya podsholigi",video:"",
+PH.add({n:32,page:128,title:"Salavkiylar davlati va Yunon-Baqtriya podsholigi",video:"https://youtu.be/7o9YSoGAKmQ",videoNote:"Video rus tilida.",
 hook:{q:"Salavkiylar davlatining ikkinchi hukmdori Antiox kimning nabirasi bo‘lgan?",
  a:"<b>Spitamanning!</b> Antiox Salavk va Apamaning o‘g‘li edi. Malika Apama — Aleksandrga qarshi kurashgan Spitamanning qizi. Uning sharafiga Suriyada Apameya shahri qurilgan."},
 goals:["Aleksandr davlatining parchalanishi va Salavkiylar davlatini bilish","Antiox davrida O‘rta Osiyo shaharlari rivojini tavsiflash","Yunon-Baqtriya podsholigining tashkil topishi va qulashini tushuntirish"],

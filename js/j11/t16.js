@@ -1,6 +1,6 @@
 /* Jahon tarixi 11 · 16-mavzu: Yaponiya va Koreya (darslik, 68–71-betlar) */
 (function(){
-PH.add({n:16,page:68,title:"Yaponiya va Koreya",video:"",
+PH.add({n:16,page:68,title:"Yaponiya va Koreya",video:"https://youtu.be/wsV8l5J_zT0",
 hook:{q:"Janubiy Koreyada aholi jon boshiga YIM 1962-yilda 87 dollar edi. 2023-yilda qancha bo‘ldi?",
  a:"<b>48 600 dollar.</b> Shu davrda YIM 2,3 milliard dollardan 1,7 trillion dollarga o‘sdi (dunyoda 13-o‘rin). Shuning uchun Janubiy Koreya «Osiyo yo‘lbarslari»dan biri deb ataladi."},
 goals:["Yaponiyaning «yo‘qotilgan o‘n yillik» va «Abenomika» siyosatini tushuntirish","XXI asrda Yaponiya oldidagi demografik va ekologik muammolarni bilish","Koreya yarimorolining bo‘linishi va ikki Koreya taqdirini solishtirish","O‘zbekiston — Yaponiya va O‘zbekiston — Koreya hamkorligini baholash"],

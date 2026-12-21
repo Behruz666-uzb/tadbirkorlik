@@ -1,6 +1,6 @@
 /* Jahon tarixi 11 · 25-mavzu: Lotin Amerikasi mamlakatlari (darslik, 103–106-betlar) */
 (function(){
-PH.add({n:25,page:103,title:"Lotin Amerikasi mamlakatlari",video:"",
+PH.add({n:25,page:103,title:"Lotin Amerikasi mamlakatlari",video:"https://youtu.be/BLoKAoBZISI",videoNote:"Video rus tilida.",
 hook:{q:"Nima uchun bu mintaqa «Lotin» Amerikasi deb ataladi?",
  a:"Aholisi o‘zagi <b>lotin tili</b> bo‘lgan ispan, portugal va fransuz tillarida so‘zlashadi. Mintaqa 20 mln kv. km hududni egallaydi, 33 ta mustaqil davlat va bir qancha qaram hududdan iborat; 2025-yil boshida aholi 665 million kishidan oshdi."},
 goals:["Neoliberal rivojlanish modeli va uning natijalarini bilish","Meksika (1994) va Argentina (2001) inqirozlarini tushuntirish","AQSH bilan munosabatlarning uch modelini farqlash","Braziliya, Meksika, Argentinaning XXI asrdagi rivojini tavsiflash"],

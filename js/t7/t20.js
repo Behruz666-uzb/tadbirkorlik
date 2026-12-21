@@ -1,6 +1,6 @@
 /* O‘zbekiston tarixi 7 · 36–37-mavzular: Xorazmshohlar davlat boshqaruvi va ijtimoiy-iqtisodiy hayot (darslik, 130–135-betlar) */
 (function(){
-PH.add({n:20,page:130,lessons:2,title:"Xorazmshohlar davlat boshqaruvi va ijtimoiy-iqtisodiy hayot",video:"",
+PH.add({n:20,page:130,lessons:2,title:"Xorazmshohlar davlat boshqaruvi va ijtimoiy-iqtisodiy hayot",video:"https://youtu.be/aQ3tXN1_dRw",
 hook:{q:"Urganchda binolar ko‘pincha majnuntol yog‘ochidan qurilgan. Nega toshdan emas?",
  a:"Majnuntol yog‘ochidan qurilgan inshootlar <b>yengil</b> bo‘lib, toshdan qurilgan binolarga qaraganda <b>zilzilaga chidamli</b> hisoblangan. Qadimgi ustalar tabiat sharoitini hisobga olib qurgan."},
 goals:["Xorazmshohlar davlat boshqaruvi: vazir, devonlar, hojiblarni bilish","Turkon xotunning davlat ishlariga ta’sirini tahlil qilish","Urganch va boshqa shaharlarda hunarmandchilik va savdoni tavsiflash","Muhtasib vazifasi va tangalar zarbini tushuntirish"],

@@ -1,6 +1,6 @@
 /* O‘zbekiston tarixi 7 · 10–11-mavzular: G‘arbiy Turk xoqonligi (darslik, 32–38-betlar) */
 (function(){
-PH.add({n:7,page:32,lessons:2,title:"G‘arbiy Turk xoqonligi",video:"",
+PH.add({n:7,page:32,lessons:2,title:"G‘arbiy Turk xoqonligi",video:"https://youtu.be/eoqT8-ujPoQ",
 hook:{q:"XX asrning 60-yillarida Samarqandda yo‘l qurilishi paytida buldozer yer ostidan rangli devor bo‘laklarini chiqarib yubordi. Bu qanday kashfiyotga olib keldi?",
  a:"Qurilish to‘xtatilib, arxeologik qazishmalar boshlandi va <b>Afrosiyob</b> (qadimgi Samarqand) xarobalaridan <b>devoriy rasmlar</b> topildi. Ularda shoh a’yonlari, Chag‘oniyon, Toxariston, Choch, Hindiston va boshqa yurtlardan kelgan elchilar, sovg‘alar va ov sahnasi tasvirlangan."},
 goals:["G‘arbiy Turk xoqonligining Sharqiy xoqonlikdan farqini bilish","To‘n yabg‘u islohotlari va boshqaruv tizimini tushuntirish","Mahalliy hukmdorlar unvonlarini bilish","Xo‘jalik, savdo, yozuv va Abruy qo‘zg‘oloni haqida ma’lumot berish"],

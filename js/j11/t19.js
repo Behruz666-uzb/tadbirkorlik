@@ -1,6 +1,6 @@
 /* Jahon tarixi 11 · 19-mavzu: Turkiya Respublikasi (darslik, 80–83-betlar) */
 (function(){
-PH.add({n:19,page:80,title:"Turkiya Respublikasi",video:"",
+PH.add({n:19,page:80,title:"Turkiya Respublikasi",video:"https://youtu.be/coq68Nzfd4Y",videoNote:"Video rus tilida.",
 hook:{q:"Qaysi shahar tarix davomida uchta imperiya — Rim, Vizantiya va Usmoniylar poytaxti bo‘lgan va ikki qit‘ada joylashgan?",
  a:"<b>Istanbul.</b> U Yevropa va Osiyoda joylashgan dunyodagi yagona shahar. Turkiyaga har yili 40 milliondan ortiq sayyoh keladi; mamlakat to‘rt dengiz — Qora, Marmar, Egey va O‘rtayer dengizlari bilan chegaralangan."},
 goals:["1990-yillardagi Turkiya siyosiy jarayonlarini bilish","R. T. Erdog‘an davridagi siyosiy o‘zgarishlarni tushuntirish","2016-yilgi to‘ntarishga urinish va 2017-yilgi referendum oqibatlarini bayon qilish","Turkiya iqtisodiyoti va O‘zbekiston bilan hamkorlikni tavsiflash"],

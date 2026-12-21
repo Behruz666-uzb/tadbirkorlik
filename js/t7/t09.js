@@ -1,6 +1,6 @@
 /* O‘zbekiston tarixi 7 · 14–15-mavzular: Turon xalqlarining harbiy san’ati (darslik, 48–53-betlar) */
 (function(){
-PH.add({n:9,page:48,lessons:2,title:"Turon xalqlarining harbiy san’ati",video:"",
+PH.add({n:9,page:48,lessons:2,title:"Turon xalqlarining harbiy san’ati",video:"https://youtu.be/XjvmxlBmHGY",
 hook:{q:"Arab adibi Johiz «Manoqib al-atrok» asarida to‘rt xalqni turli sohalarda ustun deb yozgan. Turklar qaysi sohada ustun bo‘lgan?",
  a:"«Sosoniy-forslar — davlatni boshqarishda, xitoyliklar — hunarmandchilikda, yunonlar — ilm-fanda, <b>turklar — harbiy ishda</b> ustundirlar». Turklar umrini ot ustida kechirgan: ot ustida ovqatlanib, maslahat qilib, jang qilgan."},
 goals:["«Turon» atamasining kelib chiqishini bilish","Turkiy xalqlarning harbiy ishdagi kashfiyotlarini sanab bera olish","Eftaliylar va Turk xoqonligi qo‘shinining tuzilishi va qurollarini tushuntirish","Qal’a va qo‘rg‘onlarning mudofaa tizimini tasvirlash"],

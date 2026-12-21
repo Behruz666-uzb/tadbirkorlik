@@ -1,6 +1,6 @@
 /* Qadimgi dunyo tarixi 6 · 42-§: Buyuk ipak yo‘li (darslik, 148–150-betlar) */
 (function(){
-PH.add({n:36,page:148,title:"Buyuk ipak yo‘li",video:"",
+PH.add({n:36,page:148,title:"Buyuk ipak yo‘li",video:"https://youtu.be/NgHRcJCiCXE",
 film:{art:"ipak6",scenes:[{cap:["Mil. avv. II asrda Xitoy elchisi Chjan Szyan g‘arbga yo‘lga chiqdi.","U uzoq yo‘l bosib, Farg‘ona — Davan davlatiga yetib keldi."]},{cap:["Davanning chiroyli va chidamli «samoviy otlari» xitoyliklarni hayratga soldi.","Ot savdosi Sharq va G‘arbni bog‘lagan yo‘lning paydo bo‘lishiga turtki bo‘ldi."]},{cap:["Elchi izidan Xitoydan Rimgacha cho‘zilgan karvon yo‘li paydo bo‘ldi.","Bu yo‘l keyinchalik Buyuk ipak yo‘li deb ataldi."]},{cap:["Yo‘l cho‘l, tog‘ va dovonlardan o‘tgan; tuyalar karvonlari oylab yo‘l yurgan.","Yo‘l bo‘yidagi shaharlar savdo markazlariga aylandi."]},{cap:["Xitoydan ipak va qog‘oz, Farg‘onadan otlar, Rimdan shisha buyumlar tashilgan.","Yo‘l orqali mollar bilan birga bilim va madaniyat ham almashingan."]}]},
 hook:{q:"Ming yillar davomida ishlatilgan savdo yo‘liga «Ipak yo‘li» nomini kim va qachon bergan?",
  a:"<b>Nemis geografi F. Rixtgofen 1877-yilda.</b> Yo‘lning o‘zi esa ancha oldin — <b>mil. avv. II asrda</b> vujudga kelgan va XVI asrgacha Sharq bilan G‘arbni bog‘lab turgan."},

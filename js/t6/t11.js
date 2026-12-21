@@ -1,6 +1,6 @@
 /* Qadimgi dunyo tarixi 6 · 11-§: Mesopotamiya sivilizatsiyalari (darslik, 43–47-betlar) */
 (function(){
-PH.add({n:11,page:43,title:"Mesopotamiya sivilizatsiyalari",video:"",
+PH.add({n:11,page:43,title:"Mesopotamiya sivilizatsiyalari",video:"https://youtu.be/6-3XeNXo7GA",
 film:{art:"mesopotamiya",scenes:[{cap:["Dajla va Frot daryolari oralig‘i yunoncha Mesopotamiya — «Ikki daryo oralig‘i» deb atalgan.","Bu yerda shumerlar Ur, Uruk kabi ilk shaharlarni barpo etgan."]},{cap:["Shumerlar loy g‘ishtdan bosqichma-bosqich ko‘tarilgan ibodatxona — zikkuratlar qurgan.","Zikkurat tepasida xudoning ibodatxonasi bo‘lgan."]},{cap:["Shumerlar ho‘l loy taxtachalarga qamish tayoqcha bilan yozgan.","Belgilar mixga o‘xshagani uchun bu yozuv mixxat deb ataladi."]},{cap:["Shumerlar g‘ildirakni ixtiro qilgan.","G‘ildirakli aravalar yuk tashish va urushda ishlatilgan."]}]},
 hook:{q:"Afsonaga ko‘ra, ilonlar nima uchun har yili po‘st tashlab «yasharadi»?",
  a:"«Gilgamish haqidagi rivoyat»da qahramon dengiz tubidan <b>boqiylik giyohini</b> topadi. U ko‘lda cho‘milayotganda giyohni <b>ilon o‘g‘irlab ketadi</b> — shundan beri ilonlar po‘st tashlab yasharar emish. Gilgamish esa ezgu ishlar insonni umrboqiy qilishini tushunadi."},

@@ -1,6 +1,6 @@
 /* O‘zbekiston tarixi 7 · 43–44-mavzular: Aql-zakovat bilan bunyod etilgan boy ma’naviyat (darslik, 151–160-betlar) */
 (function(){
-PH.add({n:24,page:151,lessons:2,title:"Aql-zakovat bilan bunyod etilgan boy ma’naviyat",video:"",
+PH.add({n:24,page:151,lessons:2,title:"Aql-zakovat bilan bunyod etilgan boy ma’naviyat",video:"https://youtu.be/7St4DhtzeSA",
 hook:{q:"Bag‘dod olimlari Imom Buxoriyni sinash uchun 100 ta hadisning matn va isnodlarini almashtirib, 10 kishiga berdilar. Imom nima qildi?",
  a:"Avval har biriga «Bilmayman» dedi. Savollar tugagach, <b>har bir hadisni to‘g‘ri isnodi bilan joy-joyiga qo‘yib</b>, 10 kishining barchasiga javob berdi. Minglab olimlar uning xotirasi va zakovatiga tan berdi."},
 goals:["Imom Buxoriy va Imom Termiziyning hadis ilmidagi xizmatlarini bilish","Zamaxshariy va Burhoniddin Marg‘inoniy asarlarini bilish","Hakim Termiziy va Narshaxiy merosini tushuntirish","Allomalar merosining bugungi ahamiyatini baholash"],

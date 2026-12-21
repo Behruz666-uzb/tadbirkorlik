@@ -1,6 +1,6 @@
 /* O‘zbekiston tarixi 7 · 55–56-mavzular: Abu Ali ibn Sino (darslik, 186–188-betlar) */
 (function(){
-PH.add({n:30,page:186,lessons:2,title:"Abu Ali ibn Sino",video:"",
+PH.add({n:30,page:186,lessons:2,title:"Abu Ali ibn Sino",video:"https://youtu.be/sUlm2_5tFMI",
 hook:{q:"Ibn Sino necha yoshida mashhur tabib bo‘lib tanilgan?",
  a:"<b>16–17 yoshida!</b> U 10 yoshida Qur’onni to‘liq yod olgan, 13 yoshidan matematika, mantiq, fiqh va falsafa bilan shug‘ullangan. Keyinchalik uning «Tib qonunlari» 500 yildan ortiq Yevropa tibbiyotining asosiy qo‘llanmasi bo‘ldi."},
 goals:["Ibn Sinoning hayoti va unvonlarini bilish","«Tib qonunlari» va uning jahon tibbiyotidagi o‘rnini tushuntirish","Ibn Sinoning davolash tamoyillari va kashfiyotlarini bayon qilish","Sinoshunoslik va olim xotirasining abadiylashtirilishini bilish"],

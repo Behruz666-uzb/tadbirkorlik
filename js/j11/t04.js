@@ -1,6 +1,6 @@
 /* Jahon tarixi 11 · 4-mavzu: Rossiya Federatsiyasi (darslik, 18–21-betlar) */
 (function(){
-PH.add({n:4,page:18,title:"Rossiya Federatsiyasi",video:"",
+PH.add({n:4,page:18,title:"Rossiya Federatsiyasi",video:"https://youtu.be/qwg2CIJwzIM",videoNote:"Video rus tilida.",
 hook:{q:"1992-yil 1-yanvardan Rossiyada narxlar «erkin qo‘yib yuborildi». Bu qanday natija berdi?",
  a:"Narxlar keskin ko‘tarildi, ko‘p oilalarda daromadning asosiy qismi oziq-ovqatga ketdi. <b>«Shok terapiyasi»</b> deb atalgan keskin islohotlar natijasida Ikkinchi jahon urushidan keyin birinchi marta Rossiya aholisi kamaya boshladi, 1999-yilga kelib tashqi qarz 130 mlrd dollardan oshdi."},
 goals:["1990-yillardagi iqtisodiy islohotlar va «shok terapiyasi» natijalarini bilish","1993-yilgi siyosiy inqiroz va yangi Konstitutsiya mohiyatini tushuntirish","Millatlararo muammolar va Checheniston urushini bayon qilish","XXI asrda Rossiya tashqi siyosati va O‘zbekiston bilan munosabatlarini tavsiflash"],

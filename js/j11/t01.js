@@ -1,6 +1,6 @@
 /* Jahon tarixi 11 · 1-mavzu: XX asr oxiri – XXI asr birinchi choragida xalqaro munosabatlar (darslik, 5–8-betlar) */
 (function(){
-PH.add({n:1,page:5,title:"XX asr oxiri – XXI asr birinchi choragida xalqaro munosabatlar",video:"",
+PH.add({n:1,page:5,title:"XX asr oxiri – XXI asr birinchi choragida xalqaro munosabatlar",video:"https://youtu.be/HSWAvKcPb3k",
 hook:{q:"Qirq yildan ortiq hukmronlik qilgan qaysi dunyo tartibi 1990-yillar boshida yakuniga yetdi va uning o‘rniga qanday model shakllana boshladi?",
  a:"<b>Ikki qutbli dunyo</b> (AQSH va SSSR boshchiligidagi ikki lager). Sotsializmning qulashi va SSSRning parchalanishi bilan u barham topdi, o‘rniga <b>ko‘p qutbli dunyo</b> modeli shakllana boshladi."},
 goals:["Jahon tarixi eng yangi davrining uchinchi bosqichi mazmunini bilish","Ikki qutbli dunyodan ko‘p qutbli dunyoga o‘tish sabablarini tushuntirish","XXI asr boshidagi global tahdidlarni (terrorizm, pandemiya, mojarolar) sanab bera olish","Yangi kuch markazlari va SHHT, BRIKS kabi tashkilotlar rolini baholash"],

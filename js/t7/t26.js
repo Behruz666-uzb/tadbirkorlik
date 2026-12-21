@@ -1,6 +1,6 @@
 /* O‘zbekiston tarixi 7 · 47–48-mavzular: Muhammad ibn Muso al-Xorazmiy (darslik, 167–171-betlar) */
 (function(){
-PH.add({n:26,page:167,lessons:2,title:"Muhammad ibn Muso al-Xorazmiy",video:"",
+PH.add({n:26,page:167,lessons:2,title:"Muhammad ibn Muso al-Xorazmiy",video:"https://youtu.be/2KYcdZBZXbQ",
 hook:{q:"Britaniyalik jurnalist Endryu Marr BBC ko‘rsatuvida: «Har gal mobil telefoningni qo‘lga olganda, unutma, uning ichida...» — deb kimni nazarda tutgan?",
  a:"<b>Muhammad ibn Muso al-Xorazmiyni.</b> Uning nomi lotincha «Algoritmi» shaklida <b>«algoritm»</b> so‘ziga aylangan. Har qanday kompyuter va telefon dasturi — algoritmlar to‘plami."},
 goals:["Al-Xorazmiyning hayoti va asarlarini bilish","Algebra va algoritm atamalarining kelib chiqishini tushuntirish","O‘nlik sanoq tizimi va nolning ahamiyatini baholash","Al-Xorazmiyning geografiya va astronomiyadagi hissasini bilish"],

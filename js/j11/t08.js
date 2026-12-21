@@ -1,6 +1,6 @@
 /* Jahon tarixi 11 · 8-mavzu: G‘arb mamlakatlarida integratsiyalashuv jarayonlarining jadallashuvi (darslik, 35–39-betlar) */
 (function(){
-PH.add({n:8,page:35,title:"G‘arb mamlakatlarida integratsiyalashuv jarayonlarining jadallashuvi",video:"",
+PH.add({n:8,page:35,title:"G‘arb mamlakatlarida integratsiyalashuv jarayonlarining jadallashuvi",video:"https://youtu.be/iptxseFGjGw",
 hook:{q:"Yevropa Ittifoqining shiori qanday va u nimani anglatadi?",
  a:"<b>«Xilma-xillik birligi».</b> YIga kiruvchi har bir davlat o‘z madaniyati, tili va an’analariga ega, ammo barchasi Ittifoq a’zolari rioya qilishi lozim bo‘lgan umumiy qadriyatlarni qabul qiladi."},
 goals:["Yevropa Ittifoqining tuzilishi va kengayish bosqichlarini bilish","Maastrixt shartnomasi, yevro va Shengen zonasining ahamiyatini tushuntirish","Breksit sabablarini tahlil qilish","YI — Markaziy Osiyo hamkorligining yangi bosqichini baholash"],

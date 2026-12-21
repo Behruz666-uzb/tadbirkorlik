@@ -1,6 +1,6 @@
 /* O‘zbekiston tarixi 7 · 28–29-mavzular: G‘aznaviylar (darslik, 100–107-betlar) */
 (function(){
-PH.add({n:16,page:100,lessons:2,title:"G‘aznaviylar",video:"",
+PH.add({n:16,page:100,lessons:2,title:"G‘aznaviylar",video:"https://youtu.be/U2oqnDFxXS0",
 hook:{q:"Mahmud G‘aznaviy Ray malikasi Sayida Xotunga «Nomimni xutbaga qo‘sh, bo‘lmasa yurtingni bosib olaman», deb tahdid qildi. Malika qanday javob berib, sultonni to‘xtatdi?",
  a:"U: «Agar men yutsam — butun dunyo sultonni ayol yengdi, deb yozadi; agar sulton yutsa — hech bir shoir uni ayol yurtini bosib oldi, deb maqtamaydi», dedi. Mahmud bu dono javobdan keyin <b>u hayotligida Rayga hujum qilmadi</b>. Sayida Xotun 29 yil hukmronlik qildi."},
 goals:["G‘aznaviylar davlatining tashkil topishi (Alptegin, Sabuktegin) ni bilish","Mahmud G‘aznaviy yurishlari va davlat hududini bayon qilish","G‘aznaviylar davrida madaniyat va olimlar homiyligini tushuntirish","G‘aznaviylar boshqaruv tizimi (dargoh, devonlar, hojiblar) ni bilish"],

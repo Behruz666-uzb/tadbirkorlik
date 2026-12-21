@@ -1,6 +1,6 @@
 /* O‘zbekiston tarixi 7 · 8–9-mavzular: Turk xoqonligi (darslik, 24–31-betlar) */
 (function(){
-PH.add({n:6,page:24,lessons:2,title:"Turk xoqonligi",video:"",
+PH.add({n:6,page:24,lessons:2,title:"Turk xoqonligi",video:"https://youtu.be/_2lUwoGXy3s",
 hook:{q:"Turk xoqonligi eng kuchaygan davrida qayerdan qayergacha cho‘zilgan?",
  a:"<b>Oxota dengizidan Qrim yarimorolligacha, Sibirdan Hindistongacha</b> bo‘lgan ulkan hududni egallagan. Uning asosini turkiy tilda so‘zlashuvchi qabilalar ittifoqi tashkil etgan."},
 goals:["Turk xoqonligining tashkil topishi va hududini bilish","Eftaliylar davlati qulashi sabablarini tushuntirish","Xoqonlik boshqaruvi, unvonlar va qonunchilikni bayon qilish","Turkiylarning diniy e’tiqodlari — tangrichilik va boshqalar bilan tanishish"],

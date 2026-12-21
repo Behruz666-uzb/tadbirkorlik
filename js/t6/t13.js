@@ -1,6 +1,6 @@
 /* Qadimgi dunyo tarixi 6 · 13-§: Old Osiyo davlatlari (darslik, 52–54-betlar) */
 (function(){
-PH.add({n:13,page:52,title:"Old Osiyo davlatlari",video:"",
+PH.add({n:13,page:52,title:"Old Osiyo davlatlari",video:"https://youtu.be/YFmkocYWUng",
 hook:{q:"Bugun biz foydalanadigan lotin alifbosining ildizi qaysi qadimgi xalqqa borib taqaladi?",
  a:"<b>Finikiyaliklarga!</b> Mil. avv. X asrda ular 22 ta undosh harfdan iborat alifbo yaratdi. Yunonlar uni o‘zlashtirib, unli harflarni qo‘shdi, keyin undan lotin alifbosi kelib chiqdi."},
 goals:["Ossuriya, Urartu, Finikiya va Falastin davlatlarini xaritada ko‘rsatish","Ossuriyaning yuksalishi va qulashini tushuntirish","Finikiyaliklarning alifbo yaratishdagi hissasini baholash"],

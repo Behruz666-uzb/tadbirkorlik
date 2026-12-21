@@ -1,6 +1,6 @@
 /* Qadimgi dunyo tarixi 6 · 1-§: Qadimgi tarix ildizlari (darslik, 7–10-betlar) */
 (function(){
-PH.add({n:1,page:7,title:"Qadimgi tarix ildizlari",video:"",
+PH.add({n:1,page:7,title:"Qadimgi tarix ildizlari",video:"https://youtu.be/sxmkeAOFve8",
 hook:{q:"Ming yillar oldin odamlar tashlab ketgan shahar xarobalari qanday qilib «gapiradi»?",
  a:"Ularni <b>arxeologlar</b> qazib o‘rganadi. Tuproq ostidan chiqqan idishlar, qurollar, devorlar va bezaklar qadimgi odamlar qanday yashaganini aytib beradi. Bunday ashyolar <b>moddiy manbalar</b> deyiladi."},
 goals:["Qadimgi tarixni o‘rganadigan fanlar va olimlarni bilish","Moddiy va yozma manbalarni farqlash","Tosh davri bosqichlari va ularning nomlanishini tushuntirish"],

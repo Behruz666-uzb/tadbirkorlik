@@ -1,6 +1,6 @@
 /* Jahon tarixi 11 · 2-mavzu: Sharqiy Yevropa mamlakatlarida demokratik inqiloblar va sotsialistik lagerning parchalanishi (darslik, 9–12-betlar) */
 (function(){
-PH.add({n:2,page:9,title:"Sharqiy Yevropa mamlakatlarida demokratik inqiloblar va sotsialistik lagerning parchalanishi",video:"",
+PH.add({n:2,page:9,title:"Sharqiy Yevropa mamlakatlarida demokratik inqiloblar va sotsialistik lagerning parchalanishi",video:"https://youtu.be/DVCq8mB1FUM",videoNote:"Video rus tilida.",
 hook:{q:"1989-yil 9-noyabrda Berlinda qanday voqea yuz berdi va u qanday natijaga olib keldi?",
  a:"<b>Berlin devori qulatildi.</b> Bu ikki nemis davlatining birlashishiga yo‘l ochdi: 1990-yili Moskvada shartnoma imzolanib, GDR va GFR yagona <b>Germaniya Federativ Respublikasiga</b> birlashdi."},
 goals:["Sharqiy Yevropada sotsialistik rejimlar qulashi sabablarini tushuntirish","Polsha, Ruminiya, GDR, Chexoslovakiyadagi o‘zgarishlarning o‘ziga xosligini solishtirish","Yugoslaviyaning parchalanishi va undagi mojarolarni bayon qilish","Sharqiy Yevropa davlatlarining YI va NATOga integratsiyasini baholash"],

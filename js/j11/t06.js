@@ -1,6 +1,6 @@
 /* Jahon tarixi 11 · 6-mavzu: Kavkazorti davlatlari (darslik, 26–29-betlar) */
 (function(){
-PH.add({n:6,page:26,title:"Kavkazorti davlatlari",video:"",
+PH.add({n:6,page:26,title:"Kavkazorti davlatlari",video:"https://youtu.be/-JxkXLmREZQ",
 hook:{q:"Kavkazortining uchta davlatida hokimiyat almashinuvi o‘ziga xos nomlar bilan tarixga kirdi: «Atirgullar inqilobi» va «Baxmal inqilob». Ular qaysi davlatlarda bo‘lgan?",
  a:"<b>«Atirgullar inqilobi»</b> — Gruziyada (2003): E. Shevardnadze iste’foga chiqdi, M. Saakashvili g‘olib bo‘ldi. <b>«Baxmal inqilob»</b> — Armanistonda (2018): S. Sargsyan iste’foga chiqib, hokimiyatga N. Pashinyan keldi."},
 goals:["Ozarbayjonda mustaqillik yillaridagi siyosiy jarayonlarni bilish","Tog‘li Qorabog‘ mojarosi bosqichlarini tushuntirish","Gruziyadagi inqirozlar va islohotlarni bayon qilish","Armanistonning tashqi siyosatdagi o‘ziga xosligini baholash"],

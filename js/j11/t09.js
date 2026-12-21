@@ -1,6 +1,6 @@
 /* Jahon tarixi 11 · 9-mavzu: Amerika Qo‘shma Shtatlari (darslik, 40–44-betlar) */
 (function(){
-PH.add({n:9,page:40,title:"Amerika Qo‘shma Shtatlari",video:"",
+PH.add({n:9,page:40,title:"Amerika Qo‘shma Shtatlari",video:"https://youtu.be/E0k6kLT2Z_A",videoNote:"Video rus tilida.",
 hook:{q:"1789-yildan beri AQSHda 47 nafar siyosatchi prezident bo‘lgan. Ulardan qaysi biri 2009-yilda tinchlik bo‘yicha Nobel mukofotini oldi va u nima bilan alohida ajralib turadi?",
  a:"<b>Barak Obama</b> (2009–2017) — AQSH tarixidagi yagona qora tanli prezident. Nobel mukofoti unga dunyoni yadro qurolidan xalos qilish va xalqlar hamkorligi yo‘lidagi harakatlari uchun berildi."},
 goals:["1990-yillar va XXI asrda AQSH iqtisodiy rivojlanishini bilish","2007–2009-yillardagi global moliyaviy inqiroz oqibatlarini tushuntirish","Respublikachi va demokrat prezidentlar siyosatini solishtirish","AQSH tashqi siyosati va O‘zbekiston bilan munosabatlarini baholash"],

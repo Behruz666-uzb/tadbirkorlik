@@ -1,6 +1,6 @@
 /* Jahon tarixi 11 · 29-mavzu: Ilmiy-texnik taraqqiyot: ilm-fan, adabiyot, san’at (darslik, 120–123-betlar) */
 (function(){
-PH.add({n:29,page:120,title:"XX asr oxiri — XXI asr birinchi choragida ilmiy-texnik taraqqiyot: ilm-fan, adabiyot, san’at",video:"",
+PH.add({n:29,page:120,title:"XX asr oxiri — XXI asr birinchi choragida ilmiy-texnik taraqqiyot: ilm-fan, adabiyot, san’at",video:"https://youtu.be/kOybOBEQZQU",videoNote:"Video rus tilida.",
 hook:{q:"XX asrda qaysi kasalliklar Yer yuzida 1 milliardga yaqin kishining o‘limiga sabab bo‘ldi va asr oxiriga kelib nima o‘zgardi?",
  a:"Qora chechak, ispan grippi, o‘lat, vabo, terlama, sil, bezgak. Ammo aynan XX asrda tarixda birinchi marta <b>yuqumli kasalliklar o‘limning asosiy sababi bo‘lmay qoldi</b> — ko‘plab vaksinalar yaratildi. 2019-yilgi «COVID-19» esa sog‘liqni saqlash uchun eng katta sinov bo‘ldi."},
 goals:["Ilmiy-texnik inqilob (ITI) belgilarini va natijalarini bilish","Tibbiyot yutuqlari va pandemiya saboqlarini tushuntirish","Ta’lim tizimidagi zamonaviy muammolar va inklyuziv ta’limni bayon qilish","Ommaviy madaniyat, adabiyot va san’atdagi yangi yo‘nalishlarni tahlil qilish"],

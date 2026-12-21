@@ -1,6 +1,6 @@
 /* Qadimgi dunyo tarixi 6 · 41-§: Kushon davlati (darslik, 143–147-betlar) */
 (function(){
-PH.add({n:35,page:143,title:"Kushon davlati",video:"",
+PH.add({n:35,page:143,title:"Kushon davlati",video:"https://youtu.be/4kakLmHF2BU",
 hook:{q:"Dalvarzintepadan fil suyagidan yasalgan qanday buyumlar topilgan?",
  a:"<b>Shaxmat donalari!</b> Kushon davrida kandakorlik (o‘ymakorlik) yuqori darajada rivojlangan. Bu topilma Hindistonda ixtiro qilingan shaxmat O‘rta Osiyoga juda erta kirib kelganini ko‘rsatadi."},
 goals:["Kushon davlatining tashkil topishi va hukmdorlarini bilish","Kushon davri xo‘jaligi, yozuvi va dinlarini tavsiflash","Kushon me’morchiligi va san’ati yodgorliklarini sanash"],

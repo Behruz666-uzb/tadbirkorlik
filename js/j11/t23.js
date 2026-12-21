@@ -1,6 +1,6 @@
 /* Jahon tarixi 11 · 23-mavzu: Ko‘rfaz arab mamlakatlari (darslik, 95–98-betlar) */
 (function(){
-PH.add({n:23,page:95,title:"Ko‘rfaz arab mamlakatlari",video:"",
+PH.add({n:23,page:95,title:"Ko‘rfaz arab mamlakatlari",video:"https://youtu.be/coq68Nzfd4Y",videoNote:"Video rus tilida.",
 hook:{q:"Qaysi davlatda ichimlik suvi gazlangan ichimliklar va benzindan ham qimmat turadi va nima uchun?",
  a:"<b>Qatarda</b> — ichimlik suvi dengiz suvini chuchuklashtirish orqali olinadi. Qatarda 3 millionga yaqin aholi yashaydi, ularning 99% i shahar aholisi, 90% i poytaxt Dohada."},
 goals:["Ko‘rfaz arab mamlakatlarini va ularning boylik manbalarini bilish","Saudiya Arabistoni va BAAdagi islohotlarni tushuntirish","Kuvayt, Qatar, Bahrayn, O‘mon rivojlanishini solishtirish","O‘zbekistonning Ko‘rfaz davlatlari bilan hamkorligini bayon qilish"],

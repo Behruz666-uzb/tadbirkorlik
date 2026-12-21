@@ -1,6 +1,6 @@
 /* Qadimgi dunyo tarixi 6 · 19–20-§: O‘zbekiston hududidagi qadimiy davlatlar (darslik, 73–80-betlar) */
 (function(){
-PH.add({n:19,page:73,lessons:2,title:"O‘zbekiston hududidagi qadimiy davlatlar",video:"",
+PH.add({n:19,page:73,lessons:2,title:"O‘zbekiston hududidagi qadimiy davlatlar",video:"https://youtu.be/MJnmdJCuSK4",
 hook:{q:"Yunon tarixchisi Ktesiy yozishicha, Ossuriya podshosi Nin Baqtriyaga yurish qilganda nima bo‘lgan?",
  a:"Baqtriya podshosi <b>Oksiart</b> butun xalqni jangga safarbar qildi. Dushmanning bir qismini tor daradan o‘tkazib, tekislikda jangovar saf tuzdi va ossuriyaliklarni <b>chekinishga majbur qildi</b>. Ktesiy Baqtriya poytaxti <b>Baqtra</b> ulkan va mustahkam bo‘lganini yozgan."},
 goals:["Mil. avv. VII–VI asrlarda O‘zbekiston hududidagi xalq va qabilalarni bilish","O‘troq dehqonlar va ko‘chmanchi chorvadorlar xo‘jaligini taqqoslash","Qadimgi shaharlar va Baqtriya, Xorazm davlatlarini tavsiflash"],

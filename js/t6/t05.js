@@ -1,6 +1,6 @@
 /* Qadimgi dunyo tarixi 6 · 5-§: O‘rta Osiyo temir asriga o‘tish davrida (darslik, 26–27-betlar) */
 (function(){
-PH.add({n:5,page:26,title:"O‘rta Osiyo temir asriga o‘tish davrida",video:"",
+PH.add({n:5,page:26,title:"O‘rta Osiyo temir asriga o‘tish davrida",video:"https://youtu.be/1NpcfZUjwsc",
 hook:{q:"Misr fir’avni Tutanxamon maqbarasidan temir buyumlar topilgan. Ular qurol emas, bezak edi. Nega?",
  a:"Sof temir tabiatda <b>kamyob</b> bo‘lgan va uni eritish juda qiyin edi — temir <b>1500°C</b> da eriydi. Shuning uchun dastlab temir oltin kabi qimmatbaho bezak sifatida ishlatilgan."},
 goals:["Temirdan foydalanish qachon va qayerda boshlanganini bilish","Temir qurollarning jamiyatga ta’sirini tushuntirish","Temir asri boshida O‘rta Osiyo aholisi guruhlarini sanash"],

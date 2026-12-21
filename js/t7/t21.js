@@ -1,6 +1,6 @@
 /* O‘zbekiston tarixi 7 · 38-mavzu: Etnik jarayonlar va o‘zbek xalqining shakllanishi (darslik, 136–139-betlar) */
 (function(){
-PH.add({n:21,page:136,title:"Etnik jarayonlar va o‘zbek xalqining shakllanishi",video:"",
+PH.add({n:21,page:136,title:"Etnik jarayonlar va o‘zbek xalqining shakllanishi",video:"https://youtu.be/4vCjo0vyF_w",
 hook:{q:"O‘zbek xalqi qaysi asrlarda to‘liq shakllangan va uning asosini kimlar tashkil etgan?",
  a:"<b>IX–XII asrlarda.</b> Uning asosini o‘lkamizda qadimdan yashab kelgan <b>ziroatkor (dehqon) va chorvador tub yerli aholi</b> tashkil etgan. Qoraxoniylar davri bu jarayonning yakuniy bosqichi bo‘ldi."},
 goals:["Etnos, etnogenez va etnik birlik tushunchalarini bilish","O‘zbek xalqi etnogenezida ishtirok etgan xalqlarni sanash","O‘zbek xalqi shakllanishi bosqichlarini tushuntirish"],

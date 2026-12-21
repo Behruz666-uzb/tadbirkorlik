@@ -1,6 +1,6 @@
 /* O‘zbekiston tarixi 7 · 24–25-mavzular: Somoniylar (darslik, 86–92-betlar) */
 (function(){
-PH.add({n:14,page:86,lessons:2,title:"Somoniylar",video:"",
+PH.add({n:14,page:86,lessons:2,title:"Somoniylar",video:"https://youtu.be/hwoBZbvF014",
 hook:{q:"Manbalarda Somonxudotlar shajarasi qaysi tarixiy shaxsga borib taqaladi?",
  a:"Ko‘pchilik manbalarga ko‘ra, sosoniy shohanshoh Xurmazd IV (579–590) ning harbiy qo‘mondoni <b>Bahrom Chubinga</b>. Ayrim ma’lumotlarga ko‘ra, Bahrom Chubin sosoniylar xizmatidagi <b>o‘g‘uz turklaridan</b> bo‘lgan; uning avlodlari Balxda yashagan."},
 goals:["Somoniylar davlatining tashkil topishi va Ismoil Somoniy faoliyatini bilish","Devonlar tizimi va davlat xizmatiga qo‘yilgan talablarni tushuntirish","Somoniylar qo‘shini va hojiblar lavozimini bayon qilish","Yer egaligi turlari va iqto tizimini bilish"],

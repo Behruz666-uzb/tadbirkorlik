@@ -1,6 +1,6 @@
 /* O‘zbekiston tarixi 7 · 45–46-mavzular: IX–XII asrlarda ilm-fan va madaniyatning yuksalishi (darslik, 161–166-betlar) */
 (function(){
-PH.add({n:25,page:161,lessons:2,title:"IX–XII asrlarda ilm-fan va madaniyatning yuksalishi",video:"",
+PH.add({n:25,page:161,lessons:2,title:"IX–XII asrlarda ilm-fan va madaniyatning yuksalishi",video:"https://youtu.be/iF0BJh6zkP8",
 hook:{q:"Bugungi geologiya, fizika va kimyoda ishlatiladigan moddalarning solishtirma og‘irligini aniqlash usuli birinchi bo‘lib qayerda kashf etilgan?",
  a:"<b>Xorazmda, Ma’mun akademiyasida — Abu Rayhon Beruniy tomonidan.</b> Bu akademiya 1004-yilda Gurganchda tashkil topgan va 2006-yilda uning 1000 yilligi nishonlangan."},
 goals:["IX–XII asrlar me’morchiligi yutuqlarini bilish","Saljuqiylar davrida ilm-fan homiyligini tushuntirish","Xorazm Ma’mun akademiyasi va uning olimlarini bilish","Turon Uyg‘onish davrining xususiyatlarini baholash"],

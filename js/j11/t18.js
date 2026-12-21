@@ -1,6 +1,6 @@
 /* Jahon tarixi 11 · 18-mavzu: Hindiston Respublikasi (darslik, 76–79-betlar) */
 (function(){
-PH.add({n:18,page:76,title:"Hindiston Respublikasi",video:"",
+PH.add({n:18,page:76,title:"Hindiston Respublikasi",video:"https://youtu.be/kq2XcxrwBlI",videoNote:"Video rus tilida.",
 hook:{q:"2023-yili YIM hajmi (xarid qobiliyati pariteti) bo‘yicha Hindiston dunyoda nechanchi o‘ringa chiqdi?",
  a:"<b>Uchinchi o‘ringa</b> — Xitoy va AQSHdan keyin (Jahon banki va XVF ma’lumoti). Hindiston yadro quroliga ega kosmik davlat, kompyuter dasturlari sotuvidan 2024-yili 150 milliard dollardan ortiq daromad olgan."},
 goals:["1990-yillardagi bozor islohotlari mazmunini bilish","A. B. Vajpayi va M. Singh hukumatlari siyosatini solishtirish","XXI asrdagi yuqori texnologiya yutuqlarini tushuntirish","Hindiston rivojiga to‘siq bo‘layotgan muammolarni sanab bera olish"],

@@ -1,6 +1,6 @@
 /* Qadimgi dunyo tarixi 6 · 15-§: Qadimgi Hindistondagi ilk sivilizatsiya (darslik, 58–61-betlar) */
 (function(){
-PH.add({n:15,page:58,title:"Qadimgi Hindistondagi ilk sivilizatsiya",video:"",
+PH.add({n:15,page:58,title:"Qadimgi Hindistondagi ilk sivilizatsiya",video:"https://youtu.be/CA2ceWpNxgU",
 hook:{q:"Hindiston shimolidagi qaysi tog‘lar mamlakatni sovuq shamollardan to‘sib turadi?",
  a:"<b>Himolay tog‘lari</b> — dunyodagi eng baland tog‘lar. Ular shimoldan keladigan sovuq shamollarni to‘sadi, shuning uchun Hind va Gang vodiylarida iqlim issiq va dehqonchilik uchun qulay bo‘lgan."},
 goals:["Qadimgi Hindistonning tabiiy sharoitini tavsiflash","Mohenjodaro va Xarappa shaharlari haqida so‘zlash","Hindlarning diniy e’tiqodlari va kasta tizimini tushuntirish"],

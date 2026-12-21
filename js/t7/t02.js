@@ -1,6 +1,6 @@
 /* O‘zbekiston tarixi 7 · 2-mavzu: IV–VII asrlarda mamlakatimiz xalqlarining turmush tarzi (darslik, 8–9-betlar) */
 (function(){
-PH.add({n:2,page:8,lessons:1,title:"IV–VII asrlarda mamlakatimiz xalqlarining turmush tarzi",video:"",
+PH.add({n:2,page:8,lessons:1,title:"IV–VII asrlarda mamlakatimiz xalqlarining turmush tarzi",video:"https://youtu.be/HV5T1jx8kk4",
 hook:{q:"Suv tegirmoni, chig‘ir va charxpalak ixtiro qilinmaganida odamlar hayoti qanday bo‘lardi?",
  a:"Bu suv inshootlari <b>qishloq xo‘jaligi ishlarining rivojiga</b> katta ta’sir ko‘rsatdi: suv yuqoriga ko‘tarilib, ekin maydonlari kengaydi, don tez tortildi. Ularsiz ko‘p yerlar sug‘orilmay qolar, hosil kam bo‘lardi."},
 goals:["IV–VII asrlarda xo‘jalik hayotidagi o‘zgarishlarni bilish","Suv inshootlarining ahamiyatini tushuntirish","Dehqonlar, kashovarzlar, kadivarlar va chokarlar kimligini farqlash","Katta yer egaligining paydo bo‘lish sabablarini bayon qilish"],

@@ -1,6 +1,6 @@
 /* Qadimgi dunyo tarixi 6 · 44-§: Rim respublikasi (darslik, 154–157-betlar) */
 (function(){
-PH.add({n:38,page:154,title:"Rim respublikasi",video:"",
+PH.add({n:38,page:154,title:"Rim respublikasi",video:"https://youtu.be/L574ZPauCJQ",
 hook:{q:"Bugungi «kandidat» (nomzod) so‘zi qayerdan kelib chiqqan?",
  a:"Qadimgi Rimda konsullikka nomzodlar saylov kuni <b>«kandida»</b> deb ataluvchi <b>oppoq libos</b> kiyishgan. Oq rang nomzodning vijdoni libosidek pok ekanini bildirgan. Shundan «kandidat» so‘zi paydo bo‘lgan."},
 goals:["«Respublika» tushunchasi va Rim boshqaruv tizimini bilish","Patritsiylar va plebeylar kurashini tushuntirish","«12 jadval qonunlari» va xalq tribunlari roli haqida so‘zlash"],

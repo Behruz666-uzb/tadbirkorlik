@@ -1,6 +1,6 @@
 /* Jahon tarixi 11 · 5-mavzu: Ukraina, Belarus va Moldova Respublikalari (darslik, 22–25-betlar) */
 (function(){
-PH.add({n:5,page:22,title:"Ukraina, Belarus va Moldova Respublikalari",video:"",
+PH.add({n:5,page:22,title:"Ukraina, Belarus va Moldova Respublikalari",video:"https://youtu.be/MgDuKCaTu-g",videoNote:"Video rus tilida.",
 hook:{q:"Belarus mustaqilligini 1991-yil 25-avgustda e’lon qilgan. Lekin Mustaqillik kuni boshqa sanada nishonlanadi. Qaysi kuni va nima uchun?",
  a:"<b>3-iyul</b> — poytaxt Minsk 1944-yili fashistlardan ozod qilingan sana. Parlament qaroriga ko‘ra aynan shu kun Mustaqillik kuni sifatida nishonlanadi."},
 goals:["Ukrainada iqtisodiy islohotlar va siyosiy inqirozlarni tushuntirish","2014-yildan keyingi Ukraina — Rossiya mojarosi bosqichlarini bilish","Belarusning siyosiy tizimi va iqtisodiy rivojlanishini tavsiflash","Moldovaning muammolari va Yevropaga integratsiya yo‘lini baholash"],

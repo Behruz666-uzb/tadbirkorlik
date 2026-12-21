@@ -1,6 +1,6 @@
 /* Qadimgi dunyo tarixi 6 · 26-§: Afinada demokratiya (darslik, 95–98-betlar) */
 (function(){
-PH.add({n:24,page:95,title:"Afinada demokratiya",video:"",
+PH.add({n:24,page:95,title:"Afinada demokratiya",video:"https://youtu.be/8CG5FIv8ZHg",
 hook:{q:"Afinaliklar qaysi qonunlar haqida «siyoh bilan emas, qon bilan yozilgan» deyishgan?",
  a:"<b>Drakont qonunlari</b> haqida (mil. avv. 621-yil). Ularda deyarli har qanday qonunbuzarlik uchun bitta jazo — o‘lim belgilangan edi. Afinaliklar noroziligidan Drakontni shahardan haydab yuborishgan. Bugun ham «drakon qonunlar» — haddan tashqari qattiq qonun degani."},
 goals:["«Demokratiya» tushunchasini va Afinada uning shakllanishini tushuntirish","Drakont qonunlari va Solon islohotlarini taqqoslash","Afina davlat organlari va «Perikl asri» yutuqlarini bilish"],

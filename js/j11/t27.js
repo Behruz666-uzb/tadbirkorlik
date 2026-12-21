@@ -1,6 +1,6 @@
 /* Jahon tarixi 11 · 27-mavzu: Globallashuv muammolari, harbiy, ekstremistik va ekologik xavf-xatarlar (darslik, 112–115-betlar) */
 (function(){
-PH.add({n:27,page:112,title:"XX asr oxiri — XXI asr birinchi choragida globallashuv muammolari, harbiy, ekstremistik va ekologik xavf-xatarlar",video:"",
+PH.add({n:27,page:112,title:"XX asr oxiri — XXI asr birinchi choragida globallashuv muammolari, harbiy, ekstremistik va ekologik xavf-xatarlar",video:"https://youtu.be/uc_AlS6O5HU",videoNote:"Video rus tilida.",
 hook:{q:"2025-yil mayda qaysi ikki yadroviy davlat o‘rtasida mojaro yuz berdi va bu nimani ko‘rsatdi?",
  a:"<b>Hindiston va Pokiston.</b> Bu yadro quroli tarqalib borayotgan dunyoda mojarolarda uni qo‘llash xavfi ortib borayotganini ko‘rsatdi. Yadro quroli tarixda ilk bor insoniyatda o‘z-o‘zini yo‘q qilish xavfini tug‘dirgan."},
 goals:["Globallashuv tushunchasi va uning sohalarini bilish","Harbiy va texnogen xavf-xatarlarni misollar bilan tushuntirish","Ekstremizm va terrorizm mohiyatini, ularga qarshi immunitetni anglash","Ekologik muammolar va ularning oqibatlarini bayon qilish"],

@@ -1,6 +1,6 @@
 /* Qadimgi dunyo tarixi 6 · 12-§: Bobil podsholigi (darslik, 48–51-betlar) */
 (function(){
-PH.add({n:12,page:48,title:"Bobil podsholigi",video:"",
+PH.add({n:12,page:48,title:"Bobil podsholigi",video:"https://youtu.be/ockpGmYQuBY",
 film:{art:"bobil",scenes:[{cap:["Mil. avv. XVIII asrda Bobil podshosi Xammurapi Mesopotamiyani birlashtirdi.","Bobil Old Osiyoning eng qudratli davlatiga aylandi."]},{cap:["Xammurapi qonunlari qora tosh ustunga mixxatda o‘yib yozilgan.","Qonunlar qat’iy bo‘lib, hammaga bir xil qo‘llanilgan."]},{cap:["Yangi Bobil podsholigi davrida Navuxodonosor II shaharni ko‘rkamlashtirdi.","Ko‘k sirlangan g‘ishtdan ishlangan Ishtar darvozasi shahar ramzi bo‘ldi."]},{cap:["Mil. avv. 539-yilda Bobilni forslar egalladi.","Shu bilan Bobil Fors davlati tarkibiga kirdi."]}]},
 hook:{q:"Xammurapi qonunlari bo‘yicha usta qurgan uy qulab, odam halok bo‘lsa, ustaga qanday jazo berilgan?",
  a:"<b>O‘lim jazosi!</b> Xammurapi qonunlari juda qat’iy bo‘lgan va boyga ham, kambag‘alga ham birdek amal qilgan. Qonunlar tosh ustunlarga yozilib, barcha shaharlarga o‘rnatilgan."},

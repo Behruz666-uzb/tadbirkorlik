@@ -1,6 +1,6 @@
 /* O‘zbekiston tarixi 7 · 39–40-mavzular: Mintaqada Islom dinining yoyilishi (darslik, 140–146-betlar) */
 (function(){
-PH.add({n:22,page:140,lessons:2,title:"Mintaqada Islom dinining yoyilishi",video:"",
+PH.add({n:22,page:140,lessons:2,title:"Mintaqada Islom dinining yoyilishi",video:"https://youtu.be/HBcIPCvvDp0",
 hook:{q:"IX–XII asrlarda Buxoro qanday faxriy nom bilan mashhur bo‘ldi va nima uchun?",
  a:"<b>«Qubbatul islom» — «Islom dinining gumbazi».</b> Buxoroda VIII–IX asrlardan madrasalar qurilgan, ilohiyot bo‘yicha yirik olimlar yetishib chiqqan. Shahar islom ta’limotini targ‘ib qilishda alohida o‘rin egallagan."},
 goals:["Islomning Turonga kirib kelishi va tarqalish omillarini bilish","Sunniylikdagi to‘rt mazhab va hanafiylik xususiyatlarini tushuntirish","Moturidiya ta’limoti va uning ahamiyatini bayon qilish","Tasavvuf va yurtimizda vujudga kelgan tariqatlarni bilish"],

@@ -1,6 +1,6 @@
 /* O‘zbekiston tarixi 7 · 34–35-mavzular: Xorazmshohlar davlati va uning yuksalishi (darslik, 125–129-betlar) */
 (function(){
-PH.add({n:19,page:125,lessons:2,title:"Xorazmshohlar davlati va uning yuksalishi",video:"",
+PH.add({n:19,page:125,lessons:2,title:"Xorazmshohlar davlati va uning yuksalishi",video:"https://youtu.be/Htppil2r9Tk",
 hook:{q:"Sulh shartiga ko‘ra Otsiz Sulton Sanjar oyog‘i ostidagi yerni o‘pib ta’zim qilishi kerak edi. U nima qildi?",
  a:"Juvayniyning yozishicha, Otsiz <b>otidan tushmay</b> sultonga salom berdi va uchrashuv joyini birinchi bo‘lib tark etdi. Bu — Xorazmning saljuqiylarga qaramlikdan bosh tortishining ochiq belgisi edi."},
 goals:["Xorazmshohlar unvoni va anushteginiylar sulolasining kelib chiqishini bilish","Otsiz, El Arslon, Takash va Alovuddin Muhammad faoliyatini bayon qilish","Xorazmshohlar davlati hududining kengayishini tushuntirish","Xorazmshohlar qo‘shini va harbiy ta’lim tizimini bilish"],

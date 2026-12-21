@@ -1,6 +1,6 @@
 /* Qadimgi dunyo tarixi 6 · 16-§: Qadimgi Hindiston madaniyati (darslik, 62–65-betlar) */
 (function(){
-PH.add({n:16,page:62,title:"Qadimgi Hindiston madaniyati",video:"",
+PH.add({n:16,page:62,title:"Qadimgi Hindiston madaniyati",video:"https://youtu.be/CA2ceWpNxgU",
 hook:{q:"Bugun butun dunyoda o‘ynaladigan qaysi o‘yinni qadimgi hindlar «qo‘shinlarning to‘rt turi» deb atashgan?",
  a:"<b>Shaxmatni!</b> To‘rt tur — piyoda askarlar, otliqlar, jangovar fillar va jang aravalari. Hindistonda ixtiro qilingan bu o‘yin keyin Eron va Turon orqali butun dunyoga tarqaldi."},
 goals:["Qadimgi Hindistonda fan va madaniyat yutuqlarini bilish","Sanskrit tili va dostonlarini sanash","Buddaviylikning paydo bo‘lishi va asosiy g‘oyalarini tushuntirish"],

@@ -1,6 +1,6 @@
 /* Qadimgi dunyo tarixi 6 · 7-§: Qadimgi Misr va qo‘shni davlatlar (darslik, 32–33-betlar) */
 (function(){
-PH.add({n:7,page:32,title:"Qadimgi Misr va qo‘shni davlatlar",video:"",
+PH.add({n:7,page:32,title:"Qadimgi Misr va qo‘shni davlatlar",video:"https://youtu.be/yPpHavh5q5k",
 hook:{q:"Giksoslar Misrning ko‘p qismini bosib olganda qaysi shahar ularga bo‘ysunmadi?",
  a:"<b>Fiva shahri.</b> Fiva hukmdorlari itoat qilmadi, boshqa «nom»lar ularning atrofida birlashdi. Fir’avn <b>Yaxmos</b> giksoslarni tor-mor etib, Misrdan haydab chiqardi va Yangi podsholik davri boshlandi."},
 goals:["Qadimgi Misrning qo‘shnilarini xaritada ko‘rsatish","Fir’avnlarning istilochilik yurishlarini bayon qilish","Giksoslar bosqini va Misrning ozod bo‘lishini tushuntirish"],

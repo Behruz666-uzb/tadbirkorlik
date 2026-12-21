@@ -1,6 +1,6 @@
 /* O‘zbekiston tarixi 7 · 20–21-mavzular: VIII asrda Xuroson va Movarounnahr (darslik, 72–79-betlar) */
 (function(){
-PH.add({n:12,page:72,lessons:2,title:"VIII asrda Xuroson va Movarounnahr",video:"",
+PH.add({n:12,page:72,lessons:2,title:"VIII asrda Xuroson va Movarounnahr",video:"https://youtu.be/6ZI6ZODm0GI",
 hook:{q:"751-yilgi Talas jangidan keyin Samarqandda qaysi mashhur hunar rivojlandi?",
  a:"<b>Qog‘oz ishlab chiqarish.</b> Asirga tushgan xitoylik hunarmandlar qog‘oz tayyorlash sirlarini o‘rgatgan. Keyinchalik «Samarqand qog‘ozi» butun Sharq va G‘arb bozorlarini egallagan."},
 goals:["Abu Muslim harakati va abbosiylarning hokimiyatga kelishini bilish","Talas jangining tarixiy ahamiyatini tushuntirish","Samarqand qog‘ozi va uning turlarini bilish","Muqanna va Rofe ibn Lays qo‘zg‘olonlarini bayon qilish"],

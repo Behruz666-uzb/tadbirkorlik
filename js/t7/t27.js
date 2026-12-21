@@ -1,6 +1,6 @@
 /* O‘zbekiston tarixi 7 · 49–50-mavzular: Ahmad Farg‘oniy (darslik, 172–175-betlar) */
 (function(){
-PH.add({n:27,page:172,lessons:2,title:"Ahmad Farg‘oniy",video:"",
+PH.add({n:27,page:172,lessons:2,title:"Ahmad Farg‘oniy",video:"https://youtu.be/6olU31QbFCA",
 hook:{q:"Qohiradagi Ravzo orolida 1100 yildan ortiq vaqtdan beri ishlab turgan inshootni kim qurgan va u nima uchun kerak bo‘lgan?",
  a:"<b>Ahmad al-Farg‘oniy 861-yilda «Miqyosi Nil»</b> — Nil daryosi suv sathini o‘lchovchi uskunani qurgan. U suv sathiga qarab har bir dehqon qancha soliq to‘lashini aniqlab, adolatli soliq tizimini yaratgan."},
 goals:["Ahmad Farg‘oniyning hayoti va ilmiy faoliyatini bilish","«Astronomiya asoslari» asari va «Alfraganus» nomini tushuntirish","«Miqyosi Nil» inshooti va adolatli soliq tizimini tahlil qilish","Farg‘oniy merosining Yevropaga ta’sirini baholash"],

@@ -1,6 +1,6 @@
 /* Jahon tarixi 11 · 24-mavzu: Falastin va Isroil: ikki xalq uchun ikki davlat (darslik, 99–102-betlar) */
 (function(){
-PH.add({n:24,page:99,title:"Falastin va Isroil: ikki xalq uchun ikki davlat",video:"",
+PH.add({n:24,page:99,title:"Falastin va Isroil: ikki xalq uchun ikki davlat",video:"https://youtu.be/Urft38j8Q7Y",
 hook:{q:"Arab davlatlari orasida ta’lim darajasi eng yuqori bo‘lgan xalq qaysi?",
  a:"<b>Falastin xalqi.</b> Aholining 90% dan ortig‘i savodli, 18–30 yoshli yoshlarning 33% i oliy o‘quv yurtlarida tahsil oladi. Shunga qaramay mintaqada barqarorlik hamon o‘rnatilmagan."},
 goals:["1947–1948-yillardagi BMT qarori va muammoning kelib chiqishini bilish","1990-yillardagi tinchlik jarayoni (Madrid, Oslo) bosqichlarini tushuntirish","Isroilning ijtimoiy-iqtisodiy rivojlanishini tavsiflash","XXI asrdagi mojarolar va O‘zbekiston pozitsiyasini bayon qilish"],

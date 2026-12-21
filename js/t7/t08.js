@@ -1,6 +1,6 @@
 /* O‘zbekiston tarixi 7 · 12–13-mavzular: Mahalliy hokimliklarning tashkil topishi (darslik, 39–47-betlar) */
 (function(){
-PH.add({n:8,page:39,lessons:2,title:"Mahalliy hokimliklarning tashkil topishi",video:"",
+PH.add({n:8,page:39,lessons:2,title:"Mahalliy hokimliklarning tashkil topishi",video:"https://youtu.be/FSzKJgsxs3I",
 hook:{q:"Nima uchun arablar «Choch»ni «Shosh» deb atashgan?",
  a:"Chunki <b>arab alifbosida «ch» harfi bo‘lmagan</b>. Choch — hozirgi Toshkent vohasi, Buyuk ipak yo‘lining shimoli-sharqiy yo‘nalishidagi strategik hudud bo‘lgan."},
 goals:["V–VII asrlarda mustaqil hokimliklar tashkil topishi sabablarini bilish","Toxariston, Sug‘d, Farg‘ona va Choch hokimliklarini tavsiflash","Sug‘ddagi Oqsoqollar Kengashi va mahalliy boshqaruv xususiyatlarini tushuntirish","O‘rta asr shahrining tuzilishi (ko‘handiz, shahriston, rabod) bilan tanishish"],

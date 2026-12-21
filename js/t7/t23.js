@@ -1,6 +1,6 @@
 /* O‘zbekiston tarixi 7 · 41–42-mavzular: Ta’lim (darslik, 147–150-betlar) */
 (function(){
-PH.add({n:23,page:147,lessons:2,title:"Ta’lim",video:"",
+PH.add({n:23,page:147,lessons:2,title:"Ta’lim",video:"https://youtu.be/HBcIPCvvDp0",
 hook:{q:"Mug‘ tog‘idan topilgan VIII asr hujjatini kim yozgan? Bu qanday xulosa chiqarishga imkon beradi?",
  a:"Hujjatni <b>Divashtichning quli</b> yozgan. Demak, Turonda nafaqat erkin aholi, balki <b>qullar ham savodli</b> bo‘lishiga e’tibor berilgan — savodxonlik yuksak darajada bo‘lgan."},
 goals:["Turonda islomgacha bo‘lgan yozuv va ta’lim an’analarini bilish","Madrasalar paydo bo‘lishi va ta’lim tizimini tushuntirish","G‘azzoliy va Kaykovusning ilm haqidagi fikrlarini tahlil qilish","Madrasalar soni va ta’minoti haqidagi faktlarni bilish"],

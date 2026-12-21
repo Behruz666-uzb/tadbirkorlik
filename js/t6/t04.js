@@ -1,6 +1,6 @@
 /* Qadimgi dunyo tarixi 6 · 4-§: Eneolit va bronza davri (darslik, 21–25-betlar) */
 (function(){
-PH.add({n:4,page:21,title:"Eneolit va bronza davri",video:"",
+PH.add({n:4,page:21,title:"Eneolit va bronza davri",video:"https://youtu.be/qZEXFzqfsUE",
 hook:{q:"Sopollitepa qal’asiga dushman tashqi devorni buzib kirsa, uni nima kutgan?",
  a:"<b>Tuzoq!</b> Ikki qavat devor orasiga tushgan dushmanning boshiga qal’a himoyachilari o‘q va tosh yog‘dirgan. Qal’aga faqat bitta, qattiq qo‘riqlanadigan darvozadan kirish mumkin edi."},
 goals:["Eneolit va bronza davri yutuqlarini bilish","Matriarxatdan patriarxatga o‘tish sabablarini tushuntirish","Sopollitepa, Jarqo‘ton, Zamonbobo yodgorliklarini tavsiflash"],

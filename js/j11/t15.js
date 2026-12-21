@@ -1,6 +1,6 @@
 /* Jahon tarixi 11 · 15-mavzu: Xitoy Xalq Respublikasi (darslik, 63–67-betlar) */
 (function(){
-PH.add({n:15,page:63,title:"Xitoy Xalq Respublikasi",video:"",
+PH.add({n:15,page:63,title:"Xitoy Xalq Respublikasi",video:"https://youtu.be/naFRXm36avY",
 hook:{q:"Xitoy islohotlarining «otasi» Den Syaopin qanday shior bilan tadbirkorlikni qo‘llab-quvvatladi?",
  a:"<b>«Boy bo‘lish — bu juda yaxshi».</b> U jamoa xo‘jaliklarini tugatdi, dehqonlarga hosilni erkin bozorda sotishga ruxsat berdi va qirg‘oq bo‘yidagi to‘rtta viloyatni maxsus iqtisodiy zona deb e’lon qildi."},
 goals:["Xitoyda «Xitoyga xos sotsializm» va siyosiy rivojlanishni bilish","Iqtisodiy islohotlar va ularning natijalarini tushuntirish","XXI asrda Xitoy oldidagi ijtimoiy-ekologik muammolarni bayon qilish","Xitoy tashqi siyosati va O‘zbekiston bilan munosabatlarini baholash"],

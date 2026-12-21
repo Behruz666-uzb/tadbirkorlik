@@ -1,6 +1,6 @@
 /* O‘zbekiston tarixi 7 · 51–52-mavzular: Abu Nasr Forobiy (darslik, 176–179-betlar) */
 (function(){
-PH.add({n:28,page:176,lessons:2,title:"Abu Nasr Forobiy",video:"",
+PH.add({n:28,page:176,lessons:2,title:"Abu Nasr Forobiy",video:"https://youtu.be/5gPfT4eKC0Q",
 hook:{q:"Ibn Sino Aristotelning «Metafizika» asarini 40 marta o‘qib ham tushunmagan. Keyin bozordan arzon bir kitob sotib olib, quvonganidan sadaqa ulashgan. Bu qaysi kitob edi?",
  a:"<b>Abu Nasr Forobiyning «Aristotel “Metafizika” kitobining maqsadi to‘g‘risida»</b> risolasi. Forobiy sharhlari tufayli Ibn Sino murakkab asarni tushunib yetdi. Shuning uchun Forobiyni <b>«Ikkinchi muallim»</b> deyishadi."},
 goals:["Forobiyning hayoti va «Ikkinchi muallim» unvonini bilish","«Fozil odamlar shahri» asaridagi g‘oyalarni tushuntirish","Forobiyning musiqa va yunon falsafasi sharhiga qo‘shgan hissasini bilish","Forobiy merosining Sharq va G‘arbga ta’sirini baholash"],

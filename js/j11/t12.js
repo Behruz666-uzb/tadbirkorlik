@@ -1,6 +1,6 @@
 /* Jahon tarixi 11 · 12-mavzu: Fransiya (darslik, 52–54-betlar) */
 (function(){
-PH.add({n:12,page:52,title:"Fransiya",video:"",
+PH.add({n:12,page:52,title:"Fransiya",video:"https://youtu.be/YFRiC9cNSP4",videoNote:"Video rus tilida.",
 hook:{q:"Parijdan Londonga 2 soat-u 15 daqiqada yetib borish mumkin. Bunga qaysi inshoot imkon berdi?",
  a:"<b>Yevrotunnel</b> — La-Mansh bo‘g‘ozi ostidan o‘tgan temiryo‘l tunneli (uzunligi 50 450 m). Uni qurish g‘oyasi 1802-yili taklif etilgan, 1987–1994-yillarda 13 ming ishchi va muhandis qurgan, 1994-yil mayda ochilgan."},
 goals:["XX asr oxirida Fransiyadagi siyosiy o‘zgarishlarni bilish","Postindustrial jamiyat belgilarini tushuntirish","XXI asrda Fransiya prezidentlari siyosatini solishtirish","Immigratsiya va multikulturalizm muammosini baholash"],
