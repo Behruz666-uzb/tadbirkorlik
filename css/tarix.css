@@ -1,16 +1,80 @@
-/* O‘zbekiston tarixi — interaktiv mashg‘ulotlar uslubi */
-.tx .tl-card{background:var(--panel2);border:1px solid var(--line2);border-radius:16px;padding:1rem 1.1rem;display:grid;gap:.45rem}
-.tx .tl-card h3{font:800 1.2rem/1.3 var(--f-h);color:var(--text)}.tx .tl-card p{margin:0;line-height:1.55;color:var(--text)}
-.tx .tl-d{font:800 .95rem var(--f-m);color:var(--cyan);letter-spacing:.04em}
+/* =========================================================
+   O‘zbekiston tarixi — «Mustaqillik davri» mavzusi
+   Lojuvard (lapis) ko‘k fon, oltin girih naqshlari, bayroq ranglaridagi tasma,
+   peshtoq (ravoq) shaklidagi kartalar, Playfair Display sarlavhalar.
+   ========================================================= */
+:root{--f-h:"Playfair Display",Georgia,serif;font-variant-numeric:lining-nums;--gold:#d9a441;--tq:#38c3d3;--grn:#2fb35a;--crim:#d64550}
+:root:not([data-theme=light]){--bg:#061629;--bg2:#0a2140;--panel:#0c2747;--panel2:#11325a;--line:rgba(217,164,65,.18);--line2:rgba(217,164,65,.38);--text:#f5eedc;--muted:#aebdd0;--cyan:#d9a441;--amber:#e9c46a;--green:#2fb35a;--sh:0 18px 46px -20px rgba(0,0,0,.7)}
+:root[data-theme=light]{--bg:#f3eee2;--bg2:#ebe3d1;--panel:#fffdf6;--panel2:#f6efdf;--line:rgba(20,64,107,.14);--line2:rgba(184,134,43,.45);--text:#10243f;--muted:#5d6b80;--cyan:#b8862b;--amber:#b8862b;--gold:#b8862b;--sh:0 16px 40px -20px rgba(16,36,63,.35)}
+:root:not([data-theme=light]) body{background-color:var(--bg);background-image:radial-gradient(900px 520px at 85% -8%,rgba(56,195,211,.16),transparent 62%),radial-gradient(800px 520px at -8% 108%,rgba(47,179,90,.12),transparent 60%),radial-gradient(700px 400px at 50% 50%,rgba(217,164,65,.05),transparent 70%),url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2296%22%20height%3D%2296%22%20viewBox%3D%220%200%2096%2096%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23d9a441%22%20stroke-opacity%3D%220.07%22%20stroke-width%3D%221.2%22%3E%3Cpath%20d%3D%22M48%2022%2074%2048%2048%2074%2022%2048Z%22%2F%3E%3Cpath%20d%3D%22M29.6%2029.6h36.8v36.8H29.6z%22%2F%3E%3Ccircle%20cx%3D%2248%22%20cy%3D%2248%22%20r%3D%227%22%2F%3E%3Cpath%20d%3D%22M48%200v22M48%2074v22M0%2048h22M74%2048h22M0%200l29.6%2029.6M96%200%2066.4%2029.6M0%2096l29.6-29.6M96%2096%2066.4%2066.4%22%2F%3E%3Cpath%20d%3D%22M0%2012%2012%200M84%200l12%2012M0%2084l12%2012M96%2084%2084%2096%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");background-size:auto,auto,auto,96px 96px;background-attachment:fixed}
+:root[data-theme=light] body{background-color:var(--bg);background-image:radial-gradient(900px 520px at 85% -8%,rgba(0,153,181,.10),transparent 62%),radial-gradient(800px 520px at -8% 108%,rgba(30,181,58,.08),transparent 60%),url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2296%22%20height%3D%2296%22%20viewBox%3D%220%200%2096%2096%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%2314406b%22%20stroke-opacity%3D%220.07%22%20stroke-width%3D%221.2%22%3E%3Cpath%20d%3D%22M48%2022%2074%2048%2048%2074%2022%2048Z%22%2F%3E%3Cpath%20d%3D%22M29.6%2029.6h36.8v36.8H29.6z%22%2F%3E%3Ccircle%20cx%3D%2248%22%20cy%3D%2248%22%20r%3D%227%22%2F%3E%3Cpath%20d%3D%22M48%200v22M48%2074v22M0%2048h22M74%2048h22M0%200l29.6%2029.6M96%200%2066.4%2029.6M0%2096l29.6-29.6M96%2096%2066.4%2066.4%22%2F%3E%3Cpath%20d%3D%22M0%2012%2012%200M84%200l12%2012M0%2084l12%2012M96%2084%2084%2096%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");background-size:auto,auto,96px 96px;background-attachment:fixed}
+
+/* bayroq tasmasi — tepa panel ostida */
+.ptop{border-bottom:0;background:color-mix(in srgb,var(--bg) 86%,transparent)}
+.ptop::after{content:"";position:absolute;left:0;right:0;bottom:-12px;height:12px;background:linear-gradient(#0099b5 0 33%,#ce1126 33% 42%,#fff 42% 58%,#ce1126 58% 67%,#1eb53a 67% 100%);box-shadow:0 4px 14px -4px rgba(0,0,0,.5)}
+.pt-brand b{font:800 1.35rem/1 var(--f-h);letter-spacing:.01em;color:var(--gold)}
+.pt-brand .i{color:var(--gold)}
+.pt-t b{font-family:var(--f-h);font-weight:800}
+
+/* ornamentli kartalar: ikki qavat oltin chiziq + burchak naqshlari */
+.lhero,.slide,.simhost,.pm-card,.in-q,.in-g,.prob,.pr-sol,.pr-text{position:relative;border:1px solid var(--line2);box-shadow:var(--sh),inset 0 0 0 5px var(--panel),inset 0 0 0 6px var(--line)}
+.lhero::before,.slide::before,.simhost::before,.pm-card::before,.in-q::before,.in-g::before{content:"";position:absolute;inset:6px;pointer-events:none;z-index:2;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2248%22%20height%3D%2248%22%20viewBox%3D%220%200%2048%2048%22%3E%3Cg%20transform%3D%22translate%280%200%29%20scale%281%201%29%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23d9a441%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M3%2040V12Q3%203%2012%203h28%22%2F%3E%3Cpath%20d%3D%22M9%2040V17Q9%209%2017%209h23%22%20stroke-opacity%3D%22.55%22%2F%3E%3Cpath%20d%3D%22M17%2012l5%205-5%205-5-5z%22%20fill%3D%22currentColor%22%20fill-opacity%3D%22.0%22%2F%3E%3Cpath%20d%3D%22M17%2013.5l3.5%203.5-3.5%203.5-3.5-3.5z%22%2F%3E%3Cpath%20d%3D%22M40%203q6%200%206%206M3%2040q0%206%206%206%22%20stroke-opacity%3D%22.7%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E") top left/42px no-repeat,url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2248%22%20height%3D%2248%22%20viewBox%3D%220%200%2048%2048%22%3E%3Cg%20transform%3D%22translate%2848%200%29%20scale%28-1%201%29%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23d9a441%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M3%2040V12Q3%203%2012%203h28%22%2F%3E%3Cpath%20d%3D%22M9%2040V17Q9%209%2017%209h23%22%20stroke-opacity%3D%22.55%22%2F%3E%3Cpath%20d%3D%22M17%2012l5%205-5%205-5-5z%22%20fill%3D%22currentColor%22%20fill-opacity%3D%22.0%22%2F%3E%3Cpath%20d%3D%22M17%2013.5l3.5%203.5-3.5%203.5-3.5-3.5z%22%2F%3E%3Cpath%20d%3D%22M40%203q6%200%206%206M3%2040q0%206%206%206%22%20stroke-opacity%3D%22.7%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E") top right/42px no-repeat,url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2248%22%20height%3D%2248%22%20viewBox%3D%220%200%2048%2048%22%3E%3Cg%20transform%3D%22translate%280%2048%29%20scale%281%20-1%29%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23d9a441%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M3%2040V12Q3%203%2012%203h28%22%2F%3E%3Cpath%20d%3D%22M9%2040V17Q9%209%2017%209h23%22%20stroke-opacity%3D%22.55%22%2F%3E%3Cpath%20d%3D%22M17%2012l5%205-5%205-5-5z%22%20fill%3D%22currentColor%22%20fill-opacity%3D%22.0%22%2F%3E%3Cpath%20d%3D%22M17%2013.5l3.5%203.5-3.5%203.5-3.5-3.5z%22%2F%3E%3Cpath%20d%3D%22M40%203q6%200%206%206M3%2040q0%206%206%206%22%20stroke-opacity%3D%22.7%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E") bottom left/42px no-repeat,url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2248%22%20height%3D%2248%22%20viewBox%3D%220%200%2048%2048%22%3E%3Cg%20transform%3D%22translate%2848%2048%29%20scale%28-1%20-1%29%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23d9a441%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M3%2040V12Q3%203%2012%203h28%22%2F%3E%3Cpath%20d%3D%22M9%2040V17Q9%209%2017%209h23%22%20stroke-opacity%3D%22.55%22%2F%3E%3Cpath%20d%3D%22M17%2012l5%205-5%205-5-5z%22%20fill%3D%22currentColor%22%20fill-opacity%3D%22.0%22%2F%3E%3Cpath%20d%3D%22M17%2013.5l3.5%203.5-3.5%203.5-3.5-3.5z%22%2F%3E%3Cpath%20d%3D%22M40%203q6%200%206%206M3%2040q0%206%206%206%22%20stroke-opacity%3D%22.7%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E") bottom right/42px no-repeat}
+:root[data-theme=light] .lhero::before,:root[data-theme=light] .slide::before,:root[data-theme=light] .simhost::before,:root[data-theme=light] .pm-card::before,:root[data-theme=light] .in-q::before,:root[data-theme=light] .in-g::before{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2248%22%20height%3D%2248%22%20viewBox%3D%220%200%2048%2048%22%3E%3Cg%20transform%3D%22translate%280%200%29%20scale%281%201%29%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23b8862b%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M3%2040V12Q3%203%2012%203h28%22%2F%3E%3Cpath%20d%3D%22M9%2040V17Q9%209%2017%209h23%22%20stroke-opacity%3D%22.55%22%2F%3E%3Cpath%20d%3D%22M17%2012l5%205-5%205-5-5z%22%20fill%3D%22currentColor%22%20fill-opacity%3D%22.0%22%2F%3E%3Cpath%20d%3D%22M17%2013.5l3.5%203.5-3.5%203.5-3.5-3.5z%22%2F%3E%3Cpath%20d%3D%22M40%203q6%200%206%206M3%2040q0%206%206%206%22%20stroke-opacity%3D%22.7%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E") top left/42px no-repeat,url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2248%22%20height%3D%2248%22%20viewBox%3D%220%200%2048%2048%22%3E%3Cg%20transform%3D%22translate%2848%200%29%20scale%28-1%201%29%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23b8862b%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M3%2040V12Q3%203%2012%203h28%22%2F%3E%3Cpath%20d%3D%22M9%2040V17Q9%209%2017%209h23%22%20stroke-opacity%3D%22.55%22%2F%3E%3Cpath%20d%3D%22M17%2012l5%205-5%205-5-5z%22%20fill%3D%22currentColor%22%20fill-opacity%3D%22.0%22%2F%3E%3Cpath%20d%3D%22M17%2013.5l3.5%203.5-3.5%203.5-3.5-3.5z%22%2F%3E%3Cpath%20d%3D%22M40%203q6%200%206%206M3%2040q0%206%206%206%22%20stroke-opacity%3D%22.7%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E") top right/42px no-repeat,url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2248%22%20height%3D%2248%22%20viewBox%3D%220%200%2048%2048%22%3E%3Cg%20transform%3D%22translate%280%2048%29%20scale%281%20-1%29%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23b8862b%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M3%2040V12Q3%203%2012%203h28%22%2F%3E%3Cpath%20d%3D%22M9%2040V17Q9%209%2017%209h23%22%20stroke-opacity%3D%22.55%22%2F%3E%3Cpath%20d%3D%22M17%2012l5%205-5%205-5-5z%22%20fill%3D%22currentColor%22%20fill-opacity%3D%22.0%22%2F%3E%3Cpath%20d%3D%22M17%2013.5l3.5%203.5-3.5%203.5-3.5-3.5z%22%2F%3E%3Cpath%20d%3D%22M40%203q6%200%206%206M3%2040q0%206%206%206%22%20stroke-opacity%3D%22.7%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E") bottom left/42px no-repeat,url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2248%22%20height%3D%2248%22%20viewBox%3D%220%200%2048%2048%22%3E%3Cg%20transform%3D%22translate%2848%2048%29%20scale%28-1%20-1%29%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23b8862b%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M3%2040V12Q3%203%2012%203h28%22%2F%3E%3Cpath%20d%3D%22M9%2040V17Q9%209%2017%209h23%22%20stroke-opacity%3D%22.55%22%2F%3E%3Cpath%20d%3D%22M17%2012l5%205-5%205-5-5z%22%20fill%3D%22currentColor%22%20fill-opacity%3D%22.0%22%2F%3E%3Cpath%20d%3D%22M17%2013.5l3.5%203.5-3.5%203.5-3.5-3.5z%22%2F%3E%3Cpath%20d%3D%22M40%203q6%200%206%206M3%2040q0%206%206%206%22%20stroke-opacity%3D%22.7%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E") bottom right/42px no-repeat}
+.lhero{border-radius:26px;background:linear-gradient(135deg,color-mix(in srgb,var(--panel) 92%,#0099b5),var(--bg2))}
+.lhero h1{font-family:var(--f-h);font-weight:900;letter-spacing:-.01em}
+.lhero h1 em{font-family:var(--f-b);font-style:normal}
+.eyebrow{color:var(--gold)}
+.simhost{background:var(--panel)}
+.sim-stage{background:radial-gradient(120% 90% at 50% 0%,color-mix(in srgb,var(--panel2) 70%,transparent),transparent),var(--bg2)}
+.sim-side{border-left:1px solid var(--line2)}
+.slide{background:linear-gradient(180deg,var(--panel),color-mix(in srgb,var(--panel) 85%,var(--bg2)))}
+.slide h2{font-family:var(--f-h);font-weight:800;color:var(--text)}
+.slide .tag{border-color:var(--gold);color:var(--gold)}
+.in-q h2{font-family:var(--f-h);font-weight:800}
+.in-q{background:linear-gradient(160deg,color-mix(in srgb,#0099b5 18%,var(--panel)),var(--panel))}
+
+/* bob sarlavhasi: 8 qirrali yulduz + oltin chiziq */
+.lch-h{position:relative;padding-bottom:.55rem}
+.lch-h::after{content:"";position:absolute;left:3.4rem;right:0;bottom:0;height:2px;background:linear-gradient(90deg,var(--c),color-mix(in srgb,var(--gold) 60%,transparent) 40%,transparent)}
+.lch-n{clip-path:polygon(50% 0,63% 16%,85% 15%,84% 37%,100% 50%,84% 63%,85% 85%,63% 84%,50% 100%,37% 84%,15% 85%,16% 63%,0 50%,16% 37%,15% 15%,37% 16%);border-radius:0;min-width:3rem;height:3rem;display:grid;place-items:center;padding:0;font:900 1.05rem/1 var(--f-h);color:#06182c;background:var(--c)}
+.lch-h h2{font:800 1.55rem/1.2 var(--f-h)}
+.lch-ic{display:none}
+
+/* mavzu kartalari: ravoq (peshtoq) shakli */
+.lt{border-radius:2.2rem 2.2rem 14px 14px;border:1px solid var(--line2);background:linear-gradient(180deg,color-mix(in srgb,var(--c) 10%,var(--panel)),var(--panel) 55%);padding-top:1.25rem;box-shadow:inset 0 0 0 4px var(--panel),inset 0 0 0 5px color-mix(in srgb,var(--c) 35%,transparent)}
+.lt::before{content:"";position:absolute;left:50%;top:5px;width:22px;height:22px;transform:translateX(-50%);background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Cg%20fill%3D%22%23d9a441%22%3E%3Cpath%20d%3D%22M20%202%2025%2015%2038%2020%2025%2025%2020%2038%2015%2025%202%2020%2015%2015Z%22%2F%3E%3Cpath%20d%3D%22M20%207%2029%2011%2033%2020%2029%2029%2020%2033%2011%2029%207%2020%2011%2011Z%22%20fill-opacity%3D%22.5%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") center/contain no-repeat;opacity:.9}
+:root[data-theme=light] .lt::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Cg%20fill%3D%22%23b8862b%22%3E%3Cpath%20d%3D%22M20%202%2025%2015%2038%2020%2025%2025%2020%2038%2015%2025%202%2020%2015%2015Z%22%2F%3E%3Cpath%20d%3D%22M20%207%2029%2011%2033%2020%2029%2029%2020%2033%2011%2029%207%2020%2011%2011Z%22%20fill-opacity%3D%22.5%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E")}
+.lt-n{font-family:var(--f-h);font-weight:900;color:var(--c)}
+.lt b{font-family:var(--f-b)}
+.lt:not(.soon):hover{transform:translateY(-3px);box-shadow:inset 0 0 0 4px var(--panel),inset 0 0 0 5px var(--c),0 14px 30px -14px var(--c)}
+.lt b{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.lt.soon b{-webkit-line-clamp:3}
+.lt.soon{opacity:.6}
+
+/* tugmalar va dok */
+.pbtn{font-family:var(--f-b);font-weight:800}
+.pbtn:not(.ghost):not(.gold):not(.violet){background:linear-gradient(180deg,#e7b75a,#c98f2c);color:#1a1206;border-color:#b07a1f}
+.pdock{border:1px solid var(--line2);box-shadow:var(--sh),inset 0 0 0 3px var(--panel),inset 0 0 0 4px var(--line)}
+.tabs button.on,.chips button.on{background:var(--gold);color:#1a1206;border-color:var(--gold)}
+.simtask{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 9%,transparent)}
+.kon{background:repeating-linear-gradient(transparent 0 1.62em,color-mix(in srgb,var(--gold) 14%,transparent) 1.62em calc(1.62em + 1px)),color-mix(in srgb,var(--gold) 5%,var(--panel))}
+.nb-card{border-left-color:var(--gold)}
+
+/* interaktiv vidjetlar */
+.tx .tl-card{background:var(--panel2);border:1px solid var(--line2);border-radius:16px;padding:1rem 1.1rem;display:grid;gap:.45rem;box-shadow:inset 0 0 0 3px var(--panel2),inset 0 0 0 4px var(--line)}
+.tx .tl-card h3{font:800 1.25rem/1.3 var(--f-h);color:var(--text)}.tx .tl-card p{margin:0;line-height:1.55;color:var(--text)}
+.tx .tl-d{font:800 .95rem var(--f-m);color:var(--tq);letter-spacing:.04em}
 .tx .tl-nav{display:flex;align-items:center;justify-content:space-between;gap:.5rem}.tx .tl-nav span{font:700 .95rem var(--f-m);color:var(--muted)}
 .tx .tl-opts{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}.tx .tl-opts .pbtn{white-space:normal;min-height:3.2rem;font-size:.95rem}
 .tx .pbtn.good{background:#16a34a;border-color:#16a34a;color:#fff}.tx .pbtn.bad{background:#e11d48;border-color:#e11d48;color:#fff}.tx .pbtn.dim{opacity:.45}
-.tx .fl-b{width:100%;justify-content:flex-start;min-height:2.6rem;font-size:.95rem}.tx .fl-b.on{background:var(--cyan);color:#1a120c;border-color:var(--cyan)}
+.tx .fl-b{width:100%;justify-content:flex-start;min-height:2.6rem;font-size:.95rem}.tx .fl-b.on{background:var(--gold);color:#1a120c;border-color:var(--gold)}
 .tx .fl-list{display:grid;gap:.35rem}
 .tx .dot{display:inline-block;width:.8rem;height:.8rem;border-radius:50%;margin-right:.45rem;vertical-align:-1px}
 .tx svg [data-ev]:hover circle,.tx svg [data-n]:hover rect{filter:brightness(1.15)}
 @keyframes txpop{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:none}}
 .tx svg circle{transform-box:fill-box;transform-origin:center}
-/* kutubxona: uzun mavzu nomlari kartaga sig‘ishi uchun */
-.lt b{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
-.lt.soon b{-webkit-line-clamp:3}
+
+/* Playfair raqamlari — oddiy (lining) */
+body,h1,h2,h3,b,.lt-n,.lch-n{font-variant-numeric:lining-nums}
+.lt.soon{padding-bottom:1.7rem}
+.chips button,.tabs button,.csw-b,.pbtn,.pdock *,.lt-n,.tl-d,.eyebrow,small{font-variant-numeric:lining-nums}

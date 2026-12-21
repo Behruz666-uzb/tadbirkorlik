@@ -17,7 +17,7 @@ function bindC(host,name,fn){$$("[data-"+name+"]",host).forEach(function(b){b.on
 function txt(x,y,t,o){o=o||{};return '<text x="'+x+'" y="'+y+'"'+(o.a?' text-anchor="'+o.a+'"':'')+' fill="'+(o.c||css("--text"))+'" style="font:'+(o.w||700)+' '+(o.s||22)+'px '+(o.f||"var(--f-b)")+'"'+(o.attr||"")+'>'+t+'</text>'}
 /* matnni qatorlarga bo‘lish (SVG uchun) */
 function wrap(s,n){var w=String(s).split(" "),L=[],c="";w.forEach(function(x){if((c+" "+x).trim().length>n&&c){L.push(c);c=x}else c=(c+" "+x).trim()});if(c)L.push(c);return L}
-var GOLD="#f0a64a",TER="#e8794a",SKY="#38bdf8",GRN="#4ade80",VIO="#a78bfa",RED="#fb7185";
+var GOLD="#d9a441",TER="#38c3d3",SKY="#38bdf8",GRN="#4ade80",VIO="#a78bfa",RED="#fb7185";
 
 /* =========================================================
    1. XRONOLOGIYA
@@ -177,10 +177,14 @@ S.ballot=function(host,cfg){
    Kutubxona sahifasi uchun bezak (tarix.html)
    ========================================================= */
 if(window.PH_SUBJ&&PH_SUBJ.id==="tarix")PH_SUBJ.hero=function(){
- var st="";for(var j=0;j<3;j++)for(var i=0;i<3+j;i++){var cx=118-i*15,cy=12+j*13,p="";for(var k=0;k<10;k++){var a=-Math.PI/2+k*Math.PI/5,r=k%2?2.6:6;p+=(k?"L":"M")+(cx+r*Math.cos(a)).toFixed(1)+" "+(cy+r*Math.sin(a)).toFixed(1)}st+='<path d="'+p+'Z" fill="#fff"/>'}
- return '<svg class="hero-art" viewBox="0 0 520 300" aria-hidden="true">'+
- '<g transform="translate(40 30) rotate(-4 160 90)"><path d="M0 0h320v150H0z" fill="#0099b5"/><path d="M0 52h320v4H0zM0 100h320v4H0z" fill="#ce1126"/><path d="M0 56h320v44H0z" fill="#fff"/><path d="M0 104h320v46H0z" fill="#1eb53a"/>'+
- '<circle cx="30" cy="26" r="16" fill="#fff"/><circle cx="36" cy="26" r="14" fill="#0099b5"/>'+st+'</g>'+
- '<g transform="translate(0 0)"><path d="M40 240H480" stroke="'+GOLD+'" stroke-width="6" stroke-linecap="round"/>'+
- [[70,"1990"],[160,"1991"],[250,"1992"],[340,"2016"],[430,"2023"]].map(function(p,i){return '<circle cx="'+p[0]+'" cy="240" r="'+(i===1?13:9)+'" fill="'+(i===1?TER:"#1a120c")+'" stroke="'+GOLD+'" stroke-width="4"/><text x="'+p[0]+'" y="'+(i%2?272:222)+'" text-anchor="middle" fill="currentColor" style="font:800 17px var(--f-m)" opacity=".8">'+p[1]+'</text>'}).join("")+'</g></svg>'};
+ var G="#d9a441",st="";for(var j=0;j<3;j++)for(var i=0;i<3+j;i++){var cx=96-i*13,cy=12+j*11,p="";for(var k=0;k<10;k++){var a=-Math.PI/2+k*Math.PI/5,r=k%2?2.1:5;p+=(k?"L":"M")+(cx+r*Math.cos(a)).toFixed(1)+" "+(cy+r*Math.sin(a)).toFixed(1)}st+='<path d="'+p+'Z" fill="#fff"/>'}
+ var rays="";for(var k=0;k<24;k++){var a=Math.PI+k*Math.PI/23,x=260+Math.cos(a)*175,y=176+Math.sin(a)*175;rays+='<path d="M260 176L'+x.toFixed(0)+' '+y.toFixed(0)+'" stroke="'+G+'" stroke-opacity="'+(k%2?.18:.32)+'" stroke-width="'+(k%2?2:4)+'"/>'}
+ var tile="";for(var y=0;y<3;y++)for(var x=0;x<16;x++){var cx=36+x*30,cy=214+y*30;tile+='<path d="M'+cx+' '+(cy-11)+'L'+(cx+11)+' '+cy+'L'+cx+' '+(cy+11)+'L'+(cx-11)+' '+cy+'Z" fill="none" stroke="'+G+'" stroke-opacity=".35"/><rect x="'+(cx-7.5)+'" y="'+(cy-7.5)+'" width="15" height="15" fill="none" stroke="'+G+'" stroke-opacity=".35" transform="rotate(45 '+cx+' '+cy+') rotate(45 '+cx+' '+cy+')"/>'}
+ var arch='M120 290V150Q120 70 200 44Q240 30 260 6Q280 30 320 44Q400 70 400 150V290';
+ return '<svg class="hero-art" viewBox="0 0 520 300" aria-hidden="true"><defs><clipPath id="tha"><path d="'+arch+'Z"/></clipPath><radialGradient id="thr"><stop offset="0" stop-color="#f3c96b" stop-opacity=".55"/><stop offset="1" stop-color="#f3c96b" stop-opacity="0"/></radialGradient><linearGradient id="thg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0e4c7a"/><stop offset="1" stop-color="#0a2140"/></linearGradient></defs>'+
+ '<g clip-path="url(#tha)"><rect x="100" y="0" width="320" height="300" fill="url(#thg)"/>'+rays+'<circle cx="260" cy="176" r="70" fill="url(#thr)"/></g>'+
+ '<path d="'+arch+'" fill="none" stroke="'+G+'" stroke-width="5"/><path d="M134 290V152Q134 82 206 58Q244 45 260 24Q276 45 314 58Q386 82 386 152V290" fill="none" stroke="'+G+'" stroke-opacity=".5" stroke-width="2"/>'+
+ '<path d="M40 290V120h56v170M424 290V120h56v170" fill="none" stroke="'+G+'" stroke-opacity=".55" stroke-width="3"/><path d="M34 120h68M418 120h68" stroke="'+G+'" stroke-width="4"/><circle cx="68" cy="104" r="10" fill="none" stroke="'+G+'" stroke-width="3"/><circle cx="452" cy="104" r="10" fill="none" stroke="'+G+'" stroke-width="3"/>'+
+ '<g transform="translate(196 92)"><path d="M0 0v120" stroke="'+G+'" stroke-width="4"/><g transform="translate(2 2)"><path d="M0 0h126c-8 14 8 30 0 44 8 14-8 30 0 44H0z" fill="#0099b5"/><path d="M0 29h126v3H0zM0 57h126v3H0z" fill="#ce1126"/><path d="M0 32h126v25H0z" fill="#fff"/><path d="M0 60h126c-6 9 6 19 0 28H0z" fill="#1eb53a"/><circle cx="20" cy="14" r="9" fill="#fff"/><circle cx="24" cy="14" r="7.8" fill="#0099b5"/>'+st+'</g></g>'+
+ '<text x="260" y="262" text-anchor="middle" fill="'+G+'" style="font:900 40px var(--f-h);letter-spacing:.06em">1991</text><text x="260" y="286" text-anchor="middle" fill="#f5eedc" opacity=".8" style="font:700 13px var(--f-m);letter-spacing:.35em">MUSTAQILLIK</text></svg>'};
 })();
