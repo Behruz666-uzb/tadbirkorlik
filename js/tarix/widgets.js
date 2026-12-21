@@ -219,7 +219,20 @@ S.bars=function(host,cfg){
    Kutubxona sahifasi uchun bezak (tarix.html)
    ========================================================= */
 if(window.PH_SUBJ&&PH_SUBJ.id==="tarix")PH_SUBJ.hero=function(){
- return document.documentElement.getAttribute("data-course")==="t7"?heroT7():heroT11()};
+ var dc=document.documentElement.getAttribute("data-course");return dc==="t7"?heroT7():dc==="t6"?heroT6():heroT11()};
+/* 6-sinf: piramidalar va Sfinks, yunon ibodatxonasi, Quyosh diski — «Qadimgi dunyo» */
+function heroT6(){var G="#e8b54a",L="#3b6fd6",i;
+ var stars="";for(i=0;i<30;i++){stars+='<circle cx="'+((i*149)%500+10)+'" cy="'+((i*53)%110+8)+'" r="'+(i%4?1:1.7)+'" fill="#f4ead2" opacity="'+(i%3?.35:.75)+'"/>'}
+ var cols="";for(i=0;i<6;i++){var x=330+i*28;cols+='<rect x="'+x+'" y="150" width="14" height="86" fill="#e9dcc0"/><path d="M'+(x+3)+' 152v82M'+(x+7)+' 152v82M'+(x+11)+' 152v82" stroke="#b8a77f" stroke-width="1"/>'}
+ return '<svg class="hero-art" viewBox="0 0 520 300" aria-hidden="true"><defs><linearGradient id="h6s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1736"/><stop offset=".65" stop-color="#2c2a4a"/><stop offset="1" stop-color="#c98a45"/></linearGradient><radialGradient id="h6sun"><stop offset="0" stop-color="#ffd98a" stop-opacity=".95"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient><clipPath id="h6c"><rect x="8" y="4" width="504" height="292" rx="26"/></clipPath></defs>'+
+ '<g clip-path="url(#h6c)"><rect width="520" height="300" fill="url(#h6s)"/>'+stars+'<circle cx="250" cy="96" r="60" fill="url(#h6sun)"/><circle cx="250" cy="96" r="22" fill="#ffd98a" class="h6-sun"/>'+
+ /* piramidalar */'<path d="M40 250L120 120 200 250z" fill="#d9a35a"/><path d="M120 120L200 250H150z" fill="#b07a3a"/><path d="M170 250L222 168 274 250z" fill="#cf9a52"/><path d="M222 168L274 250H246z" fill="#a8713a"/>'+
+ /* sfinks */'<path d="M70 250v-22h40l8-14q10-6 16 2v34z" fill="#8a5a2e"/><path d="M118 214q2-12 10-12t10 12" fill="#8a5a2e"/>'+
+ /* yunon ibodatxonasi */'<g><path d="M318 150l88-34 88 34z" fill="#e9dcc0" stroke="'+G+'" stroke-width="2"/><rect x="318" y="142" width="176" height="10" fill="#d8c9a6"/>'+cols+'<rect x="314" y="236" width="184" height="8" fill="#d8c9a6"/><rect x="306" y="244" width="200" height="8" fill="#c9b893"/></g>'+
+ /* qum */'<path d="M0 252q130-14 260-2t260-4v54H0z" fill="#b97d3e"/><path d="M0 270q160-12 300 0t220-6v36H0z" fill="#8f5a2a"/>'+
+ '<text x="260" y="40" text-anchor="middle" fill="'+G+'" style="font:900 26px var(--f-h);letter-spacing:.12em">QADIMGI DUNYO</text>'+
+ '<text x="260" y="287" text-anchor="middle" fill="#f4ead2" opacity=".9" style="font:700 11px var(--f-m);letter-spacing:.3em">MISR · BOBIL · YUNON · RIM</text></g>'+
+ '<rect x="8" y="4" width="504" height="292" rx="26" fill="none" stroke="'+G+'" stroke-width="3" opacity=".75"/><rect x="16" y="12" width="488" height="276" rx="20" fill="none" stroke="'+L+'" stroke-width="1.5" opacity=".6"/></svg>'}
 /* 7-sinf: Somoniylar maqbarasi, Ipak yo‘li karvoni, cho‘l va yulduzli osmon */
 function heroT7(){var G="#e0a35a",T="#3fb6a8",R="#c75b39",i,k;
  var stars="";for(i=0;i<34;i++){var x=(i*137.5)%500+10,y=(i*61.3)%120+8;stars+='<circle cx="'+x.toFixed(0)+'" cy="'+y.toFixed(0)+'" r="'+(i%5?1:1.8)+'" fill="#f6ead6" opacity="'+(i%3?.35:.7)+'"/>'}

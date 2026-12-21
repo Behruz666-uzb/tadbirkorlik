@@ -4,6 +4,23 @@
    ========================================================= */
 window.PH=window.PH||{topics:{uz:{},ru:{}},videos:{},user:null,SIMS:{},GAMES:{},FILMS:{}};
 window.PH_COURSES={
+ "t6":{id:"t6",grade:6,dir:"js/t6",
+  label:{uz:"6-sinf",ru:"6 класс"},
+  book:{uz:"Qadimgi dunyo tarixi",ru:"История древнего мира"},
+  sub:{uz:"Eng qadimgi davrdan milodiy V asrgacha",ru:"С древнейших времён до V века н. э."},
+  authors:{uz:"A. Sagdullayev, V. Kostetskiy",ru:"А. Сагдуллаев, В. Костецкий"},
+  year:2022,
+  ready:[1,2,3,4,5,6,7,8,9,10,11,12],
+  kinds:"nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn",
+  les:["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19–20", "21", "22", "23–24", "25", "26", "27–28", "29", "30", "31", "32", "33–34", "35–36", "37", "38–39", "40", "41", "42", "43", "44", "45", "46", "47", "48", "49–50"],
+  titles:{uz:["Qadimgi tarix ildizlari", "Eng qadimgi odamlarning rivojlanish bosqichlari", "Urug‘chilik jamiyati", "Eneolit va bronza davri", "O‘rta Osiyo temir asriga o‘tish davrida", "Nil vodiysi va uning aholisi", "Qadimgi Misr va qo‘shni davlatlar", "Qadimgi Misrda din", "Piramidalar va daxmalar", "Qadimgi Misr madaniyati", "Mesopotamiya sivilizatsiyalari", "Bobil podsholigi", "Old Osiyo davlatlari", "Ahamoniylar davlati", "Qadimgi Hindistondagi ilk sivilizatsiya", "Qadimgi Hindiston madaniyati", "Qadimgi Xitoy sivilizatsiyalari", "Miloddan avvalgi III asrda Xitoy", "O‘zbekiston hududidagi qadimiy davlatlar", "Zardushtiylik va «Avesto»", "Antik tarixning boshlanishi", "Qadimgi Yunonistonning yuksalishi", "Yunon koloniyalari", "Afinada demokratiya", "Yunon-fors urushlari. Makedoniyaning Yunonistonni bosib olishi", "Yunon fuqarolari tarbiyasi", "Qadimgi Yunoniston madaniyati", "Qadimgi Yunoniston olimlari va mutafakkirlari", "Qadimgi Yunoniston afsonalari", "Ahamoniylarning O‘rta Osiyoga bosqinchilik yurishlari", "O‘rta Osiyo aholisining yunon-makedon istilochilariga qarshi kurashi", "Salavkiylar davlati va Yunon-Baqtriya podsholigi", "Qadimgi Xorazm", "Qadimgi Qang‘ va Davan davlatlari", "Kushon davlati", "Buyuk ipak yo‘li", "Qadimgi Italiya va uning aholisi", "Rim respublikasi", "Rim respublikasida hayot", "Qullar va gladiatorlar", "Rim respublikasining qulashi", "G‘arbiy Rim imperiyasining tanazzuli va halokati", "Qadimgi Rim madaniyati"]},
+  ch:[
+   {n:"I",from:1,to:5,c:"#d9a066",ic:"flame",uz:"Eng qadimgi tuzumdan sivilizatsiya sari"},
+   {n:"II",from:6,to:20,c:"#e8b54a",ic:"landmark",uz:"Qadimgi Sharq va O‘rta Osiyo"},
+   {n:"III",from:21,to:29,c:"#5b9bd5",ic:"scroll",uz:"Qadimgi Yunoniston"},
+   {n:"IV",from:30,to:36,c:"#3fb6a8",ic:"flag",uz:"Mil. avv. VI – mil. III asrlarda O‘rta Osiyo"},
+   {n:"V",from:37,to:43,c:"#c8553d",ic:"globe",uz:"Qadimgi Rim"}
+  ]},
  "t7":{id:"t7",grade:7,dir:"js/t7",
   label:{uz:"7-sinf",ru:"7 класс"},
   book:{uz:"O‘zbekiston tarixi",ru:"История Узбекистана"},
@@ -38,8 +55,9 @@ window.PH_COURSES={
    {n:"VI",from:21,to:22,c:"#d64550",ic:"flag",uz:"Xalqaro va mintaqaviy tashkilotlar bilan hamkorlik"}
   ]}
 };
-window.PH_ORDER=["t7","t11"];
+window.PH_ORDER=["t6","t7","t11"];
 
 /* darslik sahifalari (avtomatik) */
+PH_COURSES.t6.pg=[7,11,17,21,26,28,32,34,36,40,43,48,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null];
 PH_COURSES.t7.pg=[3,8,10,15,18,24,32,39,48,54,62,72,80,86,93,100,108,118,125,130,136,140,147,151,161,167,172,176,180,186];
 PH_COURSES.t11.pg=[7,13,18,26,30,36,45,54,61,66,71,74,82,86,92,96,102,105,110,114,119,123];

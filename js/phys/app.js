@@ -90,7 +90,7 @@ function markSeen(n){var s=seenList();if(s.indexOf(n)<0){s.push(n);U.store("ph-s
 
 /* ---------- tepa panel ---------- */
 function topbar(t,secs,cur){var el=$("#ptop");
- if(!t){el.className="ptop lib-top";el.innerHTML='<div class="pt-brand">'+ic(SJ.ic)+'<b>'+tr(SJ.name)+'</b><span>'+tr("Interaktiv darslik")+'</span></div>';dock(null);return}
+ if(!t){el.className="ptop lib-top";el.innerHTML='<div class="pt-brand">'+ic(SJ.ic)+'<b>'+(COURSE&&COURSE.book?esc(L(COURSE.book)):tr(SJ.name))+'</b><span>'+tr("Interaktiv darslik")+'</span></div>';dock(null);return}
  var ch=chOf(t.n),k=kindOf(t.n);
  el.className="ptop";el.style.setProperty("--c",ch.c);
  el.innerHTML='<button class="pbtn ghost icon" id="toLib" aria-label="'+tr("Kutubxona")+'">'+ic("back")+'</button><div class="pt-t"><small>'+ic(KIND[k].ic)+tr("Mavzu")+' '+dn(t.n)+' · '+tr(KIND[k].t)+'</small><b>'+esc(t.title)+'</b></div>';
