@@ -35,7 +35,7 @@ var ECON=["8","9","11"];
 function subjGate(me,econ){TB.gate("none");var g=$("gSubject");g.hidden=false;
  Array.prototype.forEach.call(g.querySelectorAll("[data-subj]"),function(b){b.onclick=function(){var s=b.getAttribute("data-subj");ss("tb-subj",s);if(s==="fizika"){location.href="fizika.html";return}g.hidden=true;enter(me)}})}
 function enter(me){var all=me.grades||[],G=window.TBGrade,admin=me.role==="admin",
-  gs=all.filter(function(g){return ECON.indexOf(g)>=0}),phys=admin||all.indexOf("f10")>=0||all.indexOf("f8")>=0;
+  gs=all.filter(function(g){return ECON.indexOf(g)>=0}),phys=admin||all.indexOf("f10")>=0||all.indexOf("f8")>=0||all.indexOf("f9")>=0;
  if(!admin&&!all.length){TB.gate("gDenied",me.email);return}
  /* fan tanlash: faqat fizika berilgan bo‘lsa — darhol fizikaga; ikkalasi bo‘lsa — tanlash oynasi */
  if(!admin&&!gs.length&&phys){location.replace("fizika.html");return}

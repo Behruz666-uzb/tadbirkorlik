@@ -1,0 +1,32 @@
+/* Fizika 9 · 14-mavzu: Masalalar yechish (I bob yakuni) (darslik, 40–49-betlar) · ikki tilli */
+(function(){
+PH.add({bi:1,n:14,page:40,title:L("Masalalar yechish","Решение задач"),video:L("https://youtu.be/WCEhKCvWeIY","https://youtu.be/M6LZas6_ptQ"),
+hook:{q:L("Sinf xonasidagi (6×8×3 m) havoning massasi qancha? Taxmin qiling: 2 kg? 20 kg? 200 kg?","Какова масса воздуха в классе (6×8×3 м)? Угадайте: 2 кг? 20 кг? 200 кг?"),
+ a:L("m = pVM/(RT) = 10⁵·144·0,029/(8,31·293) ≈ <b>170 kg</b>! Havo «yengil» tuyuladi, lekin sinfdagi havo ikki kishining vaznicha keladi.","m = pVM/(RT) = 10⁵·144·0,029/(8,31·293) ≈ <b>170 кг</b>! Воздух кажется «лёгким», но в классе его масса — как у двух человек.")},
+goals:[L("I bob formulalarini takrorlash","Повторить формулы I главы"),L("Holat tenglamasi va izojarayon qonunlariga oid masalalar yechish","Решать задачи на уравнение состояния и законы изопроцессов"),L("Grafik masalalarni tahlil qilish","Анализировать графические задачи")],
+theory:[
+ {k:"cases",tag:L("Eslatma","Памятка"),h:L("I bob formulalari","Формулы I главы"),items:[[L("Modda miqdori","Количество вещества"),"ν = m/M = N/N_A",""],[L("MKN asosiy tenglamasi","Основное уравнение МКТ"),"p = ⅓nm₀ῡ² = ⅔nĒ = nkT",""],[L("Energiya va tezlik","Энергия и скорость"),"Ē = (3/2)kT;  ῡ = √(3RT/M)",""],[L("Holat tenglamasi","Уравнение состояния"),"pV = (m/M)RT;  pV/T = const",""],[L("Izojarayonlar","Изопроцессы"),"pV = const;  V/T = const;  p/T = const",""]]},
+ {k:"list",tag:L("Takrorlash","Повторение"),h:L("I bob asosiy g‘oyalari","Главные идеи I главы"),items:[L("Moddalar to‘xtovsiz, tartibsiz harakatlanuvchi va o‘zaro ta’sirlashuvchi zarralardan tuzilgan.","Вещества состоят из непрерывно и беспорядочно движущихся и взаимодействующих частиц."),L("Gaz bosimi — molekulalar zarbalari natijasi; temperatura — o‘rtacha kinetik energiya o‘lchovi.","Давление газа — результат ударов молекул; температура — мера средней кинетической энергии."),L("Ideal gaz holati p, V, T bilan aniqlanadi va pV = νRT tenglamaga bo‘ysunadi.","Состояние идеального газа определяется p, V, T и подчиняется уравнению pV = νRT.")]},
+ {k:"reveal",tag:L("Namunalar","Образцы"),items:[[L("Ballonda 27 °C da 2 kg kislorod, bosim 1,2 MPa. Ballon hajmi?","В баллоне при 27 °C — 2 кг кислорода под давлением 1,2 МПа. Объём баллона?"),L("V = mRT/(Mp) = 2·8,31·300/(0,032·1,2·10⁶) ≈ <b>0,13 m³</b>.","V = mRT/(Mp) = 2·8,31·300/(0,032·1,2·10⁶) ≈ <b>0,13 м³</b>.")],[L("Gaz holati 1→2 izotermik (V ikki marta kamaydi), so‘ng 2→3 izobarik (T ikki marta ortdi). p₃/p₁ va V₃/V₁?","Газ: 1→2 изотермически (V уменьшился вдвое), затем 2→3 изобарно (T выросла вдвое). p₃/p₁ и V₃/V₁?"),L("p₂ = 2p₁; p₃ = p₂ = <b>2p₁</b>. V₂ = V₁/2; V₃ = 2V₂ = <b>V₁</b>.","p₂ = 2p₁; p₃ = p₂ = <b>2p₁</b>. V₂ = V₁/2; V₃ = 2V₂ = <b>V₁</b>.")]]}
+],
+sims:[{type:"iso",title:L("Grafiklarni tahlil qiling","Анализируйте графики"),task:L("Har bir jarayon uchun grafikni chizing va qonunni yozing.","Для каждого процесса постройте график и запишите закон."),proc:0}],
+problems:[
+ {tag:L("1-masala","Задача 1"),text:L("Ballonda {t} °C da {m} kg kislorod bor, bosim {p} MPa. Ballon hajmini toping (M = 32 g/mol).","В баллоне при {t} °C находится {m} кг кислорода под давлением {p} МПа. Найдите объём баллона (M = 32 г/моль)."),
+  v:{t:27,m:2,p:1.2},rnd:{t:[0,40,1],m:[1,6,1],p:[.6,3,.2]},calc:function(v){v.T=v.t+273;v.V=+(v.m*8.31*v.T/(.032*v.p*1e6)).toFixed(3)},given:[["T","{T} K",""],["m","{m} kg",""],["p","{p}·10⁶ Pa",""],["M","0,032 kg/mol",""]],find:"V",steps:["pV = (m/M)RT","V = mRT/(Mp) = {m}·8,31·{T}/(0,032·{p}·10⁶)","V ≈ {V} m³"],answer:"V ≈ {V} m³"},
+ {tag:L("2-masala","Задача 2"),text:L("Xona hajmi {V} m³, havo temperaturasi {t} °C, bosim 100 kPa. Xonadagi havo massasini toping (M = 29 g/mol).","Объём комнаты {V} м³, температура воздуха {t} °C, давление 100 кПа. Найдите массу воздуха (M = 29 г/моль)."),
+  v:{V:144,t:20},rnd:{V:[40,200,4],t:[15,30,1]},calc:function(v){v.T=v.t+273;v.m=+(1e5*v.V*.029/(8.31*v.T)).toFixed(1)},given:[["V","{V} m³",""],["T","{T} K",""],["p","10⁵ Pa",""],["M","0,029 kg/mol",""]],find:"m",steps:["m = pVM/(RT) = 10⁵·{V}·0,029/(8,31·{T})","m ≈ {m} kg"],answer:"m ≈ {m} kg"},
+ {tag:L("3-masala","Задача 3"),text:L("Gaz bosimi {k1} marta, absolyut temperaturasi {k2} marta oshirildi. Hajmi qanday o‘zgaradi?","Давление газа увеличили в {k1} раз(а), абсолютную температуру — в {k2} раз(а). Как изменится объём?"),
+  v:{k1:3,k2:2},rnd:{k1:[2,6,1],k2:[2,6,1]},calc:function(v){v.r=+(v.k2/v.k1).toFixed(2)},given:[["p₂/p₁","{k1}",""],["T₂/T₁","{k2}",""]],find:"V₂/V₁",steps:["pV/T = const","V₂/V₁ = (T₂/T₁)·(p₁/p₂) = {k2}/{k1}","V₂/V₁ ≈ {r}"],answer:"V₂/V₁ ≈ {r}"}
+],
+games:[
+ {type:"match",title:L("Formula va nomi","Формула и название"),pairs:[["pV = (m/M)RT",L("Holat tenglamasi","Уравнение состояния")],["p = nkT",L("Bosim va temperatura","Давление и температура")],["Ē = (3/2)kT",L("Temperaturaning ma’nosi","Смысл температуры")],["ῡ = √(3RT/M)",L("Molekulalar tezligi","Скорость молекул")],["ν = N/N_A",L("Modda miqdori","Количество вещества")]]},
+ {type:"tf",title:L("Rost yoki yolg‘on?","Правда или ложь?"),qs:[[L("Normal sharoitda 2 mol gaz ≈ 44,8 L egallaydi.","При н. у. 2 моль газа занимают ≈ 44,8 л."),true,""],[L("Izotermik siqishda molekulalar tezlashadi.","При изотермическом сжатии молекулы ускоряются."),false,""],[L("Bir xil T da H₂ molekulasi O₂ molekulasidan tez.","При одной T молекула H₂ быстрее O₂."),true,""]]}
+],
+test:[
+ [L("Xona havosining (≈ 150 m³) massasi tartibi:","Порядок массы воздуха в комнате (≈ 150 м³):"),[L("≈ 180 kg","≈ 180 кг"),L("≈ 2 kg","≈ 2 кг"),L("≈ 2 t","≈ 2 т"),L("≈ 18 g","≈ 18 г")],""],
+ [L("p 2 marta, T 4 marta ortsa, V:","p выросло в 2 раза, T — в 4 раза, V:"),[L("2 marta ortadi","вырастет в 2 раза"),L("8 marta ortadi","вырастет в 8 раз"),L("2 marta kamayadi","уменьшится в 2 раза"),L("o‘zgarmaydi","не изменится")],""],
+ [L("Izobarik jarayonda T 3 marta kamaysa, V:","В изобарном процессе T уменьшилась в 3 раза, V:"),[L("3 marta kamayadi","уменьшится в 3 раза"),L("3 marta ortadi","вырастет в 3 раза"),L("9 marta kamayadi","уменьшится в 9 раз"),L("o‘zgarmaydi","не изменится")],""],
+ [L("Universal gaz doimiysi R =","Универсальная газовая постоянная R ="),["k·N_A","k/N_A","N_A/k","k·T"],""],
+ [L("MKNning asosiy tenglamasi qaysi kattalikni molekulalar harakati bilan bog‘laydi?","Основное уравнение МКТ связывает с движением молекул:"),[L("bosim","давление"),L("hajm","объём"),L("massa","массу"),L("zichlik","плотность")],""]
+]});
+})();

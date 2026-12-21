@@ -1,0 +1,40 @@
+/* Fizika 9 · 3-mavzu: Modda miqdori (darslik, 12–15-betlar) · ikki tilli */
+(function(){
+PH.add({bi:1,n:3,page:12,title:L("Modda miqdori","Количество вещества"),video:L("https://youtu.be/j-OKVREJ3AE","https://youtu.be/DIIfSEOP1r4"),
+hook:{q:L("Bir stakan suvda (180 g) nechta molekula bor? Taxmin qiling: million? milliard?","Сколько молекул в стакане воды (180 г)? Попробуйте угадать: миллион? миллиард?"),
+ a:L("180 g suv — bu 10 mol, ya’ni 10 · 6,02·10²³ ≈ <b>6·10²⁴</b> ta molekula! Agar ularni sekundiga bittadan sanasak, Koinot yoshidan ming millionlab marta ko‘p vaqt kerak bo‘ladi. Shuning uchun molekulalar «dona» bilan emas, <b>mol</b> bilan sanaladi.","180 г воды — это 10 моль, то есть 10 · 6,02·10²³ ≈ <b>6·10²⁴</b> молекул! Если считать по одной в секунду, понадобятся миллиарды возрастов Вселенной. Поэтому молекулы считают не «штуками», а <b>молями</b>.")},
+goals:[L("Mol, Avogadro doimiysi va molyar massa tushunchalarini bilish","Знать понятия моль, постоянная Авогадро, молярная масса"),L("Molekulalar soni va konsentratsiyasini hisoblash","Вычислять число молекул и их концентрацию"),L("Formulalarni masalalarda qo‘llash","Применять формулы в задачах")],
+theory:[
+ {k:"def",tag:L("1. Mol","1. Моль"),h:L("Modda miqdori birligi","Единица количества вещества"),term:L("1 mol","1 моль"),d:L("tarkibida 12 g ugleroddagi atomlar soncha atom (molekula) bo‘lgan modda miqdori.","количество вещества, содержащее столько же атомов (молекул), сколько атомов содержится в 12 г углерода."),
+  p:L("Modda miqdori <b>ν</b> (nyu) harfi bilan belgilanadi, XBSdagi birligi — <b>mol</b>. Har qanday moddaning 1 molida molekulalar soni bir xil. «Makro» — yunoncha «katta»: makroskopik jismlarda atomlar soni juda katta bo‘lgani uchun ular 12 g ugleroddagi atomlar soni bilan taqqoslanadi.","Количество вещества обозначают <b>ν</b> (ню), единица в СИ — <b>моль</b>. В 1 моле любого вещества одинаковое число молекул. «Макро» — греч. «большой»: в макроскопических телах атомов очень много, поэтому их сравнивают с числом атомов в 12 г углерода.")},
+ {k:"formula",tag:L("2. Avogadro doimiysi","2. Постоянная Авогадро"),h:L("Fundamental doimiy","Фундаментальная постоянная"),f:"N_A = 6,02·10²³ mol⁻¹",vars:[["N_A",L("1 moldagi molekulalar soni","число молекул в 1 моле"),"mol⁻¹"]],
+  p:L("Italiyalik olim Amedeo Avogadro sharafiga nomlangan. Modda miqdori ν bo‘lsa, molekulalar soni <b>N = ν·N_A</b>, aksincha <b>ν = N/N_A</b>.","Названа в честь итальянского учёного Амедео Авогадро. Если количество вещества ν, то число молекул <b>N = ν·N_A</b>, и наоборот <b>ν = N/N_A</b>.")},
+ {k:"def",tag:L("3. Molyar massa","3. Молярная масса"),h:L("M = m₀·N_A","M = m₀·N_A"),term:L("Molyar massa (M)","Молярная масса (M)"),d:L("bir mol moddaning massasi.","масса одного моля вещества."),
+  p:L("Birligi — kg/mol. M = m₀·N_A, bundan bitta molekula massasi <b>m₀ = M/N_A</b>. Molyar massa son jihatdan nisbiy molekulyar massaga teng, lekin g/mol da ifodalanadi: <b>M = Mᵣ·10⁻³ kg/mol</b>. Masalan, CO₂: Mᵣ = 44, M = 44 g/mol = 0,044 kg/mol.","Единица — кг/моль. M = m₀·N_A, отсюда масса молекулы <b>m₀ = M/N_A</b>. Молярная масса численно равна относительной молекулярной массе, но выражена в г/моль: <b>M = Mᵣ·10⁻³ кг/моль</b>. Например, CO₂: Mᵣ = 44, M = 44 г/моль = 0,044 кг/моль.")},
+ {k:"formula",tag:L("4. Bog‘lanishlar","4. Связи"),h:L("Massa, mol, molekulalar soni","Масса, моль, число молекул"),f:"ν = m / M = N / N_A ;  N = (m/M)·N_A",vars:[["ν",L("modda miqdori","количество вещества"),"mol"],["m",L("modda massasi","масса вещества"),"kg"],["M",L("molyar massa","молярная масса"),"kg/mol"],["N",L("molekulalar soni","число молекул"),""]],
+  p:L("Modda massasi m = m₀·N. Bu formulalar yordamida istalgan moddadagi molekulalar (atomlar) sonini topish mumkin.","Масса вещества m = m₀·N. По этим формулам можно найти число молекул (атомов) в любом веществе.")},
+ {k:"def",tag:L("5. Konsentratsiya","5. Концентрация"),h:L("n = N/V","n = N/V"),term:L("Molekulalar konsentratsiyasi (n)","Концентрация молекул (n)"),d:L("hajm birligidagi molekulalar soni.","число молекул в единице объёма."),p:L("n = N/V, birligi — m⁻³. Massa va zichlik orqali: n = ρN_A/M; zichlik ρ = n·m₀.","n = N/V, единица — м⁻³. Через плотность: n = ρN_A/M; плотность ρ = n·m₀.")},
+ {k:"reveal",tag:L("6. Namuna","6. Образец"),items:[[L("54 cm³ suvda nechta molekula bor? (ρ = 1 g/cm³, M = 18 g/mol)","Сколько молекул в 54 см³ воды? (ρ = 1 г/см³, M = 18 г/моль)"),L("m = ρV = 54 g; N = (m/M)·N_A = 3 · 6,02·10²³ ≈ <b>1,8·10²⁴</b>.","m = ρV = 54 г; N = (m/M)·N_A = 3 · 6,02·10²³ ≈ <b>1,8·10²⁴</b>.")],[L("136 mol simob qancha hajm egallaydi? (ρ = 13,6 g/cm³, M = 200 g/mol)","Какой объём занимают 136 моль ртути? (ρ = 13,6 г/см³, M = 200 г/моль)"),L("m = νM = 27 200 g; V = m/ρ = <b>2000 cm³ = 2·10⁻³ m³</b>.","m = νM = 27 200 г; V = m/ρ = <b>2000 см³ = 2·10⁻³ м³</b>.")]]}
+],
+sims:[{type:"gasbox",title:L("Konsentratsiya va bosim","Концентрация и давление"),task:L("Molekulalar sonini va hajmni o‘zgartiring. Konsentratsiya n = N/V qachon ortadi?","Меняйте число молекул и объём. Когда растёт концентрация n = N/V?"),mode:0}],
+problems:[
+ {tag:L("Namuna","Образец"),text:L("{V} cm³ suvda nechta molekula bor? (ρ = 1 g/cm³, M = 18 g/mol)","Сколько молекул в {V} см³ воды? (ρ = 1 г/см³, M = 18 г/моль)"),
+  v:{V:54},rnd:{V:[18,180,18]},calc:function(v){v.nu=+(v.V/18).toFixed(2);v.N=+(v.nu*6.02).toFixed(2)},given:[["V","{V} cm³",""],["ρ","1 g/cm³",""],["M","18 g/mol",""]],find:"N",steps:["m = ρV = {V} g","ν = m/M = {nu} mol","N = ν·N_A = {nu}·6,02·10²³ = {N}·10²³"],answer:"N = {N}·10²³"},
+ {tag:L("Hisob","Расчёт"),text:L("{g} g kislorodda (M = 32 g/mol) necha mol modda va nechta molekula bor?","Сколько молей и молекул в {g} г кислорода (M = 32 г/моль)?"),
+  v:{g:64},rnd:{g:[16,320,16]},calc:function(v){v.nu=+(v.g/32).toFixed(2);v.N=+(v.nu*6.02).toFixed(2)},given:[["m","{g} g",""],["M","32 g/mol",""]],find:"ν, N",steps:["ν = m/M = {g}/32 = {nu} mol","N = ν·N_A = {N}·10²³"],answer:"ν = {nu} mol; N = {N}·10²³"},
+ {tag:L("Hisob","Расчёт"),text:L("{F} molekulasining massasini toping (M = {M} g/mol).","Найдите массу молекулы {F} (M = {M} г/моль)."),
+  v:{i:0},rnd:{i:[0,3,1]},calc:function(v){var A=[["H₂O",18],["CO₂",44],["N₂",28],["O₂",32]][v.i];v.F=A[0];v.M=A[1];v.m=+(v.M/6.02).toFixed(2)},given:[["M","{M}·10⁻³ kg/mol",""],["N_A","6,02·10²³ mol⁻¹",""]],find:"m₀",steps:["m₀ = M/N_A = {M}·10⁻³ / 6,02·10²³ = {m}·10⁻²⁶ kg"],answer:"m₀ = {m}·10⁻²⁶ kg"}
+],
+games:[
+ {type:"formula",title:L("Formulani to‘ldiring","Дополните формулу"),qs:[{q:L("Modda miqdori","Количество вещества"),f:"ν = m / {?}",opts:["M","N_A","V","ρ"]},{q:L("Molekulalar soni","Число молекул"),f:"N = ν · {?}",opts:["N_A","M","m₀","n"]},{q:L("Molekula massasi","Масса молекулы"),f:"m₀ = M / {?}",opts:["N_A","ν","V","m"]},{q:L("Konsentratsiya","Концентрация"),f:"n = N / {?}",opts:["V","N_A","M","m"]}]},
+ {type:"match",title:L("Kattalik va birlik","Величина и единица"),pairs:[[L("Modda miqdori ν","Количество вещества ν"),"mol"],[L("Molyar massa M","Молярная масса M"),"kg/mol"],[L("Konsentratsiya n","Концентрация n"),"m⁻³"],[L("Avogadro doimiysi","Постоянная Авогадро"),"mol⁻¹"]]},
+ {type:"tf",title:L("Rost yoki yolg‘on?","Правда или ложь?"),qs:[[L("1 mol suv va 1 mol temirda molekulalar (atomlar) soni bir xil.","В 1 моле воды и 1 моле железа одинаковое число частиц."),true,""],[L("1 mol har qanday moddaning massasi bir xil.","Масса 1 моля любого вещества одинакова."),false,L("M turlicha","M различна")]]}
+],
+test:[
+ [L("Avogadro doimiysi:","Постоянная Авогадро:"),["6,02·10²³ mol⁻¹","1,38·10⁻²³ J/K","8,31 J/(mol·K)","1,66·10⁻²⁷ kg"],""],
+ [L("M(H₂O) = 18 g/mol. 36 g suvda necha mol?","M(H₂O) = 18 г/моль. Сколько молей в 36 г воды?"),[L("2 mol","2 моль"),L("0,5 mol","0,5 моль"),L("18 mol","18 моль"),L("36 mol","36 моль")],""],
+ [L("Molyar massa birligi:","Единица молярной массы:"),["kg/mol","mol","kg","mol/kg"],""],
+ [L("Konsentratsiya formulasi:","Формула концентрации:"),["n = N/V","n = m/M","n = νN_A","n = V/N"],""],
+ [L("2 mol moddada nechta molekula bor?","Сколько молекул в 2 молях вещества?"),["1,2·10²⁴","6,02·10²³","3·10²³","2·10²³"],""]
+]});
+})();

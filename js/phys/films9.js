@@ -1,0 +1,63 @@
+/* =========================================================
+   9-sinf fizika multfilmlari. Har biri o‘z uslubida:
+     brown  — komiks (halftone nuqtalar, qalin kontur, «POW!» portlashlari) — Broun harakati (T1)
+   ========================================================= */
+(function(){
+"use strict";
+var U=PU,F=PH.FILMS,VB='viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"';
+
+/* =========================================================
+   KOMIKS: Broun harakati (T1)
+   ========================================================= */
+var KI="#111";
+function comic(inner,title,bgc){return '<svg class="cmS" '+VB+'><defs><pattern id="cmdot" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="9" cy="9" r="3.2" fill="#000" fill-opacity=".13"/></pattern>'+
+ '<style>.cmS .ct{font-family:"Bangers","Comic Sans MS","Exo 2",sans-serif;font-weight:900;letter-spacing:.03em}.cmS .k{stroke:'+KI+';stroke-width:8;stroke-linejoin:round;stroke-linecap:round}.cmS .zp{animation:cmzp .55s cubic-bezier(.2,1.8,.4,1) both;transform-box:fill-box;transform-origin:center}.cmS .d1{animation-delay:.7s}.cmS .d2{animation-delay:1.5s}.cmS .d3{animation-delay:2.4s}.cmS .jit{animation:cmjit .25s steps(2) infinite}'+
+ '@keyframes cmzp{from{transform:scale(0) rotate(-12deg)}}@keyframes cmjit{50%{transform:translate(5px,-4px)}}@keyframes cmwalk{0%{transform:translate(0,0)}20%{transform:translate(60px,-30px)}40%{transform:translate(20px,40px)}60%{transform:translate(-50px,10px)}80%{transform:translate(-20px,-45px)}100%{transform:translate(0,0)}}@keyframes cmfly{from{transform:translate(var(--fx),var(--fy))}to{transform:translate(0,0)}}</style></defs>'+
+ '<rect width="1600" height="900" fill="'+(bgc||"#ffe066")+'"/><rect width="1600" height="900" fill="url(#cmdot)"/>'+inner+
+ (title?'<g class="zp"><path d="M40 40H'+(80+title.length*27)+'L'+(60+title.length*27)+' 120H40Z" fill="#fff" class="k"/><text x="66" y="102" class="ct" font-size="54" fill="'+KI+'">'+title+'</text></g>':'')+
+ '<rect x="10" y="10" width="1580" height="880" fill="none" stroke="'+KI+'" stroke-width="20"/></svg>'}
+function burst(x,y,r,txt,col,cls){var p=[];for(var i=0;i<24;i++){var a=i/24*Math.PI*2,q=i%2?r*.62:r;p.push((x+Math.cos(a)*q).toFixed(0)+","+(y+Math.sin(a)*q).toFixed(0))}
+ return '<g class="zp '+(cls||"")+'"><polygon points="'+p.join(" ")+'" fill="'+(col||"#ff4d4d")+'" class="k"/><text x="'+x+'" y="'+(y+r*.18)+'" text-anchor="middle" class="ct" font-size="'+(r*.42)+'" fill="#fff" stroke="'+KI+'" stroke-width="5" paint-order="stroke">'+txt+'</text></g>'}
+function bubble(x,y,w,h,txt,tx,ty,cls,fs){fs=Math.min(fs||46,(w-50)/(txt.length*.56));return '<g class="zp '+(cls||"")+'"><path d="M'+(x+30)+' '+y+'H'+(x+w-30)+'Q'+(x+w)+' '+y+' '+(x+w)+' '+(y+30)+'V'+(y+h-30)+'Q'+(x+w)+' '+(y+h)+' '+(x+w-30)+' '+(y+h)+'H'+(x+w*.45)+'L'+tx+' '+ty+'L'+(x+w*.3)+' '+(y+h)+'H'+(x+30)+'Q'+x+' '+(y+h)+' '+x+' '+(y+h-30)+'V'+(y+30)+'Q'+x+' '+y+' '+(x+30)+' '+y+'Z" fill="#fff" class="k"/><text x="'+(x+w/2)+'" y="'+(y+h/2+ (fs||46)*.35)+'" text-anchor="middle" class="ct" font-size="'+(fs||46)+'" fill="'+KI+'">'+txt+'</text></g>'}
+function scope(x,y){return '<g class="k"><rect x="'+(x-40)+'" y="'+(y+210)+'" width="200" height="40" rx="8" fill="#6d6875"/><path d="M'+(x+60)+' '+(y+210)+'V'+(y+120)+'" stroke-width="30" stroke="#6d6875"/><rect x="'+(x-10)+'" y="'+(y+130)+'" width="160" height="22" fill="#b5838d"/><rect x="'+(x+40)+'" y="'+(y-40)+'" width="44" height="170" rx="10" fill="#e5989b" transform="rotate(-18 '+(x+62)+' '+(y+45)+')"/></g>'}
+function man(x,y,hair){return '<g class="k"><path d="M'+(x-90)+' '+(y+260)+'Q'+(x-80)+' '+(y+90)+' '+x+' '+(y+90)+'Q'+(x+80)+' '+(y+90)+' '+(x+90)+' '+(y+260)+'Z" fill="#355070"/><circle cx="'+x+'" cy="'+y+'" r="70" fill="#ffd6a5"/><path d="M'+(x-72)+' '+(y-10)+'Q'+(x-60)+' '+(y-90)+' '+x+' '+(y-80)+'Q'+(x+70)+' '+(y-90)+' '+(x+72)+' '+(y-10)+'Q'+(x+40)+' '+(y-50)+' '+(x-72)+' '+(y-10)+'Z" fill="'+(hair||"#6b4226")+'"/><circle cx="'+(x+22)+'" cy="'+(y+5)+'" r="9" fill="'+KI+'" stroke="none"/><path d="M'+(x+10)+' '+(y+38)+'q20 12 36 0" fill="none"/></g>'}
+function mols(cx,cy,R,n,cls){var s="";for(var i=0;i<n;i++){var a=i/n*Math.PI*2,fx=Math.cos(a)*R,fy=Math.sin(a)*R;s+='<g style="--fx:'+fx.toFixed(0)+'px;--fy:'+fy.toFixed(0)+'px;animation:cmfly .9s '+(i*.13).toFixed(2)+'s ease-in infinite alternate"><circle cx="'+(cx+Math.cos(a)*130).toFixed(0)+'" cy="'+(cy+Math.sin(a)*130).toFixed(0)+'" r="26" fill="#4cc9f0" class="k"/></g>'}return s}
+F.brown=function(host,fd){var R=PL.ru;
+ var S=[
+  {svg:comic(man(520,420,"#7f5539")+scope(820,330)+'<g class="zp d1"><rect x="1120" y="200" width="380" height="140" fill="#fff" class="k"/><text x="1310" y="295" text-anchor="middle" class="ct" font-size="96" fill="#d62828">1827</text></g>'+bubble(200,120,520,150,R?"Что там в капле?..":"Tomchida nima bor?..",470,330,"d2",50),R?"Лондон":"London")},
+  {svg:comic('<circle cx="800" cy="460" r="330" fill="#caf0f8" class="k"/><circle cx="800" cy="460" r="330" fill="url(#cmdot)"/>'+[[640,380],[900,520],[760,620],[960,330],[620,560]].map(function(p,i){return '<g style="animation:cmwalk '+(2.2+i*.4)+'s '+(i*.3)+'s linear infinite"><circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+(24+i*3)+'" fill="#e9c46a" class="k"/></g>'}).join("")+burst(1300,220,150,R?"ПРЫГ!":"SAKRA!","#f77f00","d1"),R?"Пыльца в микроскопе":"Mikroskopda gul changi","#ade8f4")},
+  {svg:comic(man(420,430,"#7f5539")+bubble(560,130,640,170,R?"Они… живые?!":"Ular… tirikmi?!",520,360,"",60)+'<g class="zp d1"><path d="M1040 520L1260 460L1300 640L1080 700Z" fill="#adb5bd" class="k"/><text x="1170" y="600" text-anchor="middle" class="ct" font-size="40" fill="'+KI+'">'+(R?"пыль камня":"tosh changi")+'</text></g>'+burst(1330,300,120,R?"ТОЖЕ!":"U HAM!","#d62828","d2"),R?"Загадка":"Jumboq")},
+  {svg:comic('<circle cx="800" cy="460" r="300" fill="#caf0f8" class="k"/>'+mols(800,460,60,12,"")+'<g class="jit"><circle cx="800" cy="460" r="80" fill="#e9c46a" class="k"/></g>'+bubble(1080,120,440,150,"1905: E = …",1060,330,"d1",50)+'<g class="zp d2"><text x="240" y="800" class="ct" font-size="56" fill="'+KI+'">'+(R?"ТУК! ТУК! ТУК!":"TUQ! TUQ! TUQ!")+'</text></g>',R?"Эйнштейн разгадал":"Eynshteyn yechdi","#ffd6ff")},
+  {svg:comic('<g class="zp"><rect x="260" y="260" width="1080" height="380" rx="30" fill="#fff" class="k"/></g><g class="zp d1"><text x="800" y="420" text-anchor="middle" class="ct" font-size="86" fill="#d62828">'+(R?"МОЛЕКУЛЫ":"MOLEKULALAR")+'</text><text x="800" y="540" text-anchor="middle" class="ct" font-size="70" fill="'+KI+'">'+(R?"СУЩЕСТВУЮТ И ДВИЖУТСЯ!":"BOR VA HARAKATDA!")+'</text></g>'+burst(1380,700,140,"!!!","#06d6a0","d2"),R?"Вывод":"Xulosa","#ffe066")}
+ ];
+ return F._player(host,S,fd,"brown")};
+
+
+/* =========================================================
+   LINOGRAVYURA: Boyl tajribasi (T10) — krem qog‘oz, qora siyoh, bitta qizil urg‘u
+   ========================================================= */
+var LK="#1d1a16",LP="#f1e6cf",LR="#c0392b";
+function lino(inner,title){return '<svg class="lnS" '+VB+'><defs><pattern id="lnh" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 7H14" stroke="'+LK+'" stroke-width="3"/></pattern><filter id="lnr"><feTurbulence baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.6 1.1"/><feComposite in2="SourceGraphic" operator="in"/></filter>'+
+ '<style>.lnS .lt{font-family:"Cinzel","Georgia",serif;font-weight:700}.lnS .in{animation:lnin 1s ease both}.lnS .d1{animation-delay:.8s}.lnS .d2{animation-delay:1.7s}.lnS .d3{animation-delay:2.6s}@keyframes lnin{from{opacity:0;clip-path:inset(0 100% 0 0)}to{opacity:1;clip-path:inset(0 0 0 0)}}@keyframes lnup{from{transform:translateY(0)}to{transform:translateY(var(--up))}}@keyframes lnsq{from{transform:scaleY(1)}to{transform:scaleY(var(--sq))}}</style></defs>'+
+ '<rect width="1600" height="900" fill="'+LP+'"/><rect x="40" y="40" width="1520" height="820" fill="none" stroke="'+LK+'" stroke-width="14"/>'+inner+
+ (title?'<g class="in"><rect x="560" y="70" width="480" height="80" fill="'+LK+'"/><text x="800" y="125" text-anchor="middle" class="lt" font-size="42" fill="'+LP+'">'+title+'</text></g>':'')+
+ '<rect width="1600" height="900" fill="'+LP+'" filter="url(#lnr)" opacity=".35"/></svg>'}
+function jtube(air,hg,anim){/* J-naycha: chap qisqa uchi berk (havo), o‘ng uzun uchi ochiq */
+ var s='<g><path d="M640 260V700Q640 790 730 790H770Q860 790 860 700V140" fill="none" stroke="'+LK+'" stroke-width="40" stroke-linecap="round"/><path d="M640 260V700Q640 790 730 790H770Q860 790 860 700V140" fill="none" stroke="'+LP+'" stroke-width="22" stroke-linecap="round"/>';
+ var top=700-air;/* havo ustuni: 260..top */
+ s+='<rect x="630" y="262" width="20" height="'+(air)+'" fill="url(#lnh)"/>';
+ s+='<path d="M640 '+(262+air)+'V700Q640 780 730 780H770Q850 780 850 700V'+(262+air-hg)+'" fill="none" stroke="'+LR+'" stroke-width="20"/>';
+ return s+'</g>'}
+function boyleMan(x,y){return '<g><path d="M'+(x-110)+' '+(y+330)+'Q'+(x-100)+' '+(y+110)+' '+x+' '+(y+110)+'Q'+(x+100)+' '+(y+110)+' '+(x+110)+' '+(y+330)+'Z" fill="'+LK+'"/><path d="M'+(x-30)+' '+(y+110)+'L'+x+' '+(y+170)+'L'+(x+30)+' '+(y+110)+'Z" fill="'+LP+'"/><circle cx="'+x+'" cy="'+y+'" r="62" fill="'+LP+'" stroke="'+LK+'" stroke-width="8"/>'+
+ '<path d="M'+(x-66)+' '+(y-10)+'Q'+(x-90)+' '+(y+120)+' '+(x-50)+' '+(y+150)+'M'+(x+66)+' '+(y-10)+'Q'+(x+90)+' '+(y+120)+' '+(x+50)+' '+(y+150)+'" stroke="'+LK+'" stroke-width="34" fill="none" stroke-linecap="round"/><path d="M'+(x-62)+' '+(y-20)+'Q'+x+' '+(y-100)+' '+(x+62)+' '+(y-20)+'" fill="'+LK+'"/><circle cx="'+(x-20)+'" cy="'+(y+5)+'" r="7" fill="'+LK+'"/><circle cx="'+(x+20)+'" cy="'+(y+5)+'" r="7" fill="'+LK+'"/></g>'}
+F.boyle=function(host,fd){var R=PL.ru;
+ var S=[
+  {svg:lino(boyleMan(420,380)+'<g class="in d1">'+jtube(300,0)+'</g><g class="in d2"><text x="1220" y="420" text-anchor="middle" class="lt" font-size="110" fill="'+LR+'">1662</text><text x="1220" y="500" text-anchor="middle" class="lt" font-size="40" fill="'+LK+'">Oxford</text></g>',R?"Роберт Бойль":"Robert Boyl")},
+  {svg:lino(jtube(300,0)+'<g class="in d1"><path d="M560 300H610M560 540H610" stroke="'+LK+'" stroke-width="6"/><text x="540" y="430" text-anchor="end" class="lt" font-size="46" fill="'+LK+'">'+(R?"воздух":"havo")+'</text></g><g class="in d2"><path d="M960 140L900 180" stroke="'+LR+'" stroke-width="10"/><text x="980" y="140" class="lt" font-size="46" fill="'+LR+'">Hg</text></g>',R?"J-трубка":"J-naycha")},
+  {svg:lino(jtube(150,250)+'<g class="in d1"><text x="540" y="350" text-anchor="end" class="lt" font-size="46" fill="'+LK+'">V/2</text><text x="940" y="300" class="lt" font-size="46" fill="'+LR+'">2p</text></g>',R?"Больше ртути":"Ko‘proq simob")},
+  {svg:lino('<g class="in"><path d="M300 200V700H1300" stroke="'+LK+'" stroke-width="10" fill="none"/><path d="M380 240Q520 600 1250 650" stroke="'+LR+'" stroke-width="12" fill="none"/></g><g class="in d1"><text x="270" y="220" text-anchor="end" class="lt" font-size="56" fill="'+LK+'">p</text><text x="1310" y="760" class="lt" font-size="56" fill="'+LK+'">V</text></g><g class="in d2"><rect x="760" y="250" width="480" height="140" fill="'+LK+'"/><text x="1000" y="345" text-anchor="middle" class="lt" font-size="76" fill="'+LP+'">pV = const</text></g>',R?"Закон":"Qonun")},
+  {svg:lino(boyleMan(500,400)+boyleMan(1100,400)+'<g class="in d1"><text x="500" y="320" text-anchor="middle" class="lt" font-size="40" fill="'+LK+'">1662</text><text x="1100" y="320" text-anchor="middle" class="lt" font-size="40" fill="'+LK+'">1676</text></g><g class="in d2"><text x="800" y="800" text-anchor="middle" class="lt" font-size="58" fill="'+LR+'">'+(R?"Бойль — Мариотт":"Boyl — Mariott")+'</text></g>',R?"Два открытия":"Ikki kashfiyot")}
+ ];
+ return F._player(host,S,fd,"boyle")};
+
+})();

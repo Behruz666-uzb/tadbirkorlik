@@ -140,7 +140,7 @@ function block(s){var h='<div class="sl-in">'+(s.tag?'<div class="tag">'+s.tag+'
  default:h+=(s.p?'<p>'+s.p+'</p>':'');}
  if(s.svg)h+='<div class="sl-art">'+s.svg+'</div>';
  return h+'</div>'}
-function isP(t){try{return PH_COURSES.f10.kinds[t.n-1]==="p"}catch(e){return false}}
+function isP(t){try{return COURSE.kinds[t.n-1]==="p"}catch(e){return false}}
 var NBK={def:"Ta’rif",law:"Qonun",rule:"Eslab qoling"};
 function nbKind(x){x=x.toLowerCase();if(/qonun|закон|принцип|prinsip/.test(x))return "law";if(/deyiladi|deb ataladi|ataladi|называ/.test(x))return "def";return "rule"}
 function nbSlides(t){var D=PH.NB&&PH.NB[t.n],out=[];if(!D)return out;var L=(RU?D.ru:D.uz)||[];
@@ -307,7 +307,7 @@ function teamsM(){var M=U.modal(tr("Jamoalar"),'<div class="tmm"><label class="t
  $("#tmOn").onchange=function(){U.teams.toggle(this.checked)};$("#tnA").oninput=function(){U.teams.rename(0,this.value)};$("#tnB").oninput=function(){U.teams.rename(1,this.value)};$("#tmZ").onclick=function(){U.teams.reset()}}
 
 /* ---------- fan tanlash ---------- */
-var SUBJ=[{id:"iqtisod",t:"Iqtisodiyot",grades:["8","9","11"],href:"index.html",ic:"lib",c:"#f4b73f"},{id:"fizika",t:"Fizika",grades:["f8","f10"],href:"fizika.html",ic:"atom",c:"#22d3ee"}];
+var SUBJ=[{id:"iqtisod",t:"Iqtisodiyot",grades:["8","9","11"],href:"index.html",ic:"lib",c:"#f4b73f"},{id:"fizika",t:"Fizika",grades:["f8","f9","f10"],href:"fizika.html",ic:"atom",c:"#22d3ee"}];
 function subjects(){var u=PH.user||{},g=u.grades||[];return SUBJ.filter(function(s){return u.demo||u.admin||s.grades.some(function(x){return g.indexOf(x)>=0})})}
 function pickSubject(){var M=U.modal(tr("Fan tanlang"),'<div class="subj">'+subjects().map(function(s){return '<a class="subj-c" href="'+s.href+'" style="--c:'+s.c+'">'+ic(s.ic,"big")+'<b>'+tr(s.t)+'</b></a>'}).join("")+'</div>');
  $$(".subj-c",M.el).forEach(function(a){a.addEventListener("click",function(){try{sessionStorage.setItem("tb-subj",a.getAttribute("href")==="fizika.html"?"fizika":"iqtisod")}catch(e){}})})}
