@@ -86,4 +86,29 @@ F.yevroittifoq=function(host,fd){
   {svg:scene(EUB,(function(){var o=f([[EU0,"#e3a857",0],[EU1.slice(0,8),"#38c3d3",0],[EU2,"#6f9cf0",0],[EU3,"#a78bfa",0]]);o["United Kingdom"]=["#e07a5f",.6];return o})(),[["Breksit",-3,55,34,"#ffd0c4",1],["27 davlat",14,49,36,"#fff",1.6]],"2020-yil 31-yanvar",euFlag())}
  ];
  return F._player(host,S,fd,"yevroittifoq")};
+
+/* ---------- Sharq yuksalishi (14-mavzu): Osiyo gigantlari ---------- */
+var ASB=[25,-5,150,50];
+F.sharq=function(host,fd){
+ var S=[
+  {svg:scene(ASB,{"China":["#e07a5f",.2]},[["Xitoy",103,35,34,"#fff"],["2010-yildan YIM bo‘yicha yetakchi",103,27,24,"#ffe7a8",1.2]],"Xitoy — dunyo ustaxonasi")},
+  {svg:scene(ASB,{"China":"#7a4a40","Japan":["#e3a857",.2],"South Korea":["#38c3d3",.5]},[["Yaponiya",139,37,28,"#fff"],["Janubiy Koreya",120,31,22,"#fff",1],["2,3 mlrd → 1,7 trln dollar",120,27,22,"#cfe3ff",1.5]],"Uzoq Sharq texnologiyalari")},
+  {svg:scene(ASB,{"China":"#7a4a40","India":["#2fb35a",.2]},[["Hindiston",79,22,32,"#fff"],["2023 — YIM (XQP) bo‘yicha 3-o‘rin",79,13,22,"#d9ffd9",1.2]],"Hindiston — IT qudrati")},
+  {svg:scene(ASB,{"Turkey":["#d64550",.2],"Iran":["#38c3d3",.4],"Saudi Arabia":["#e3a857",.6],"United Arab Emirates":["#e3a857",.7],"Qatar":["#e3a857",.8],"Kuwait":["#e3a857",.8],"Oman":["#e3a857",.9]},[["Turkiya",35,39,24,"#fff"],["Eron",54,32,24,"#fff",1],["Ko‘rfaz",48,22,24,"#fff",1.2]],"Yaqin va O‘rta Sharq")},
+  {svg:scene(ASB,{"China":["#e07a5f",0],"India":["#2fb35a",.1],"Japan":["#e3a857",.2],"South Korea":["#38c3d3",.3],"Turkey":["#d64550",.4],"Uzbekistan":["#ffffff",.8]},[["O‘zbekiston",64,41,24,"#ffe7a8",1.4]],"Sharq bilan hamkorlik")}
+ ];
+ return F._player(host,S,fd,"sharq")};
+
+/* ---------- Global xavf-xatarlar (27-mavzu) ---------- */
+var WB=[-125,-40,155,68];
+F.globus=function(host,fd){
+ var ALL=Object.keys(G.c).filter(function(n){return n!=="Antarctica"&&n!=="Fr. S. Antarctic Lands"});
+ var S=[
+  {svg:scene(WB,fillAll(ALL,"#2f8a55",.004),[["Moliya · Savdo · Ishlab chiqarish · Axborot",15,5,30,"#fff",1.6]],"Globallashuv")},
+  {svg:scene(WB,{"United States of America":["#d64550",.2],"Ukraine":["#d64550",.5],"India":["#d64550",.8],"Japan":["#d64550",1.1]},[["Tri-Mayl-Aylend",-77,40,22,"#ffd0c4",.6],["Chernobil",30,56,22,"#ffd0c4",.9],["Bhopal",77,18,22,"#ffd0c4",1.2],["Fukusima-1",141,44,22,"#ffd0c4",1.5]],"Texnogen halokatlar")},
+  {svg:scene(WB,{"India":["#e3a857",.2],"Pakistan":["#d64550",.4]},[["2025-yil may",73,40,30,"#ffe7a8",1],["ikki yadroviy davlat mojarosi",73,12,24,"#fff",1.4]],"Yadro qurolining tarqalish xavfi")},
+  {svg:scene(WB,{"Brazil":["#2fb35a",.2],"France":["#38c3d3",.6]},[["Rio-de-Janeyro, 1992",-48,-28,26,"#d9ffd9",.8],["Parij, 2015",3,55,26,"#cfe3ff",1.2]],"Barqaror rivojlanish va iqlim")},
+  {svg:scene(WB,fillAll(ALL,"#38c3d3",.003),[["BMT: 17 ta maqsad",-105,-15,34,"#fff",1.4]],"Faqat birgalikda")}
+ ];
+ return F._player(host,S,fd,"globus")};
 })();
