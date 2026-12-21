@@ -38,6 +38,22 @@ window.PH_COURSES={
    {n:"IV",from:21,to:25,c:"#c9a0dc",ic:"bulb",uz:"Xalq, din, ta’lim va ma’naviyat"},
    {n:"V",from:26,to:30,c:"#6aa9e0",ic:"globe",uz:"Buyuk allomalar"}
   ]},
+ "t8":{id:"t8",grade:8,dir:"js/t8",
+  label:{uz:"8-sinf",ru:"8 класс"},
+  book:{uz:"O‘zbekiston tarixi",ru:"История Узбекистана"},
+  sub:{uz:"XIII asrdan — XV asr oxirigacha",ru:"С XIII века до конца XV века"},
+  authors:{uz:"A. Zamonov, N. Ismatova, B. Aminov, Z. Jabborova, Sh. Qudratov",ru:"А. Замонов, Н. Исматова, Б. Аминов, З. Жабборова, Ш. Кудратов"},
+  year:2023,
+  ready:[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26],
+  kinds:"nnnnnnnnnnnnnnnnnnnnnnnnnn",
+  les:["1","2","3","4","5","6","7","8","9","10","11","12","13","14","15","16","17","18","19","20","21","22","23","24","25","26"],
+  titles:{uz:["XIII asr boshlarida Xorazm davlatida siyosiy vaziyat","Xorazm va Mo‘g‘ul davlati o‘rtasidagi munosabatlar","Muhammad Xorazmshohning mamlakat mudofaasiga oid tadbirlari va buning oqibati","Jaloliddin Manguberdi","Jaloliddin Manguberdi Xorazmshohlar davlatini tiklash yo‘lida","Chig‘atoy ulusining tashkil topishi","Chig‘atoy ulusining ikki qismga bo‘linib ketishi va ijtimoiy-iqtisodiy hayot","XIII asr – XIV asr birinchi yarmida ilm-fan","XIV asrning o‘rtalarida Turonda yuzaga kelgan siyosiy vaziyat","Amir Temur – Movarounnahr hukmdori","Amir Temur markazlashgan davlat tuzish yo‘lida","Amir Temurning davlat chegaralarini mustahkamlashi","Amir Temurning tashqi siyosati","Amir Temur davlatida qo‘shin tuzilishi","Amir Temur davlatining boshqaruvi","Amir Temurning jahon tarixida tutgan o‘rni","Amir Temur davlatida obodonlashtirish va bunyodkorlik","Temuriylar davrida Movarounnahr va Xuroson","Mirzo Ulug‘bek","Sulton Husayn Mirzo","Amir Temur va temuriylar davrida iqtisodiy munosabatlar","Ikkinchi Renessans asoschilari","Temuriylar davri me’morchiligi","Xattotlik va miniatyura","Temuriylar davrida hunarmandchilik","Alisher Navoiy"]},
+  ch:[
+   {n:"I",from:1,to:5,c:"#c8553d",ic:"flag",uz:"XIII asrda Movarounnahr va Xorazm"},
+   {n:"II",from:6,to:8,c:"#3fb6a8",ic:"scroll",uz:"Chig‘atoy ulusi"},
+   {n:"III",from:9,to:17,c:"#4a7fd0",ic:"landmark",uz:"Amir Temur davlati"},
+   {n:"IV",from:18,to:26,c:"#e0a35a",ic:"bulb",uz:"Temuriylar davri: davlat va madaniyat"}
+  ]},
  "t11":{id:"t11",grade:11,dir:"js/t11",
   label:{uz:"11-sinf",ru:"11 класс"},
   book:{uz:"O‘zbekiston tarixi",ru:"История Узбекистана"},
@@ -55,9 +71,10 @@ window.PH_COURSES={
    {n:"VI",from:21,to:22,c:"#d64550",ic:"flag",uz:"Xalqaro va mintaqaviy tashkilotlar bilan hamkorlik"}
   ]}
 };
-window.PH_ORDER=["t6","t7","t11"];
+window.PH_ORDER=["t6","t7","t8","t11"];
 
 /* darslik sahifalari (avtomatik) */
 PH_COURSES.t6.pg=[7,11,17,21,26,28,32,34,36,40,43,48,52,55,58,62,66,69,73,81,85,88,93,95,99,103,105,109,111,114,122,128,132,137,143,148,151,154,158,161,165,169,173];
 PH_COURSES.t7.pg=[3,8,10,15,18,24,32,39,48,54,62,72,80,86,93,100,108,118,125,130,136,140,147,151,161,167,172,176,180,186];
+PH_COURSES.t8.pg=[8,12,20,36,41,52,63,70,76,87,94,100,112,117,127,132,137,146,149,159,163,169,172,178,183,186];
 PH_COURSES.t11.pg=[7,13,18,26,30,36,45,54,61,66,71,74,82,86,92,96,102,105,110,114,119,123];

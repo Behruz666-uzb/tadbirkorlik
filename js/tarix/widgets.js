@@ -219,7 +219,7 @@ S.bars=function(host,cfg){
    Kutubxona sahifasi uchun bezak (tarix.html)
    ========================================================= */
 if(window.PH_SUBJ&&PH_SUBJ.id==="tarix")PH_SUBJ.hero=function(){
- var dc=document.documentElement.getAttribute("data-course");return dc==="t7"?heroT7():dc==="t6"?heroT6():heroT11()};
+ var dc=document.documentElement.getAttribute("data-course");return dc==="t8"?heroT8():dc==="t7"?heroT7():dc==="t6"?heroT6():heroT11()};
 /* 6-sinf: piramidalar va Sfinks, yunon ibodatxonasi, Quyosh diski — «Qadimgi dunyo» */
 function heroT6(){var G="#e8b54a",L="#3b6fd6",i;
  var stars="";for(i=0;i<30;i++){stars+='<circle cx="'+((i*149)%500+10)+'" cy="'+((i*53)%110+8)+'" r="'+(i%4?1:1.7)+'" fill="#f4ead2" opacity="'+(i%3?.35:.75)+'"/>'}
@@ -251,6 +251,31 @@ function heroT7(){var G="#e0a35a",T="#3fb6a8",R="#c75b39",i,k;
  '<text x="420" y="160" text-anchor="middle" fill="'+G+'" style="font:900 34px var(--f-h);letter-spacing:.04em">IV–XIII</text><text x="420" y="182" text-anchor="middle" fill="#f6ead6" opacity=".85" style="font:700 11px var(--f-m);letter-spacing:.3em">ASRLAR</text>'+
  '<text x="420" y="214" text-anchor="middle" fill="'+T+'" style="font:800 12px var(--f-m);letter-spacing:.22em">BUYUK IPAK YO‘LI</text></g>'+
  '<rect x="8" y="4" width="504" height="292" rx="26" fill="none" stroke="'+G+'" stroke-width="3" opacity=".7"/><rect x="16" y="12" width="488" height="276" rx="20" fill="none" stroke="'+R+'" stroke-width="1.5" opacity=".6"/></svg>'}
+/* 8-sinf: Go‘ri Amir qovurg‘ali feruza gumbazi, Registon peshtoqlari, lojuvard osmon */
+function heroT8(){var G="#e3b45a",T="#3cc0c8",L="#2f5fb8",i;
+ var stars="";for(i=0;i<36;i++){var x=(i*131.7)%500+10,y=(i*47.9)%118+8;stars+='<circle cx="'+x.toFixed(0)+'" cy="'+y.toFixed(0)+'" r="'+(i%5?1:1.8)+'" fill="#eef3ff" opacity="'+(i%3?.35:.75)+'"/>'}
+ /* qovurg‘ali gumbaz */
+ var rib="";for(i=-5;i<=5;i++){var x=260+i*9.5;rib+='<path d="M'+(260+i*2)+' 58Q'+(260+i*12.5)+' 72 '+x.toFixed(1)+' 132" fill="none" stroke="#1d6f86" stroke-width="2" opacity=".85"/>'}
+ /* peshtoq */
+ var portal=function(cx,w,h,c){var x=cx-w/2,y=250-h,aw=w*.5,ax=cx-aw/2;
+  return '<g><rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="#1b2b55" stroke="'+G+'" stroke-width="2"/>'+
+  '<rect x="'+(x+5)+'" y="'+(y+5)+'" width="'+(w-10)+'" height="'+(h-10)+'" fill="none" stroke="'+c+'" stroke-width="2.5" stroke-dasharray="5 3" opacity=".9"/>'+
+  '<path d="M'+ax+' 250V'+(y+h*.42)+'Q'+cx+' '+(y+h*.12)+' '+(ax+aw)+' '+(y+h*.42)+'V250z" fill="#0b1430" stroke="'+G+'" stroke-width="2"/>'+
+  '<path d="M'+(ax+6)+' 250V'+(y+h*.46)+'Q'+cx+' '+(y+h*.2)+' '+(ax+aw-6)+' '+(y+h*.46)+'" fill="none" stroke="'+c+'" stroke-width="1.6" opacity=".8"/>'+
+  '<circle cx="'+cx+'" cy="'+(y+h*.27)+'" r="5" fill="none" stroke="'+G+'" stroke-width="1.5"/></g>'};
+ var minaret=function(x,h){return '<g><rect x="'+(x-7)+'" y="'+(250-h)+'" width="14" height="'+h+'" fill="#21386c" stroke="'+G+'" stroke-width="1.4"/>'+
+  [0.25,0.5,0.75].map(function(k){return '<rect x="'+(x-7)+'" y="'+(250-h*k).toFixed(0)+'" width="14" height="4" fill="'+T+'"/>'}).join("")+
+  '<path d="M'+(x-10)+' '+(250-h)+'h20l-3-8h-14z" fill="'+G+'"/><path d="M'+(x-6)+' '+(258-h-8)+'q6-12 12 0z" fill="'+T+'"/></g>'};
+ return '<svg class="hero-art" viewBox="0 0 520 300" aria-hidden="true"><defs><linearGradient id="h8s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1433"/><stop offset=".6" stop-color="#1d2c63"/><stop offset="1" stop-color="#5b4a7a"/></linearGradient><radialGradient id="h8m"><stop offset="0" stop-color="#fff1c4" stop-opacity=".9"/><stop offset="1" stop-color="#fff1c4" stop-opacity="0"/></radialGradient><linearGradient id="h8d" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1f8ea3"/><stop offset=".45" stop-color="#5fe0e6"/><stop offset="1" stop-color="#16708a"/></linearGradient><clipPath id="h8c"><rect x="8" y="4" width="504" height="292" rx="26"/></clipPath></defs>'+
+ '<g clip-path="url(#h8c)"><rect width="520" height="300" fill="url(#h8s)"/>'+stars+'<circle cx="96" cy="64" r="44" fill="url(#h8m)"/><path class="h8-moon" d="M96 46a18 18 0 1 0 14 30 15 15 0 1 1-14-30z" fill="#fff1c4"/>'+
+ /* yon peshtoqlar */portal(92,92,118,T)+portal(428,92,118,T)+minaret(40,150)+minaret(480,150)+
+ /* markaziy baraban va gumbaz */'<rect x="214" y="132" width="92" height="40" fill="#21386c" stroke="'+G+'" stroke-width="2"/><path d="M214 146h92" stroke="'+T+'" stroke-width="3"/><path d="M214 158h92" stroke="'+G+'" stroke-width="1" opacity=".7"/>'+
+ '<path class="h8-dome" d="M208 134Q206 70 260 56Q314 70 312 134z" fill="url(#h8d)" stroke="'+G+'" stroke-width="2.2"/>'+rib+'<path d="M260 56v-16" stroke="'+G+'" stroke-width="2.5"/><circle cx="260" cy="36" r="4" fill="'+G+'"/>'+
+ portal(260,128,96,G)+
+ /* zamin */'<path d="M0 250h520v50H0z" fill="#121c3d"/><path d="M0 250h520" stroke="'+G+'" stroke-width="2"/>'+
+ '<text x="260" y="276" text-anchor="middle" fill="'+G+'" style="font:900 15px var(--f-h);letter-spacing:.22em">XIII–XV ASRLAR</text>'+
+ '<text x="260" y="292" text-anchor="middle" fill="#eef3ff" opacity=".85" style="font:700 9.5px var(--f-m);letter-spacing:.32em">AMIR TEMUR VA TEMURIYLAR</text></g>'+
+ '<rect x="8" y="4" width="504" height="292" rx="26" fill="none" stroke="'+G+'" stroke-width="3" opacity=".75"/><rect x="16" y="12" width="488" height="276" rx="20" fill="none" stroke="'+T+'" stroke-width="1.5" opacity=".6"/></svg>'}
 function heroT11(){
  var G="#d9a441",st="";for(var j=0;j<3;j++)for(var i=0;i<3+j;i++){var cx=96-i*13,cy=12+j*11,p="";for(var k=0;k<10;k++){var a=-Math.PI/2+k*Math.PI/5,r=k%2?2.1:5;p+=(k?"L":"M")+(cx+r*Math.cos(a)).toFixed(1)+" "+(cy+r*Math.sin(a)).toFixed(1)}st+='<path d="'+p+'Z" fill="#fff"/>'}
  var rays="";for(var k=0;k<24;k++){var a=Math.PI+k*Math.PI/23,x=260+Math.cos(a)*175,y=176+Math.sin(a)*175;rays+='<path d="M260 176L'+x.toFixed(0)+' '+y.toFixed(0)+'" stroke="'+G+'" stroke-opacity="'+(k%2?.18:.32)+'" stroke-width="'+(k%2?2:4)+'"/>'}
