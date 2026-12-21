@@ -1,0 +1,41 @@
+/* Jahon tarixi 11 · 26-mavzu: Afrika mamlakatlari (darslik, 107–110-betlar) */
+(function(){
+PH.add({n:26,page:107,title:"Afrika mamlakatlari",video:"",
+hook:{q:"BMT hisob-kitobiga ko‘ra 2050-yilga kelib Afrika aholisi qanchaga yetadi?",
+ a:"<b>2 milliard kishiga.</b> Qashshoqlik va dahshatli kasalliklarga qaramay, ko‘plab Afrika mamlakatlarida aholining yillik o‘sishi juda yuqori — bu demografik muammo qit‘aning eng katta sinovi."},
+goals:["Shimoliy Afrika mamlakatlari — Misr, Sudan, Liviyadagi o‘zgarishlarni bilish","Tropik va Janubiy Afrikadagi demokratlashuv va mojarolarni tushuntirish","Kongo DR misolida qashshoqlik va gender tengsizlik muammolarini bayon qilish","XXI asrda Afrika oldidagi dolzarb muammolarni sanab bera olish"],
+theory:[
+ {k:"fact",tag:"1. Shimoliy Afrika",h:"Arab Afrikasi",p:"Shimoliy Afrikaga <b>Misr, Sudan, Liviya, Jazoir, Tunis, Marokash, Mavritaniya va G‘arbiy Sahroi Kabir</b> kiradi. Misr — insoniyat sivilizatsiyasining eng qadimgi makonlaridan biri: Sfinks, Giza va Luksor ehromlari, Shohlar vodiysi — ochiq osmon ostidagi eng katta muzeylar."},
+ {k:"cases",tag:"2. Misr",h:"Arab dunyosi yetakchilaridan",items:[["2011","Husni Muborak iste’foga chiqdi",""],["2012","«Musulmon birodarlar»dan Muhammad Mursiy g‘olib",""],["2013","Mursiy harbiylar tomonidan ag‘darildi",""],["2014, 2023","general Abdulfattoh as-Sisi prezident",""]]},
+ {k:"fact",tag:"3. Misr va Sudan",h:"Muammo va strategiyalar",p:"Misrda 2030-yilgacha barqaror rivojlanish strategiyasi qabul qilingan; ilmiy tadqiqotlarga 2022-yili YIMning 1,2% i ajratildi. <b>Sudan</b> esa mintaqaning eng qoloq davlati: sanoatda aholining atigi 5% i band, mustamlaka davridagi sun’iy chegaralar etno-konfessional mojarolarga sabab bo‘lmoqda."},
+ {k:"cases",tag:"4. Liviya",h:"Qazzofiy davri va undan keyin",items:[["Ijtimoiy islohot","majburiy ta’lim 6 yildan 9 yilga, bepul oliy ta’lim",""],["Savodxonlik","27% dan 10 yilda 51% gacha",""],["42 yilda","aholi 3 barobar ko‘paydi, bolalar o‘limi 9 barobar kamaydi",""],["2011 / 2016","NATO bombardimoni, Qazzofiy o‘ldirildi; fuqarolar urushi",""]]},
+ {k:"fact",tag:"5. Tropik Afrika",h:"«Sovuq urush»dan keyin",p:"Ikki blokning Afrikadagi ta’sir uchun kurashi tugadi. Demokratlashuv, fuqarolik jamiyati, bir partiyalikdan <b>ko‘ppartiyaviylikka</b> o‘tish boshlandi; marksizmga sodiq qolgan Efiopiyadagi Mengistu Xayle Mariam hukumati 1991-yili ag‘darildi."},
+ {k:"cases",tag:"6. Qonli mojarolar",h:"1989–2000-yillar",items:[["Liberiya, 1989","etnik fuqarolar urushi; 1 mln kishi qochoq",""],["Ruanda","tutsi va xutu kurashi genotsidga aylandi — 1 mln ga yaqin qurbon",""],["Burundi","1 mln ga yaqin qochoq",""],["Syerra-Leone","to‘ntarishlar va urush; BMT aralashuvi",""]]},
+ {k:"cases",tag:"7. Kongo DR",h:"Dunyoning eng qashshoq davlati",items:[["1997","Mobutu diktaturasi ag‘darildi",""],["Inqiroz","JAR, Angola, Namibiya, Uganda, Ruanda, Zimbabve aralashdi",""],["Bugun","qashshoqlik, korrupsiya, gender tengsizlik",""]]},
+ {k:"def",tag:"8. Atamalar",h:"Etno-konfessional mojaro",term:"Etno-konfessional mojaro",d:"etnik ziddiyat diniy ziddiyat bilan qo‘shilib ketgan mojaro shakli.",p:"<b>Gender tengsizlik</b> — erkaklar va ayollarning jamiyatdagi imkoniyatlari bir-biridan muhim farq qilishi."},
+ {k:"list",nb:1,tag:"9. XXI asr muammolari",h:"Afrika oldidagi sinovlar",items:["Dunyodagi eng qashshoq 30 davlatning asosiy qismi Afrikada.","Tibbiy xizmat deyarli yo‘q, ichimlik suvi sifatsiz, surunkali to‘yib ovqatlanmaslik.","Ko‘p mamlakatlarda jon boshiga daromad 1960-yildagidan ham pastga tushdi.","Demografik muammo: 2050-yilga kelib aholi 2 mlrd kishiga yetadi."]}
+],
+sims:[{type:"geomap",title:"Afrika xaritasi",task:"Mavzudagi davlatlarni toping, bosib o‘rganing va «Xaritadan top» o‘yinida sinang.",box:[-20,-36,53,38],
+  groups:[["Shimoliy Afrika","#e3a857"],["Mojarolar o‘choqlari","#d64550"],["Boshqa davlatlar","#38c3d3"]],
+  items:[["Egypt","Misr","Qadimgi sivilizatsiya; 2014-yildan prezident — Abdulfattoh as-Sisi.",0,[29.5,26.5],15],["Libya","Liviya","Qazzofiy davrida eng ta’minlangan aholi; 2016-yildan fuqarolar urushi.",0,[17.5,27],15],["Sudan","Sudan","Mintaqaning eng qoloq davlati; sanoatda aholining 5% i band.",0,[30,15.5],14],["Algeria","Jazoir","Shimoliy Afrika davlati.",0,[2.5,28],15],["Morocco","Marokash","Shimoliy Afrika davlati.",0,null,11],["Tunisia","Tunis","Shimoliy Afrika davlati.",0,null,10],["Rwanda","Ruanda","Tutsi va xutu mojarosi — genotsid, 1 mln ga yaqin qurbon.",1,null,10],["Burundi","Burundi","1 mln ga yaqin qochoq.",1,null,9],["Dem. Rep. Congo","Kongo DR","1997 — Mobutu diktaturasi ag‘darildi; BMT bo‘yicha eng qashshoq davlat.",1,[23.5,-3],15],["Liberia","Liberiya","1989 — etnik fuqarolar urushi.",1,null,10],["Sierra Leone","Syerra-Leone","To‘ntarishlar va urush; BMT aralashuvi.",1,null,10],["Ethiopia","Efiopiya","1991 — Mengistu Xayle Mariam hukumati ag‘darildi.",2,[39.5,8.5],14],["South Africa","JAR","BRIKS a’zosi; Kongo inqiroziga aralashgan.",2,[24,-30],14]],
+  cities:[["Qohira",31.24,30.04],["Tripoli",13.19,32.89],["Kinshasa",15.27,-4.44],["Addis-Abeba",38.75,9.03]]},
+ {type:"cards",title:"T-chizma: yutuqlar va muammolar",task:"Darslik topshirig‘i: kartalarni ochib, Afrika taraqqiyotidagi yutuqlar va muammolarni daftaringizda T-chizmaga ajrating.",cols:2,
+  items:[["Yutuq: demokratlashuv","Ko‘ppartiyaviylikka o‘tish.","1990-yillardan bir partiyali tizimlardan voz kechildi, fuqarolik jamiyati shakllana boshladi.","+"],["Muammo: mojarolar","Liberiya, Ruanda, Kongo.","Etnik va etno-konfessional urushlar millionlab qurbon va qochoqlarga olib keldi.","−"],["Yutuq: Misr","Turizm, qishloq xo‘jaligi, madaniyat.","2030-yilgacha barqaror rivojlanish strategiyasi; ilm-fanga xarajat ortmoqda.","+"],["Muammo: qashshoqlik","Eng qashshoq 30 davlatning ko‘pi Afrikada.","Tibbiyot yo‘q, suv sifatsiz, ochlik; daromad 1960-yildan ham past.","−"],["Yutuq: XXI asr boshi","Ijobiy o‘zgarishlar boshlandi.","Ayrim davlatlarda iqtisodiy o‘sish va islohotlar.","+"],["Muammo: demografiya","2050 — 2 mlrd aholi.","Yuqori aholi o‘sishi ishsizlik va qashshoqlikni kuchaytiradi.","−"]]}],
+problems:[
+ {tag:"1-savol",text:"XXI asr boshida Misrning siyosiy hayotida islom fundamentalizmi qanday rol o‘ynadi?",v:{},given:[],find:"?",steps:["2011-yili H. Muborak iste’fosidan so‘ng «Musulmon birodarlar» nomzodi M. Mursiy saylovda g‘olib chiqdi.","Uning siyosati, avvalo, armiyada norozilik uyg‘otdi.","2013-yili Mursiy ag‘darildi; 2014-yildan general as-Sisi prezident."],answer:"Qisqa hukmronlik va harbiylar qaytishi"},
+ {tag:"2-savol",text:"Liviyadagi 2011-yilgi voqealar qanday oqibatlarga olib keldi?",v:{},given:[],find:"?",steps:["G‘alayonlar, muvaqqat hukumat NATOdan yordam so‘radi; NATO bombardimoni, Qazzofiy o‘ldirildi.","Tinchlik va farovonlik kelmadi: 2016-yili fuqarolar urushi boshlandi.","Iqtisodiy halokat; millionlab kishilar qochoqqa aylandi."],answer:"Rejim qulashi, urush, qochoqlar"}
+],
+games:[
+ {type:"match",title:"Davlat va voqea",pairs:[["Misr","2013 — M. Mursiy ag‘darildi"],["Liviya","42 yillik Qazzofiy hukmronligi"],["Ruanda","Tutsi va xutu genotsidi"],["Efiopiya","1991 — Mengistu hukumati ag‘darildi"],["Kongo DR","1997 — Mobutu rejimi ag‘darildi"]]},
+ {type:"bins",title:"Shimoliy yoki Tropik Afrika?",bins:[["Shimoliy Afrika","#e3a857"],["Tropik va Janubiy Afrika","#38c3d3"]],items:[["Misr",0,""],["Liberiya",1,""],["Liviya",0,""],["Ruanda",1,""],["Marokash",0,""],["Kongo DR",1,""]]},
+ {type:"tf",title:"Rost yoki yolg‘on?",qs:[["Qazzofiy davrida Liviyada bolalar o‘limi 9 barobar kamaydi.",true,""],["BMT Misrni dunyoning eng qashshoq davlati deb tan oldi.",false,"Kongo DRni"],["2050-yilga kelib Afrika aholisi 2 mlrd kishiga yetadi.",true,""]]}
+],
+test:[
+ ["Misr prezidenti Husni Muborak qachon iste’foga chiqdi?",["2011","2013","2014","2001"],""],
+ ["2014-yildan Misr prezidenti:",["Abdulfattoh as-Sisi","Muhammad Mursiy","Husni Muborak","Muammar Qazzofiy"],""],
+ ["Qazzofiy davrida Liviyada savodxonlik 10 yilda qanchaga yetdi?",["51%","27%","90%","75%"],""],
+ ["Ruandada genotsid qaysi xalqlar o‘rtasidagi kurash oqibati?",["Tutsi va xutu","Arablar va berberlar","Zulu va kosa","Amxara va oromo"],""],
+ ["BMT dunyoning eng qashshoq mamlakati deb tan olgan davlat:",["Kongo DR","Liviya","Misr","JAR"],""],
+ ["Liviyada fuqarolar urushi qachon boshlandi?",["2016","2011","1989","1997"],""]
+]});
+})();

@@ -9,7 +9,7 @@ window.PH_COURSES={
   book:{uz:"Jahon tarixi",ru:"Всемирная история"},
   authors:{uz:"XX asr oxiri — XXI asr birinchi choragi",ru:"Конец XX — первая четверть XXI века"},
   year:2025,
-  ready:[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24],
+  ready:[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26],
   kinds:"nnnnnnnnnnnnnnnnnnnnnnnnnnnnn",
   titles:{uz:["XX asr oxiri – XXI asr birinchi choragida xalqaro munosabatlar", "Sharqiy Yevropa mamlakatlarida demokratik inqiloblar va sotsialistik lagerning parchalanishi", "Sovet respublikalarida mustaqillikning e’lon qilinishi va SSSRning parchalanishi", "Rossiya Federatsiyasi", "Ukraina, Belarus va Moldova Respublikalari", "Kavkazorti davlatlari", "Markaziy Osiyo davlatlari", "G‘arb mamlakatlarida integratsiyalashuv jarayonlarining jadallashuvi", "Amerika Qo‘shma Shtatlari", "Germaniya Federativ Respublikasi", "Buyuk Britaniya", "Fransiya", "Italiya", "Osiyo, Afrika va Lotin Amerikasi mamlakatlari rivojlanishining asosiy yo‘nalishlari", "Xitoy Xalq Respublikasi", "Yaponiya va Koreya", "Janubi-sharqiy Osiyo mamlakatlari", "Hindiston Respublikasi", "Turkiya Respublikasi", "Eron Islom Respublikasi", "Pokiston va Afg‘oniston", "Suriya va Iroq", "Ko‘rfaz arab mamlakatlari", "Falastin va Isroil: ikki xalq uchun ikki davlat", "Lotin Amerikasi mamlakatlari", "Afrika mamlakatlari", "Globallashuv muammolari: harbiy, ekstremistik va ekologik xavf-xatarlar", "Barqaror rivojlanish va etno-ijtimoiy muammolar", "Ilmiy-texnik taraqqiyot: ilm-fan, adabiyot, san’at"]},
   ch:[
