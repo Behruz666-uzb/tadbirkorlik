@@ -69,4 +69,21 @@ F.markaziy=function(host,fd){
   {svg:scene(CB,fillAll(CA,"#2f8a8f"),[["Maslahat uchrashuvlari",70,46.3,30,"#ffe7a8",1.4]].concat(CAP.map(function(c){return [c[0],c[1],c[2]+1.1,22,"#fff",.4]})),"Markaziy Osiyo — yagona mintaqa",null,null,function(k){var T=G.p(CAP[0][1],CAP[0][2]),o='';CAP.slice(1).forEach(function(c,i){var p=G.p(c[1],c[2]);o+='<path d="M'+T[0]+' '+T[1]+'L'+p[0]+' '+p[1]+'" stroke="#ffe7a8" stroke-width="'+(4*k)+'" stroke-dasharray="'+(14*k)+' '+(10*k)+'" class="mfLb" style="animation-delay:'+(.6+i*.25)+'s"/>'});return o+CAP.map(function(c){return dot(c,k)}).join("")})}
  ];
  return F._player(host,S,fd,"markaziy")};
+
+/* ---------- Yevropa Ittifoqining kengayishi (8-mavzu) ---------- */
+var EU0=["Germany","France","Italy","Belgium","Netherlands","Luxembourg"],EU1=["Spain","Portugal","Ireland","Denmark","Greece","Austria","Sweden","Finland","United Kingdom"],
+ EU2=["Poland","Czechia","Slovakia","Hungary","Slovenia","Estonia","Latvia","Lithuania","Cyprus"],EU3=["Romania","Bulgaria","Croatia"],EUB=[-12,34,36,67];
+function _unusedStars(){var o='';for(var i=0;i<12;i++){var a=i/12*Math.PI*2,x=1440+Math.cos(a)*62,y=150+Math.sin(a)*62;o+='<path d="'+(function(cx,cy,r){var p="";for(var k=0;k<10;k++){var b=-Math.PI/2+k*Math.PI/5,rr=k%2?r*.4:r;p+=(k?"L":"M")+(cx+rr*Math.cos(b)).toFixed(1)+" "+(cy+rr*Math.sin(b)).toFixed(1)}return p+"Z"})(x,y,11)+'" fill="#ffd34d"/>'}
+ return '<g class="ap d1"><rect x="1340" y="80" width="200" height="140" rx="8" fill="#1d3f8a"/>'+o.replace(/1440\+/g,"")+'</g>'}
+function euFlag(){var o='<g class="ap d1"><rect x="1330" y="70" width="220" height="150" rx="8" fill="#1d4fa0" stroke="#fff" stroke-width="3"/>';for(var i=0;i<12;i++){var a=i/12*Math.PI*2,x=1440+Math.cos(a)*50,y=145+Math.sin(a)*50,p="";for(var k=0;k<10;k++){var b=-Math.PI/2+k*Math.PI/5,rr=k%2?4:10;p+=(k?"L":"M")+(x+rr*Math.cos(b)).toFixed(1)+" "+(y+rr*Math.sin(b)).toFixed(1)}o+='<path d="'+p+'Z" fill="#ffd34d"/>'}return o+'</g>'}
+F.yevroittifoq=function(host,fd){
+ function f(a){var o={};a.forEach(function(g){g[0].forEach(function(n,i){o[n]=[g[1],g[2]+i*.08]})});return o}
+ var S=[
+  {svg:scene(EUB,f([[EU0,"#e3a857",.3]]),[["1957 · Rim shartnomasi",8,47,30,"#ffe7a8",1.2]],"6 asoschi davlat",euFlag())},
+  {svg:scene(EUB,f([[EU0,"#e3a857",0],[EU1,"#38c3d3",.3]]),[["15 a’zo",0,40,36,"#fff",1.6]],"1996 · 15 a’zo",euFlag())},
+  {svg:scene(EUB,f([[EU0,"#e3a857",0],[EU1,"#38c3d3",0],[EU2,"#6f9cf0",.3]]),[["+10 · Kopengagen taklifi",22,57,28,"#cfe3ff",1.4]],"2004 · Sharqqa kengayish",euFlag())},
+  {svg:scene(EUB,f([[EU0,"#e3a857",0],[EU1,"#38c3d3",0],[EU2,"#6f9cf0",0],[EU3,"#a78bfa",.3]]),[["2002 · yevro",8,44,30,"#ffe7a8",1],["Shengen — 29 davlat",20,40,26,"#fff",1.6]],"Yevro va chegarasiz Yevropa",euFlag())},
+  {svg:scene(EUB,(function(){var o=f([[EU0,"#e3a857",0],[EU1.slice(0,8),"#38c3d3",0],[EU2,"#6f9cf0",0],[EU3,"#a78bfa",0]]);o["United Kingdom"]=["#e07a5f",.6];return o})(),[["Breksit",-3,55,34,"#ffd0c4",1],["27 davlat",14,49,36,"#fff",1.6]],"2020-yil 31-yanvar",euFlag())}
+ ];
+ return F._player(host,S,fd,"yevroittifoq")};
 })();
