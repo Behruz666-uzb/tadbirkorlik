@@ -219,6 +219,26 @@ S.bars=function(host,cfg){
    Kutubxona sahifasi uchun bezak (tarix.html)
    ========================================================= */
 if(window.PH_SUBJ&&PH_SUBJ.id==="tarix")PH_SUBJ.hero=function(){
+ return document.documentElement.getAttribute("data-course")==="t7"?heroT7():heroT11()};
+/* 7-sinf: Somoniylar maqbarasi, Ipak yo‘li karvoni, cho‘l va yulduzli osmon */
+function heroT7(){var G="#e0a35a",T="#3fb6a8",R="#c75b39",i,k;
+ var stars="";for(i=0;i<34;i++){var x=(i*137.5)%500+10,y=(i*61.3)%120+8;stars+='<circle cx="'+x.toFixed(0)+'" cy="'+y.toFixed(0)+'" r="'+(i%5?1:1.8)+'" fill="#f6ead6" opacity="'+(i%3?.35:.7)+'"/>'}
+ /* maqbara g‘isht terimi */
+ var br="";for(var y=0;y<6;y++)for(var x=0;x<6;x++){var X=206+x*18,Y=148+y*16,v=(x+y)%2;for(k=0;k<3;k++)br+=v?'<rect x="'+(X+1+k*5.6).toFixed(1)+'" y="'+(Y+1)+'" width="4" height="13" fill="'+G+'" opacity=".55"/>':'<rect x="'+(X+1)+'" y="'+(Y+1+k*5).toFixed(1)+'" width="15" height="3.6" fill="'+G+'" opacity=".55"/>'}
+ var camel=function(x,y,s,d){return '<g transform="translate('+x+' '+y+') scale('+s+')" fill="#0d0805"><g class="h7-cam" style="animation-delay:'+d+'s"><path d="M0 0q2-10 10-9 5-12 13-3 4-8 10-4 4-1 6-8l5-9q4-3 6 1l-3 6q-3 4-1 9 0 8-8 12v17h-3l-2-14q-6 2-13 1l-2 13h-3l-1-15q-8-4-11-6z"/><path d="M8 8v14h-3v-13zM14 9v13h-3v-12z"/></g></g>'};
+ return '<svg class="hero-art" viewBox="0 0 520 300" aria-hidden="true"><defs><linearGradient id="h7s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d2a33"/><stop offset=".62" stop-color="#3a2a22"/><stop offset="1" stop-color="#c7743f"/></linearGradient><radialGradient id="h7m"><stop offset="0" stop-color="#ffe6b0" stop-opacity=".9"/><stop offset="1" stop-color="#ffe6b0" stop-opacity="0"/></radialGradient><clipPath id="h7c"><rect x="8" y="4" width="504" height="292" rx="26"/></clipPath></defs>'+
+ '<g clip-path="url(#h7c)"><rect x="0" y="0" width="520" height="300" fill="url(#h7s)"/>'+stars+'<circle cx="420" cy="62" r="46" fill="url(#h7m)"/><circle cx="420" cy="62" r="17" fill="#ffe6b0"/>'+
+ /* uzoq tog‘lar */'<path d="M0 214l60-40 40 22 56-48 50 38 40-20 70 44 60-36 64 30 80-30v126H0z" fill="#2a1a12" opacity=".8"/>'+
+ /* maqbara */'<g><path d="M196 252V146h128v106z" fill="#5a3320"/>'+br+'<path d="M196 146h128" stroke="'+G+'" stroke-width="3"/><path d="M200 146q0-46 60-50 60 4 60 50z" fill="#6b3d26" stroke="'+G+'" stroke-width="2.5"/><path d="M252 96q8-14 16 0" fill="none" stroke="'+G+'" stroke-width="2"/>'+
+ [196,324].map(function(x){return '<path d="M'+(x-6)+' 146q6-14 12 0z" fill="#6b3d26" stroke="'+G+'" stroke-width="1.6"/>'}).join("")+
+ '<path d="M244 252v-40q16-22 32 0v40z" fill="#120a06" stroke="'+G+'" stroke-width="2.5"/><path d="M236 252v-46q24-34 48 0v46" fill="none" stroke="'+T+'" stroke-width="2" opacity=".8"/></g>'+
+ /* cho‘l qumtepalari */'<path d="M0 250q90-22 170-4t180-6 170 2v60H0z" fill="#b7652f"/><path d="M0 268q120-18 260 0t260-4v36H0z" fill="#8f4a22"/>'+
+ /* Ipak yo‘li */'<path class="h7-road" d="M18 286q120-40 240-30t250-30" fill="none" stroke="#ffe6b0" stroke-width="2.5" stroke-dasharray="2 9" stroke-linecap="round" opacity=".8"/>'+
+ camel(40,232,.95,0)+camel(92,236,.85,.3)+camel(138,240,.75,.6)+
+ '<text x="420" y="160" text-anchor="middle" fill="'+G+'" style="font:900 34px var(--f-h);letter-spacing:.04em">IV–XIII</text><text x="420" y="182" text-anchor="middle" fill="#f6ead6" opacity=".85" style="font:700 11px var(--f-m);letter-spacing:.3em">ASRLAR</text>'+
+ '<text x="420" y="214" text-anchor="middle" fill="'+T+'" style="font:800 12px var(--f-m);letter-spacing:.22em">BUYUK IPAK YO‘LI</text></g>'+
+ '<rect x="8" y="4" width="504" height="292" rx="26" fill="none" stroke="'+G+'" stroke-width="3" opacity=".7"/><rect x="16" y="12" width="488" height="276" rx="20" fill="none" stroke="'+R+'" stroke-width="1.5" opacity=".6"/></svg>'}
+function heroT11(){
  var G="#d9a441",st="";for(var j=0;j<3;j++)for(var i=0;i<3+j;i++){var cx=96-i*13,cy=12+j*11,p="";for(var k=0;k<10;k++){var a=-Math.PI/2+k*Math.PI/5,r=k%2?2.1:5;p+=(k?"L":"M")+(cx+r*Math.cos(a)).toFixed(1)+" "+(cy+r*Math.sin(a)).toFixed(1)}st+='<path d="'+p+'Z" fill="#fff"/>'}
  var rays="";for(var k=0;k<24;k++){var a=Math.PI+k*Math.PI/23,x=260+Math.cos(a)*175,y=176+Math.sin(a)*175;rays+='<path d="M260 176L'+x.toFixed(0)+' '+y.toFixed(0)+'" stroke="'+G+'" stroke-opacity="'+(k%2?.18:.32)+'" stroke-width="'+(k%2?2:4)+'"/>'}
  var tile="";for(var y=0;y<3;y++)for(var x=0;x<16;x++){var cx=36+x*30,cy=214+y*30;tile+='<path d="M'+cx+' '+(cy-11)+'L'+(cx+11)+' '+cy+'L'+cx+' '+(cy+11)+'L'+(cx-11)+' '+cy+'Z" fill="none" stroke="'+G+'" stroke-opacity=".35"/><rect x="'+(cx-7.5)+'" y="'+(cy-7.5)+'" width="15" height="15" fill="none" stroke="'+G+'" stroke-opacity=".35" transform="rotate(45 '+cx+' '+cy+') rotate(45 '+cx+' '+cy+')"/>'}

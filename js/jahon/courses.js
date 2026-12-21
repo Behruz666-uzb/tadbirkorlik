@@ -21,3 +21,6 @@ window.PH_COURSES={
   ]}
 };
 window.PH_ORDER=["j11"];
+
+/* darslik sahifalari (avtomatik) */
+PH_COURSES.j11.pg=[5,9,13,18,22,26,30,35,40,45,48,52,55,59,63,68,72,76,80,84,88,92,95,99,103,107,112,116,120];

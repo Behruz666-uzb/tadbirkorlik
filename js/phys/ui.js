@@ -35,6 +35,7 @@ U.confetti=function(){var c=document.createElement("canvas");c.className="pconf"
 
 /* ---------- ikonlar (24×24, chiziqli) ---------- */
 var I={
+ book:'<path d="M2 5.5Q7 3 12 6q5-3 10-.5V20q-5-2.5-10 .5Q7 17.5 2 20z"/><path d="M12 6v14.5"/>',
  back:'<path d="M15 5l-7 7 7 7"/>',next:'<path d="M9 5l7 7-7 7"/>',close:'<path d="M6 6l12 12M18 6L6 18"/>',
  lib:'<path d="M4 19V5a2 2 0 012-2h3v18H6a2 2 0 01-2-2zM9 3h5v18H9zM14 5l4-1 3 15-4 1z"/>',
  timer:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/>',dice:'<rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/>',

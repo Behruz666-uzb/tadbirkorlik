@@ -41,13 +41,32 @@ function titleOf(n){var T=COURSE.titles[RU?"ru":"uz"];return T[n-1]||""}
    KUTUBXONA
    ========================================================= */
 var libQ="";
-function hero(){return '<svg class="hero-art" viewBox="0 0 520 300" aria-hidden="true"><defs><radialGradient id="hgl" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fbbf24" stop-opacity=".9"/><stop offset="1" stop-color="#fbbf24" stop-opacity="0"/></radialGradient></defs>'+
+function hero(){var id=COURSE&&COURSE.id;return id==="f8"?heroF8():id==="f9"?heroF9():heroF10()}
+/* 8-sinf: elektr — zaryadlar, maydon chiziqlari, lampochka */
+function heroF8(){var Y="#fbbf24",C="#22d3ee",P="#f472b6",lines="",k;
+ for(k=0;k<9;k++){var a=(k-4)*0.32;lines+='<path class="h8-fl" style="animation-delay:'+(k*.25)+'s" d="M150 150C'+(190)+' '+(150-Math.sin(a)*150).toFixed(0)+' '+(330)+' '+(150-Math.sin(a)*150).toFixed(0)+' 370 150" fill="none" stroke="'+Y+'" stroke-width="2" opacity=".55" stroke-dasharray="6 8"/>'}
+ return '<svg class="hero-art" viewBox="0 0 520 300" aria-hidden="true"><defs><radialGradient id="h8p"><stop offset="0" stop-color="'+P+'" stop-opacity=".9"/><stop offset="1" stop-color="'+P+'" stop-opacity="0"/></radialGradient><radialGradient id="h8n"><stop offset="0" stop-color="'+C+'" stop-opacity=".9"/><stop offset="1" stop-color="'+C+'" stop-opacity="0"/></radialGradient><radialGradient id="h8b"><stop offset="0" stop-color="#fde68a"/><stop offset="1" stop-color="#fde68a" stop-opacity="0"/></radialGradient></defs>'+
+ '<g stroke="currentColor" opacity=".1">'+[0,1,2,3,4,5,6,7,8,9,10,11,12].map(function(i){return '<path d="M'+(i*40+20)+' 0V300"/>'}).join("")+'</g>'+lines+
+ '<circle cx="150" cy="150" r="54" fill="url(#h8p)"/><circle cx="150" cy="150" r="24" fill="'+P+'"/><path d="M138 150h24M150 138v24" stroke="#1b0a14" stroke-width="5" stroke-linecap="round"/>'+
+ '<circle cx="370" cy="150" r="54" fill="url(#h8n)"/><circle cx="370" cy="150" r="24" fill="'+C+'"/><path d="M358 150h24" stroke="#04202a" stroke-width="5" stroke-linecap="round"/>'+
+ '<g transform="translate(455 40)"><circle cy="10" r="38" fill="url(#h8b)" class="h8-glow"/><path d="M-16 10a16 16 0 1 1 32 0c0 8-6 12-7 20h-18c-1-8-7-12-7-20z" fill="#fde68a" stroke="'+Y+'" stroke-width="2"/><path d="M-6 10l3 4 3-6 3 6 3-4" fill="none" stroke="#b45309" stroke-width="1.8"/><rect x="-9" y="31" width="18" height="10" rx="2" fill="#94a3b8"/></g>'+
+ '<path class="h8-zap" d="M44 40l18 0-10 22 16 0-30 38 8-28-14 0z" fill="'+Y+'"/>'+
+ '<text x="260" y="270" text-anchor="middle" class="h-f" fill="currentColor" opacity=".6">F = k·q₁q₂ / r²</text><text x="70" y="250" class="h-f" fill="currentColor" opacity=".4">I = U/R</text></svg>'}
+/* 9-sinf: molekulyar fizika — idishdagi gaz molekulalari, termometr */
+function heroF9(){var R="#fb7185",A="#fbbf24",C="#22d3ee",m="",k;
+ for(k=0;k<16;k++){var x=80+(k*53)%190,y=80+(k*37)%150,dx=((k*29)%40)-20,dy=((k*17)%40)-20;m+='<circle r="'+(k%4?7:9)+'" fill="'+[R,A,C,"#a78bfa"][k%4]+'" cx="'+x+'" cy="'+y+'"><animate attributeName="cx" values="'+x+';'+(x+dx)+';'+x+'" dur="'+(1.6+k%5*.4)+'s" repeatCount="indefinite"/><animate attributeName="cy" values="'+y+';'+(y+dy)+';'+y+'" dur="'+(1.9+k%4*.5)+'s" repeatCount="indefinite"/></circle>'}
+ return '<svg class="hero-art" viewBox="0 0 520 300" aria-hidden="true"><g stroke="currentColor" opacity=".1">'+[0,1,2,3,4,5,6,7].map(function(i){return '<path d="M0 '+(i*40+10)+'H520"/>'}).join("")+'</g>'+
+ '<rect x="56" y="56" width="240" height="200" rx="16" fill="none" stroke="currentColor" stroke-width="4" opacity=".55"/><rect x="56" y="40" width="240" height="22" rx="6" fill="'+R+'" opacity=".7" class="h9-pis"/>'+m+
+ '<g transform="translate(360 40)"><rect x="-12" y="0" width="24" height="190" rx="12" fill="none" stroke="currentColor" stroke-width="3" opacity=".6"/><rect x="-5" y="60" width="10" height="132" rx="5" fill="'+R+'" class="h9-mer"/><circle cy="206" r="22" fill="'+R+'"/>'+[0,1,2,3,4,5].map(function(i){return '<path d="M16 '+(20+i*28)+'h12" stroke="currentColor" opacity=".5" stroke-width="2"/>'}).join("")+'</g>'+
+ '<path d="M420 230q14-26 0-52t0-52" fill="none" stroke="'+A+'" stroke-width="4" stroke-linecap="round" opacity=".8" class="h9-heat"/><path d="M450 230q14-26 0-52t0-52" fill="none" stroke="'+R+'" stroke-width="4" stroke-linecap="round" opacity=".6" class="h9-heat"/>'+
+ '<text x="420" y="285" text-anchor="middle" class="h-f" fill="currentColor" opacity=".6">pV = νRT</text><text x="176" y="290" text-anchor="middle" class="h-f" fill="currentColor" opacity=".4">Q = cmΔt</text></svg>'}
+function heroF10(){return '<svg class="hero-art" viewBox="0 0 520 300" aria-hidden="true"><defs><radialGradient id="hgl" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fbbf24" stop-opacity=".9"/><stop offset="1" stop-color="#fbbf24" stop-opacity="0"/></radialGradient></defs>'+
  '<g class="h-grid" stroke="currentColor" opacity=".12">'+[0,1,2,3,4,5,6,7,8,9,10,11,12].map(function(i){return '<path d="M'+(i*40+20)+' 0V300"/>'}).join("")+[0,1,2,3,4,5,6,7].map(function(i){return '<path d="M0 '+(i*40+10)+'H520"/>'}).join("")+'</g>'+
  /* atom */'<g transform="translate(150 150)"><circle r="46" fill="url(#hgl)"/><circle r="11" fill="#fbbf24"/>'+[0,60,120].map(function(a,i){return '<g transform="rotate('+a+')"><ellipse rx="92" ry="30" fill="none" stroke="'+["#22d3ee","#a78bfa","#f472b6"][i]+'" stroke-width="3" opacity=".9"/><circle r="6" fill="'+["#22d3ee","#a78bfa","#f472b6"][i]+'" class="h-e e'+i+'"><animateMotion dur="'+(3+i)+'s" repeatCount="indefinite" path="M92 0A92 30 0 1 1 -92 0A92 30 0 1 1 92 0"/></circle></g>'}).join("")+'</g>'+
  /* mayatnik */'<g transform="translate(400 40)"><path d="M-40 0H40" stroke="currentColor" stroke-width="4" opacity=".5"/><g class="h-pend"><path d="M0 0V150" stroke="currentColor" stroke-width="2.5" opacity=".7"/><circle cy="160" r="16" fill="#22d3ee"/></g></g>'+
  /* to‘lqin */'<path class="h-wave" d="M250 260q20-30 40 0t40 0 40 0 40 0 40 0 40 0" fill="none" stroke="#a78bfa" stroke-width="3.5" stroke-linecap="round"/>'+
  /* formula */'<text x="300" y="70" class="h-f" fill="currentColor" opacity=".55">F = ma</text><text x="270" y="215" class="h-f" fill="currentColor" opacity=".4">T = 2π√(l/g)</text></svg>'}
-function courseSw(){var m=myCourses();if(m.length<2)return "";return '<div class="csw" role="tablist">'+m.map(function(id){var c=PH_COURSES[id];return '<button class="csw-b'+(id===COURSE.id?" on":"")+'" data-course="'+id+'">'+ic("atom")+esc(L(c.label))+'</button>'}).join("")+'</div>'}
+function courseSw(){var m=myCourses();if(m.length<2)return "";return '<div class="csw" role="tablist">'+m.map(function(id){var c=PH_COURSES[id];return '<button class="csw-b'+(id===COURSE.id?" on":"")+'" data-course="'+id+'">'+ic(SJ.ic||"atom")+esc(L(c.label))+'</button>'}).join("")+'</div>'}
 function subjectBtn(){var s=subjects();return s.length>1?'<button class="pbtn ghost" id="subjBtn">'+ic("grid")+'<span>'+tr("Fanlar")+'</span></button>':""}
 function renderLib(){var m=$("#pmain"),c=COURSE,seen=seenList();
  var h='<section class="lib"><div class="lhero"><div class="lh-t"><div class="eyebrow">'+esc(L(c.label))+' · '+esc(L(c.authors))+'</div><h1>'+esc(L(c.book))+'<em>'+esc(L(c.label))+'</em></h1>'+
@@ -56,8 +75,8 @@ function renderLib(){var m=$("#pmain"),c=COURSE,seen=seenList();
  '<div class="legend">'+["n","p","l","a"].filter(function(k){return COURSE.kinds.indexOf(k)>=0}).map(function(k){return '<span class="lg k-'+k+'">'+ic(KIND[k].ic)+tr(KIND[k].t)+'</span>'}).join("")+'</div></div>'+(SJ.hero?SJ.hero():hero())+'</div>';
  c.ch.forEach(function(ch){var items=[];for(var n=ch.from;n<=ch.to;n++){var t=titleOf(n);if(libQ&&(n+" "+t).toLowerCase().indexOf(libQ.toLowerCase())<0)continue;items.push(n)}
   if(!items.length)return;
-  h+='<div class="lch" style="--c:'+ch.c+'"><div class="lch-h"><span class="lch-n">'+ch.n+'</span>'+ic(ch.ic,"lch-ic")+'<h2>'+esc(L(ch))+'</h2><small>'+ch.from+'–'+ch.to+'</small></div><div class="ltiles">'+
-  items.map(function(n){var k=kindOf(n),r=ready(n),s=seen.indexOf(n)>=0;return '<button class="lt k-'+k+(r?"":" soon")+(s?" seen":"")+'" data-open="'+n+'"><span class="lt-n">'+n+'</span><span class="lt-k">'+ic(KIND[k].ic)+'</span><b>'+esc(titleOf(n))+'</b>'+(r?(s?'<span class="lt-s">'+ic("check")+'</span>':''):'<span class="lt-soon">'+ic("lock")+tr("tez kunda")+'</span>')+'</button>'}).join("")+'</div></div>'});
+  h+='<div class="lch" style="--c:'+ch.c+'"><div class="lch-h"><span class="lch-n">'+ch.n+'</span>'+ic(ch.ic,"lch-ic")+'<h2>'+esc(L(ch))+'</h2><small>'+chRange(ch)+'</small></div><div class="ltiles">'+
+  items.map(function(n){var k=kindOf(n),r=ready(n),s=seen.indexOf(n)>=0,d=String(dn(n));return '<button class="lt k-'+k+(r?"":" soon")+(s?" seen":"")+'" data-open="'+n+'"><span class="lt-n'+(d.indexOf("–")>0?" two":"")+'">'+d+'</span><span class="lt-k">'+ic(KIND[k].ic)+'</span><b>'+esc(titleOf(n))+'</b><span class="lt-bk">'+ic("book")+'<span>'+bookRef(n)+'</span></span>'+(r?(s?'<span class="lt-s">'+ic("check")+'</span>':''):'<span class="lt-soon">'+ic("lock")+tr("tez kunda")+'</span>')+'</button>'}).join("")+'</div></div>'});
  m.innerHTML=h+'</section>';
  var q=$("#libQ");q.oninput=function(){libQ=q.value;var p=q.selectionStart;renderLib();var q2=$("#libQ");q2.focus();try{q2.setSelectionRange(p,p)}catch(e){}};
  $$("[data-open]",m).forEach(function(b){b.onclick=function(){var n=+b.dataset.open;if(!ready(n)){soon(n);return}nav("t"+U.pad(n))}});
@@ -90,7 +109,7 @@ function nextReady(n){for(var k=n+1;k<=COURSE.titles.uz.length;k++)if(ready(k))r
 function prevReady(n){for(var k=n-1;k>=1;k--)if(ready(k))return k;return 0}
 function sheetP(v){var sh=$("#psheet");sh.hidden=!v;$("#pdock").classList.toggle("sheet-open",v)}
 function fillSheet(t,secs,cur){var sh=$("#psheet"),ch=chOf(t.n),pv=prevReady(t.n),nx=nextReady(t.n);
- sh.innerHTML='<div class="sheet" style="--c:'+ch.c+'"><div class="sheet-h"><div><small>'+tr("Mavzu")+' '+t.n+'</small><b>'+esc(t.title)+'</b></div><button class="pbtn ghost icon" id="shX" aria-label="'+tr("Yopish")+'">'+ic("close")+'</button></div><div class="sheet-grid">'+
+ sh.innerHTML='<div class="sheet" style="--c:'+ch.c+'"><div class="sheet-h"><div><small>'+tr("Mavzu")+' '+dn(t.n)+'</small><b>'+esc(t.title)+'</b></div><button class="pbtn ghost icon" id="shX" aria-label="'+tr("Yopish")+'">'+ic("close")+'</button></div><div class="sheet-grid">'+
   secs.map(function(s,k){return '<button class="sg'+(s.id===cur?" on":"")+'" data-go="t'+U.pad(t.n)+'-'+s.id+'" style="animation-delay:'+(k*.03)+'s"><span class="ic">'+ic(s.ic)+'</span><span class="t"><small>'+(k+1)+'-'+tr("qism")+'</small><b>'+tr(s.t)+'</b></span></button>'}).join("")+
   (pv?'<button class="sg alt" data-go="t'+U.pad(pv)+'"><span class="ic">'+ic("back")+'</span><span class="t"><small>'+tr("Oldingi mavzu")+'</small><b>'+esc(titleOf(pv))+'</b></span></button>':'')+
   (nx?'<button class="sg alt" data-go="t'+U.pad(nx)+'"><span class="ic">'+ic("next")+'</span><span class="t"><small>'+tr("Keyingi mavzu")+'</small><b>'+esc(titleOf(nx))+'</b></span></button>':'')+
@@ -113,6 +132,12 @@ var SECDEF=[
  {id:"test",t:"Yakuniy test",ic:"test",has:function(t){return t.test&&t.test.length}}
 ];
 function dn(n){return (COURSE&&COURSE.les&&COURSE.les[n-1])||n}
+/* darslikdagi mavzu raqami va sahifasi: kutubxona kartalari uchun */
+function pgOf(n){return (COURSE&&COURSE.pg&&COURSE.pg[n-1])||0}
+function bookRef(n){var d=String(dn(n)),p=pgOf(n),two=d.indexOf("–")>0;
+ if(RU)return tr("Darslik")+": "+(two?"темы ":"тема ")+d+(p?" · с. "+p:"");
+ return tr("Darslik")+": "+d+(two?"-mavzular":"-mavzu")+(p?" · "+p+"-bet":"")}
+function chRange(ch){var a=String(dn(ch.from)).split("–")[0],b=String(dn(ch.to)).split("–").pop();return RU?"темы "+a+"–"+b:a+"–"+b+"-mavzular"}
 function secsOf(t){return SECDEF.filter(function(s){return s.has(t)})}
 function renderLesson(n,sec){var m=$("#pmain");m.innerHTML='<div class="lesson-load"><div class="spin"></div></div>';
  loadTopic(n).then(function(t){if(!t)throw 0;var secs=secsOf(t);if(!secs.some(function(s){return s.id===sec}))sec=secs[0].id;
@@ -413,7 +438,7 @@ function myCourses(){var g=(PH.user&&PH.user.grades)||[];return PH_ORDER.filter(
 function pickCourse(){var mine=myCourses(),st=U.store(CKEY);if(st&&mine.indexOf(st)>=0)return PH_COURSES[st];
  return PH_COURSES[mine.indexOf("f10")>=0?"f10":(mine[0]||PH_ORDER[0])]}
 function switchCourse(id){if(COURSE&&COURSE.id===id)return;U.store(CKEY,id);location.hash="";location.reload()}
-function start(user){PH.user=user;COURSE=pickCourse();
+function start(user){PH.user=user;COURSE=pickCourse();document.documentElement.setAttribute("data-course",COURSE.id);
  var th=U.store("ph-theme");if(th)document.documentElement.setAttribute("data-theme",th);
  $("#pLoading").hidden=true;$("#papp").hidden=false;tools();U.teams.draw();
  loadScript(COURSE.dir+"/nb.js").catch(function(){}).then(route);
