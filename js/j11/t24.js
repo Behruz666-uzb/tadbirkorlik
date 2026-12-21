@@ -1,0 +1,41 @@
+/* Jahon tarixi 11 · 24-mavzu: Falastin va Isroil: ikki xalq uchun ikki davlat (darslik, 99–102-betlar) */
+(function(){
+PH.add({n:24,page:99,title:"Falastin va Isroil: ikki xalq uchun ikki davlat",video:"",
+hook:{q:"Arab davlatlari orasida ta’lim darajasi eng yuqori bo‘lgan xalq qaysi?",
+ a:"<b>Falastin xalqi.</b> Aholining 90% dan ortig‘i savodli, 18–30 yoshli yoshlarning 33% i oliy o‘quv yurtlarida tahsil oladi. Shunga qaramay mintaqada barqarorlik hamon o‘rnatilmagan."},
+goals:["1947–1948-yillardagi BMT qarori va muammoning kelib chiqishini bilish","1990-yillardagi tinchlik jarayoni (Madrid, Oslo) bosqichlarini tushuntirish","Isroilning ijtimoiy-iqtisodiy rivojlanishini tavsiflash","XXI asrdagi mojarolar va O‘zbekiston pozitsiyasini bayon qilish"],
+theory:[
+ {k:"fact",tag:"1. Muammoning boshlanishi",h:"1947–1948",p:"1947-yili BMT rezolyutsiyasiga ko‘ra Falastinda ikki davlat — yahudiylarning <b>Isroil</b> va arablarning <b>Falastin</b> davlatlarini tuzish tavsiya etildi. Arab aholisi rejani adolatsiz deb hisobladi va falastin xalqi o‘z davlati uchun kurash boshladi. Kurashga <b>FOQT</b> boshchilik qildi, uzoq yillar uni Yosir Arofat boshqardi."},
+ {k:"cases",tag:"2. Tinchlik jarayoni",h:"1990-yillar",items:[["1991","Madriddagi Yaqin Sharq konferensiyasi; Osloda muzokaralar",""],["1993","Isroil va FOQT bir-birini tan oldi; Vashington kelishuvi",""],["1994","Falastin milliy ma’muriyati (markazi — Ramalloh)",""],["1994","Y. Arofat va I. Rabin — Nobel tinchlik mukofoti",""]]},
+ {k:"cases",tag:"3. Qarama-qarshiliklar",h:"Murosaga to‘siqlar",items:[["1987","Birinchi intifada muzokaralarga turtki bo‘ldi",""],["1995","muvaqqat bitim; I. Rabin mutaassib tomonidan o‘ldirildi",""],["1996-yil yanvar","Arofat boshchiligida Falastin qonunchilik kengashi",""],["Muxoliflar","«Hamas», «Islom jihodi», «Hizbulloh» kelishuvlarga qarshi",""]]},
+ {k:"cases",tag:"4. Isroil iqtisodiyoti",h:"Postindustrial model",items:[["Asos","rivojlangan harbiy sanoat: elektronika, olmosga ishlov berish",""],["1990-yillar","sobiq SSSRdan 600 ming kishi ko‘chib keldi",""],["Yordam","AQSH har yili 3 mlrd dollar beminnat yordam beradi",""],["Bugun","agrar-industrial, texnologiya eksporti o‘smoqda",""]]},
+ {k:"cases",tag:"5. XXI asr",h:"Muzokaralar va urushlar",items:[["2000","Kemp-Devid muzokaralari — Quddus masalasida kelishilmadi",""],["2003","BMT, AQSH, Rossiya, YI vositachiligida «Yo‘l xaritasi»",""],["2005–2006","Isroil G‘azodan chiqdi; «Hamas» saylovda g‘olib",""],["2006","Isroil — «Hamas» va «Hizbulloh» o‘rtasida janglar",""]]},
+ {k:"cases",tag:"6. Falastin davlatchiligi",h:"Xalqaro tan olinish",items:[["Arofatdan keyin","Mahmud Abbos Falastin avtonomiyasi raisi",""],["2012","BMTda kuzatuvchi davlat maqomi",""],["2017","Falastinni 140 ga yaqin davlat tan oldi",""],["15-noyabr","Falastin davlati e’lon qilingan kun — milliy bayram",""]]},
+ {k:"fact",tag:"7. So‘nggi yillar",h:"2022–2025",p:"2022-yil dekabrida «Likud» bloki g‘alabasidan so‘ng <b>Binyamin Netanyaxu</b> yana bosh vazir bo‘ldi. 2023-yili G‘azodagi «Hamas» va boshqa qurolli guruhlar bilan urush boshlandi; minglab falastinliklar va isroilliklar halok bo‘ldi. BMT va ko‘plab davlatlar tinch aholi qurbonlarini qoraladi. 2025-yil iyunida Isroil — Eron «o‘n ikki kunlik urushi» bo‘ldi."},
+ {k:"law",tag:"8. O‘zbekiston pozitsiyasi",h:"Arab-islom sammiti, 2024-yil noyabr",q:"Aminmanki, bu qadimiy va boy tarixga ega xalq 1967-yildagi chegaralar doirasida, poytaxti Sharqiy Quddus bo‘lgan mustaqil va ozod davlatini tuzishga to‘la haqlidir.",src:"Sh. M. Mirziyoyev, Arab-islom sammitidagi nutqidan",p:""},
+ {k:"list",nb:1,tag:"9. Insonparvarlik yordami",h:"O‘zbekiston tashabbusi",items:["O‘zbekiston muammoni tinchlik va diplomatiya yo‘li bilan hal etishni qo‘llab-quvvatlaydi.","Saudiya tashabbusi bilan tuzilgan «Ikki davlat yechimi uchun global alyans»ni ma’qullaydi.","Toshkent — Misr — Toshkent charter reysi bilan 100 nafar falastinlik bola va ayol davolanishga olib kelindi."]}
+],
+sims:[{type:"geomap",title:"Yaqin Sharq: Falastin va Isroil",task:"Isroil, Falastin va qo‘shni davlatlarni toping. G‘azo sektori va Iordan daryosining g‘arbiy sohiliga e’tibor bering.",box:[31.5,28.5,39.5,34.8],
+  groups:[["Isroil","#6f9cf0"],["Falastin hududlari","#2fb35a"],["Qo‘shni arab davlatlari","#e3a857"]],
+  items:[["Israel","Isroil","Rivojlangan agrar-industrial davlat; harbiy sanoat va texnologiyalar.",0,[34.85,31.2],14],["Palestine","Falastin","G‘azo sektori va Iordan daryosining g‘arbiy sohili; 2012-yildan BMTda kuzatuvchi davlat.",1,[35.35,32],12],["Egypt","Misr","G‘azo bilan chegaradosh; Toshkent — Misr — Toshkent insonparvarlik reysi.",2,[32.5,29.5],14],["Jordan","Iordaniya","Sharqiy qo‘shni.",2,[37,31],14],["Lebanon","Livan","«Hizbulloh» faoliyat yuritadigan shimoliy qo‘shni.",2,[35.8,33.9],11],["Syria","Suriya","Jo‘lon tepaliklari masalasi.",2,[37.5,33.5],13]],
+  cities:[["Quddus",35.21,31.77],["Tel-Aviv",34.78,32.08],["G‘azo",34.45,31.5],["Ramalloh",35.2,31.9]]},
+ {type:"timeline",title:"Tinchlik yo‘lidagi bosqichlar",task:"Voqealarni oching va «Sanani top» bilan sinang.",
+  events:[["1947","BMT rezolyutsiyasi","Ikki davlat — Isroil va Falastinni tuzish tavsiya etildi.","key"],["1987","Birinchi intifada","Muzokaralarga turtki bergan xalq qo‘zg‘oloni."],["1991","Madrid","Yaqin Sharq bo‘yicha xalqaro konferensiya."],["1993","O‘zaro tan olish","Isroil va FOQT bir-birini tan oldi.","key"],["1994","Nobel mukofoti","Arofat va Rabin; Falastin milliy ma’muriyati tuzildi."],["1995","Rabin o‘ldirildi","Mutaassib yahudiy tomonidan."],["2000","Kemp-Devid","Quddus masalasida kelishuvga erishilmadi."],["2003","«Yo‘l xaritasi»","BMT, AQSH, Rossiya va YI vositachiligida."],["2012","BMT maqomi","Falastin — kuzatuvchi davlat."],["2023","G‘azodagi urush","Minglab qurbonlar; xalqaro hamjamiyat tinchlikka chaqirmoqda."]]}],
+problems:[
+ {tag:"1-savol",text:"Sizningcha, Falastin — Isroil mojarosining tinch yo‘l bilan hal bo‘lishi uchun qanday shart-sharoitlar kerak?",v:{},given:[],find:"?",steps:["Ikki tomonning bir-birini tan olishi va zo‘ravonlikdan voz kechishi (1993-yilgi tajriba).","Chegaralar, Quddus, qochoqlar masalalarida xalqaro huquq asosidagi murosa.","Xalqaro vositachilik va insonparvarlik yordami; «ikki xalq uchun ikki davlat» tamoyili."],answer:"O‘zaro tan olish, murosa, xalqaro kafolat"},
+ {tag:"2-savol",text:"Falastinda savodxonlik yuqori bo‘lishiga qaramay barqarorlikka erishilmasligining sabablari nimada deb o‘ylaysiz?",v:{},given:[],find:"?",steps:["Hududiy va siyosiy muammo hal etilmagan: davlat chegaralari, Quddus maqomi.","Falastin tashkilotlari ichidagi bo‘linish (FOQT va «Hamas»).","Takroriy urushlar va tashqi kuchlar manfaatlari."],answer:"Siyosiy muammo ta’lim bilan hal bo‘lmaydi"}
+],
+games:[
+ {type:"match",title:"Shaxs va voqea",pairs:[["Yosir Arofat","FOQT rahbari, Nobel mukofoti"],["Is’hoq Rabin","1995-yili o‘ldirilgan bosh vazir"],["Bill Klinton","Kemp-Devid muzokaralari (2000)"],["Mahmud Abbos","Falastin avtonomiyasi raisi"],["Binyamin Netanyaxu","«Likud» yetakchisi"]]},
+ {type:"order",title:"Xronologiya",rounds:[{q:"Tartiblang",items:["Madrid konferensiyasi","Isroil va FOQT bir-birini tan oldi","Falastin milliy ma’muriyati","Kemp-Devid muzokaralari","«Yo‘l xaritasi»"],why:"1991 → 1993 → 1994 → 2000 → 2003"}]},
+ {type:"tf",title:"Rost yoki yolg‘on?",qs:[["1990-yillarda sobiq SSSRdan 600 ming kishi Isroilga ko‘chib keldi.",true,""],["Kemp-Devidda Quddus masalasida kelishuvga erishildi.",false,"kelishuvga erishilmadi"],["2017-yilga kelib Falastinni 140 ga yaqin davlat tan oldi.",true,""]]}
+],
+test:[
+ ["Ikki davlat tuzishni tavsiya etgan BMT qarori yili:",["1947","1967","1993","1948"],""],
+ ["Isroil va FOQT bir-birini tan olgani qachon e’lon qilindi?",["1993","1991","1995","2000"],""],
+ ["Falastin milliy ma’muriyatining siyosiy markazi:",["Ramalloh","G‘azo","Quddus","Hevron"],""],
+ ["1994-yili Nobel tinchlik mukofotini olganlar:",["Y. Arofat va I. Rabin","M. Abbos va A. Sharon","B. Klinton va E. Barak","B. Netanyaxu va Y. Arofat"],""],
+ ["Falastin BMTda kuzatuvchi davlat maqomini qachon oldi?",["2012","2003","2017","2006"],""],
+ ["O‘zbekiston davolash uchun olib kelgan falastinlik bola va ayollar soni:",["100 nafar","500 nafar","1000 nafar","50 nafar"],""]
+]});
+})();
