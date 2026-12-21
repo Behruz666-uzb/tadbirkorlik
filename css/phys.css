@@ -485,3 +485,7 @@ input[type=range]::-moz-range-thumb{width:1.4rem;height:1.4rem;border-radius:50%
 .lsn-timer>svg{width:1.6em;height:1.6em;color:#2fb35a}.lsn-timer span{display:grid;text-align:left;line-height:1.15}
 .lsn-timer b{font:800 1.35rem var(--f-h);font-variant-numeric:tabular-nums lining-nums}.lsn-timer small{font-size:.78rem;opacity:.75;max-width:230px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lsn-timer i svg{width:1em;height:1em;opacity:.5}.lsn-timer.warn>svg,.lsn-timer.warn b{color:#e3a857}.lsn-timer.over>svg,.lsn-timer.over b{color:#e5484d}.lsn-timer.ask{border-color:#e5484d}
+.pl-btns{display:flex;gap:.5rem;flex-wrap:wrap}
+.pl-les{margin-top:.6rem}.pl-les+.pl-les{margin-top:.8rem;padding-top:.8rem;border-top:1px dashed var(--line2)}
+.pl-lh{display:inline-block;font:800 .8rem var(--f-h);letter-spacing:.08em;text-transform:uppercase;color:var(--c);margin-bottom:.4rem}
+.pl-bar span.brk{margin-left:6px;box-shadow:-6px 0 0 0 var(--panel)}
