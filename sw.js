@@ -1,7 +1,7 @@
 /* Fizika darsliklari uchun oflayn rejim (faqat fizika fayllari keshlanadi; Iqtisod sahifalariga tegmaydi).
    Strategiya: avval tarmoq, internet bo‘lmasa — keshdagi nusxa. /api so‘rovlari keshlanmaydi. */
-var CACHE="phys-v19";
-var CORE=["fizika.html","css/phys.css","js/config.js","js/phys/courses.js","js/f10/nb.js","js/phys/i18n.js","js/phys/ui.js","js/phys/sims.js","js/phys/sims2.js","js/phys/sims3.js","js/phys/sims4.js","js/phys/sims5.js","js/phys/sims6.js","js/phys/sims7.js","js/phys/sims8.js","js/phys/sims9.js","js/phys/sims10.js","js/phys/sims11.js","js/phys/sims12.js","js/phys/sims13.js","js/phys/sims14.js","js/phys/sims15.js","js/phys/games.js","js/phys/games2.js","js/phys/films.js","js/phys/films8.js","js/phys/films9.js","js/phys/app.js"];
+var CACHE="phys-v20";
+var CORE=["fizika.html","css/phys.css","js/config.js","js/phys/courses.js","js/f10/nb.js","js/phys/i18n.js","js/phys/ui.js","js/phys/sims.js","js/phys/sims2.js","js/phys/sims3.js","js/phys/sims4.js","js/phys/sims5.js","js/phys/sims6.js","js/phys/sims7.js","js/phys/sims8.js","js/phys/sims9.js","js/phys/sims10.js","js/phys/sims11.js","js/phys/sims12.js","js/phys/sims13.js","js/phys/sims14.js","js/phys/sims15.js","js/phys/sims16.js","js/phys/games.js","js/phys/games2.js","js/phys/films.js","js/phys/films8.js","js/phys/films9.js","js/phys/app.js"];
 self.addEventListener("install",function(e){e.waitUntil(caches.open(CACHE).then(function(c){return c.addAll(CORE)}).catch(function(){}).then(function(){return self.skipWaiting()}))});
 self.addEventListener("activate",function(e){e.waitUntil(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k.indexOf("phys-")===0&&k!==CACHE}).map(function(k){return caches.delete(k)}))}).then(function(){return self.clients.claim()}))});
 function mine(u){if(u.origin===self.location.origin){var p=u.pathname;return /\/(fizika\.html|css\/phys\.css|js\/config\.js|js\/phys\/|js\/f\d+\/)/.test(p)}

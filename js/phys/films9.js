@@ -175,4 +175,112 @@ F.cloud=function(host,fd){var R=PL.ru;
  ];
  return F._player(host,S,fd,"cloud")};
 
+
+/* =========================================================
+   SEPIYA OVOZSIZ KINO (don, vinyetka, titr kartalari): Fizo tajribasi (T44)
+   ========================================================= */
+function silent(inner,card){return '<svg class="siS" '+VB+'><defs><filter id="sig"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 .2  0 0 0 0 .15  0 0 0 0 .1  0 0 0 .35 0"/></filter><radialGradient id="siv" cx="50%" cy="50%" r="70%"><stop offset="55%" stop-color="#000" stop-opacity="0"/><stop offset="100%" stop-color="#1a1008" stop-opacity=".85"/></radialGradient>'+
+ '<style>.siS .st{font-family:"Playfair Display","Georgia",serif;font-style:italic}.siS .fl{animation:siflk .18s steps(2) infinite}.siS .ap{animation:siap 1s ease both}.siS .d1{animation-delay:.8s}.siS .d2{animation-delay:1.6s}@keyframes siap{from{opacity:0}}@keyframes siflk{50%{opacity:.93}}@keyframes sirot{to{transform:rotate(360deg)}}@keyframes siscr{to{transform:translateY(900px)}}@keyframes sibeam{0%,100%{opacity:1}50%{opacity:.15}}</style></defs>'+
+ '<g class="fl"><rect width="1600" height="900" fill="#d9c49c"/>'+inner+'<rect width="1600" height="900" filter="url(#sig)"/><rect width="1600" height="900" fill="url(#siv)"/>'+
+ '<path d="M420 0V900" stroke="#3b2a17" stroke-width="2" opacity=".35" style="animation:siscr 2.5s linear infinite"/></g>'+
+ (card?'<g class="ap"><rect x="330" y="230" width="940" height="330" fill="#1c140c" stroke="#d9c49c" stroke-width="6"/><rect x="350" y="250" width="900" height="290" fill="none" stroke="#d9c49c" stroke-width="2"/><text x="800" y="'+(card[1]?375:415)+'" text-anchor="middle" class="st" font-size="58" fill="#f1e4c4">'+card[0]+'</text>'+(card[1]?'<text x="800" y="465" text-anchor="middle" class="st" font-size="44" fill="#cdb98f">'+card[1]+'</text>':'')+'</g>':'')+'</svg>'}
+function siWheel(x,y,r,spin){var t="";for(var i=0;i<36;i++){var a=i/36*Math.PI*2;t+='<rect x="'+(x+Math.cos(a)*r-9).toFixed(0)+'" y="'+(y+Math.sin(a)*r-14).toFixed(0)+'" width="18" height="28" fill="#3b2a17" transform="rotate('+(a*180/Math.PI+90).toFixed(0)+' '+(x+Math.cos(a)*r).toFixed(0)+' '+(y+Math.sin(a)*r).toFixed(0)+')"/>'}
+ return '<g style="transform-origin:'+x+'px '+y+'px;animation:sirot '+(spin||8)+'s linear infinite"><circle cx="'+x+'" cy="'+y+'" r="'+(r-10)+'" fill="none" stroke="#3b2a17" stroke-width="10"/>'+t+'<path d="M'+(x-r+20)+' '+y+'H'+(x+r-20)+'M'+x+' '+(y-r+20)+'V'+(y+r-20)+'" stroke="#3b2a17" stroke-width="8"/></g><circle cx="'+x+'" cy="'+y+'" r="16" fill="#3b2a17"/>'}
+function siMan(x,y){return '<g fill="#3b2a17"><circle cx="'+x+'" cy="'+(y-150)+'" r="34"/><path d="M'+(x-30)+' '+(y-185)+'h60v-20h-60z"/><path d="M'+(x-45)+' '+(y-110)+'h90l20 170h-130z"/><path d="M'+(x-20)+' '+(y+60)+'v80h14v-80zM'+(x+6)+' '+(y+60)+'v80h14v-80z"/></g>'}
+F.fizeau=function(host,fd){var R=PL.ru;
+ var hill='<path d="M0 640Q300 560 600 620T1200 580T1600 610V900H0Z" fill="#a88c5f"/>';
+ var S=[
+  {svg:silent(hill,[R?"Париж, 1849 год":"Parij, 1849-yil",R?"Ипполит Физо":"Ippolit Fizo"])},
+  {svg:silent(hill+siMan(260,560)+siWheel(420,420,90,10)+'<circle cx="160" cy="420" r="24" fill="#fff6d8"/><path d="M180 420H1380" stroke="#fff6d8" stroke-width="10" class="ap d1"/><path d="M1380 300V540" stroke="#3b2a17" stroke-width="16"/><text x="900" y="380" text-anchor="middle" class="st ap d2" font-size="52" fill="#3b2a17">l = 8,6 km</text>')},
+  {svg:silent(hill+siMan(260,560)+siWheel(420,420,90,10)+'<path d="M180 420H1380" stroke="#fff6d8" stroke-width="10"/><path d="M1380 440H440" stroke="#fff6d8" stroke-width="8" stroke-dasharray="30 14" class="ap d1"/><path d="M1380 300V540" stroke="#3b2a17" stroke-width="16"/><text x="900" y="520" text-anchor="middle" class="st ap d2" font-size="48" fill="#3b2a17">'+(R?"свет вернулся":"nur qaytdi")+'</text>')},
+  {svg:silent(hill+siMan(260,560)+siWheel(420,420,90,1.2)+'<path d="M180 420H1380" stroke="#fff6d8" stroke-width="10" style="animation:sibeam .5s infinite"/><path d="M1380 300V540" stroke="#3b2a17" stroke-width="16"/><text x="900" y="350" text-anchor="middle" class="st ap d1" font-size="56" fill="#3b2a17">ν = 12,67 s⁻¹ · N = 720</text><text x="900" y="520" text-anchor="middle" class="st ap d2" font-size="52" fill="#3b2a17">'+(R?"темно!":"qorong‘i!")+'</text>')},
+  {svg:silent(hill,["c = 4Nlν","≈ 313 000 km/s"])}
+ ];
+ return F._player(host,S,fd,"fizeau")};
+
+/* =========================================================
+   NEON SINTVEYV (qorong‘i fon, porlovchi chiziqlar, perspektiv to‘r): nur tola (T47)
+   ========================================================= */
+function neon(inner,title){return '<svg class="neS" '+VB+'><defs><filter id="neg" filterUnits="userSpaceOnUse" x="0" y="0" width="1600" height="900"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><linearGradient id="nesky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b0221"/><stop offset="1" stop-color="#2d0b4e"/></linearGradient>'+
+ '<style>.neS .nt{font-family:"Orbitron","Exo 2",sans-serif;font-weight:800;letter-spacing:.08em}.neS .gl{filter:url(#neg)}.neS .ap{animation:neap .9s ease both}.neS .d1{animation-delay:.8s}.neS .d2{animation-delay:1.6s}@keyframes neap{from{opacity:0;transform:translateY(20px)}}@keyframes nedash{to{stroke-dashoffset:-400}}@keyframes negrid{to{transform:translateY(60px)}}</style></defs>'+
+ '<rect width="1600" height="900" fill="url(#nesky)"/><g opacity=".45" style="animation:negrid 1.5s linear infinite">'+Array.from({length:9},function(_,i){return '<path d="M0 '+(640+i*60)+'H1600" stroke="#ff2a6d" stroke-width="2"/>'}).join("")+'</g>'+Array.from({length:17},function(_,i){return '<path d="M800 600L'+(i*100)+' 900" stroke="#ff2a6d" stroke-width="2" opacity=".4"/>'}).join("")+
+ inner+(title?'<g class="ap"><text x="800" y="110" text-anchor="middle" class="nt gl" font-size="64" fill="#05d9e8">'+title+'</text></g>':'')+'</svg>'}
+function neFiber(y,bend){var top=y-50,bot=y+50;var d=bend?'M100 '+top+'Q800 '+(top-160)+' 1500 '+top:'M100 '+top+'H1500',d2=bend?'M100 '+bot+'Q800 '+(bot-160)+' 1500 '+bot:'M100 '+bot+'H1500';
+ return '<path d="'+d+'" stroke="#d1f7ff" stroke-width="6" fill="none" class="gl"/><path d="'+d2+'" stroke="#d1f7ff" stroke-width="6" fill="none" class="gl"/>'}
+function neZig(y,n,bend){var p="M100 "+y;for(var i=1;i<=n;i++){var x=100+i*1400/n,yy=(i%2?y-46:y+46);if(bend){var u=(x-100)/1400;yy-=4*80*u*(1-u)*2}p+="L"+x.toFixed(0)+" "+yy.toFixed(0)}return '<path d="'+p+'" stroke="#ff2a6d" stroke-width="8" fill="none" stroke-dasharray="60 20" class="gl" style="animation:nedash 1.2s linear infinite"/>'}
+F.fiber=function(host,fd){var R=PL.ru;
+ var S=[
+  {svg:neon(neFiber(420)+'<g class="ap d1"><text x="800" y="545" text-anchor="middle" class="nt" font-size="44" fill="#d1f7ff">⌀ 0,1 mm</text></g>',R?"ОПТОВОЛОКНО":"NUR TOLA")},
+  {svg:neon(neFiber(420)+'<path d="M100 420H700" stroke="#ff2a6d" stroke-width="8" class="gl" stroke-dasharray="60 20" style="animation:nedash 1.2s linear infinite"/><g class="ap d1"><text x="800" y="545" text-anchor="middle" class="nt" font-size="44" fill="#d1f7ff">'+(R?"ЛАЗЕР":"LAZER")+' →</text></g>',R?"ВХОД":"KIRISH")},
+  {svg:neon(neFiber(420)+neZig(420,10)+'<g class="ap d1"><text x="800" y="545" text-anchor="middle" class="nt gl" font-size="56" fill="#f9c80e">α > α₀</text></g>',R?"ПОЛНОЕ ОТРАЖЕНИЕ":"TO‘LA QAYTISH")},
+  {svg:neon(neFiber(460,true)+neZig(460,12,true)+'<g class="ap d1"><text x="800" y="560" text-anchor="middle" class="nt" font-size="44" fill="#d1f7ff">'+(R?"даже изогнутое":"egilgan bo‘lsa ham")+'</text></g>',R?"ИЗГИБ":"EGILISH")},
+  {svg:neon('<circle cx="800" cy="430" r="230" fill="none" stroke="#05d9e8" stroke-width="5" class="gl"/><path d="M590 430Q700 330 800 430T1010 430M640 300Q800 380 960 300M640 560Q800 480 960 560" stroke="#ff2a6d" stroke-width="5" fill="none" class="gl ap d1"/>',R?"ИНТЕРНЕТ ПЛАНЕТЫ":"SAYYORA INTERNETI")}
+ ];
+ return F._player(host,S,fd,"fiber")};
+
+/* =========================================================
+   CHIZMA (blueprint: ko‘k fon, oq chiziqlar, katak): linzada tasvir (T51)
+   ========================================================= */
+function bprint(inner,title){return '<svg class="bpS" '+VB+'><defs><pattern id="bpg" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="2"/></pattern>'+
+ '<style>.bpS .bt{font-family:"Courier New",monospace;font-weight:700}.bpS .dr{stroke-dasharray:1600;animation:bpdr 1.6s ease both}.bpS .ap{animation:bpap .8s ease both}.bpS .d1{animation-delay:.9s}.bpS .d2{animation-delay:1.8s}@keyframes bpdr{from{stroke-dashoffset:1600}}@keyframes bpap{from{opacity:0}}@keyframes bpfl{50%{transform:scaleY(.85)}}</style></defs>'+
+ '<rect width="1600" height="900" fill="#1d4e89"/><rect width="1600" height="900" fill="url(#bpg)"/><rect x="30" y="30" width="1540" height="840" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="4"/>'+inner+
+ (title?'<g class="ap"><rect x="1150" y="660" width="390" height="90" fill="#1d4e89" stroke="#fff" stroke-width="3"/><text x="1345" y="718" text-anchor="middle" class="bt" font-size="34" fill="#fff">'+title+'</text></g>':'')+'</svg>'}
+var BX=800,BY=430,BF=170;
+function bpBase(){return '<path d="M80 '+BY+'H1520" stroke="#fff" stroke-width="3" stroke-dasharray="20 10"/><path d="M'+BX+' 180V680" stroke="#9ad1ff" stroke-width="8"/><path d="M'+BX+' 180l-16 22h32zM'+BX+' 680l-16 -22h32z" fill="#9ad1ff"/>'+[-2,-1,1,2].map(function(k){var x=BX+k*BF;return '<circle cx="'+x+'" cy="'+BY+'" r="8" fill="#ffd166"/><text x="'+x+'" y="'+(BY+44)+'" text-anchor="middle" class="bt" font-size="30" fill="#ffd166">'+(Math.abs(k)===2?"2F":"F")+'</text>'}).join("")}
+function bpCandle(x,y,h,inv){var s=inv?-1:1;return '<path d="M'+x+' '+y+'V'+(y-s*h)+'" stroke="#fff" stroke-width="16"/><path d="M'+x+' '+(y-s*h-s*10)+'q-16 '+(-s*30)+' 0 '+(-s*60)+'q16 '+(s*30)+' 0 '+(s*60)+'z" fill="#ffb703" style="transform-origin:'+x+'px '+(y-s*h)+'px;animation:bpfl .6s infinite"/>'}
+F.lens=function(host,fd){var R=PL.ru;
+ var d=2.6*BF,h=140,f=d*BF/(d-BF),H=h*f/d,ox=BX-d,ix=BX+f;
+ var r1='<path class="dr" d="M'+ox+' '+(BY-h)+'H'+BX+'L'+ix.toFixed(0)+' '+(BY+H).toFixed(0)+'" stroke="#ff6b6b" stroke-width="5" fill="none"/>';
+ var r2='<path class="dr" d="M'+ox+' '+(BY-h)+'L'+ix.toFixed(0)+' '+(BY+H).toFixed(0)+'" stroke="#06d6a0" stroke-width="5" fill="none"/>';
+ var S=[
+  {svg:bprint(bpBase()+bpCandle(ox,BY,h),R?"ПРЕДМЕТ И ЛИНЗА":"BUYUM VA LINZA")},
+  {svg:bprint(bpBase()+bpCandle(ox,BY,h)+r1+'<text x="1000" y="300" class="bt ap d1" font-size="32" fill="#ff6b6b">'+(R?"∥ оси → через F":"o‘qqa ∥ → F dan")+'</text>',R?"ЛУЧ 1":"1-NUR")},
+  {svg:bprint(bpBase()+bpCandle(ox,BY,h)+r1+r2+'<text x="1000" y="250" class="bt ap d1" font-size="32" fill="#06d6a0">'+(R?"через O — прямо":"O dan — to‘g‘ri")+'</text>',R?"ЛУЧ 2":"2-NUR")},
+  {svg:bprint(bpBase()+bpCandle(ox,BY,h)+r1+r2+'<g class="ap d1">'+bpCandle(ix,BY,H,true)+'</g><text x="'+(ix+40).toFixed(0)+'" y="'+(BY+H+10).toFixed(0)+'" class="bt ap d2" font-size="30" fill="#fff">'+(R?"действ., перевёрн.":"haqiqiy, teskari")+'</text>',R?"ИЗОБРАЖЕНИЕ":"TASVIR")},
+  {svg:bprint('<g class="ap"><text x="800" y="380" text-anchor="middle" class="bt" font-size="110" fill="#fff">1/F = 1/d + 1/f</text></g><g class="ap d1"><text x="800" y="520" text-anchor="middle" class="bt" font-size="70" fill="#ffd166">K = f/d</text></g>',R?"ФОРМУЛА ЛИНЗЫ":"LINZA FORMULASI")}
+ ];
+ return F._player(host,S,fd,"lens")};
+
+/* =========================================================
+   MOZAIKA (rangli toshchalar, oltin choklar): ko‘z (T55)
+   ========================================================= */
+function mosaic(inner,title){
+ return '<svg class="moS" '+VB+'><defs><style>.moS .mt{font-family:"Cinzel","Georgia",serif;font-weight:700;letter-spacing:.06em}.moS .ap{animation:moap 1s ease both}.moS .d1{animation-delay:.8s}.moS .d2{animation-delay:1.6s}@keyframes moap{from{opacity:0}}</style><pattern id="motl" width="60" height="60" patternUnits="userSpaceOnUse"><rect x="1" y="1" width="28" height="28" fill="#e8dcc4"/><rect x="31" y="1" width="28" height="28" fill="#e2d4b8"/><rect x="1" y="31" width="28" height="28" fill="#dccfb2"/><rect x="31" y="31" width="28" height="28" fill="#ece3cf"/></pattern><pattern id="mop" width="24" height="24" patternUnits="userSpaceOnUse"><rect width="24" height="24" fill="none" stroke="#b08d57" stroke-width="3"/></pattern></defs>'+
+ '<rect width="1600" height="900" fill="#b08d57"/><rect width="1600" height="900" fill="url(#motl)"/>'+inner+'<rect x="20" y="20" width="1560" height="860" fill="none" stroke="#7a4f1f" stroke-width="24" stroke-dasharray="24 8"/>'+
+ (title?'<g class="ap"><text x="800" y="110" text-anchor="middle" class="mt" font-size="62" fill="#7a2e1f">'+title+'</text></g>':'')+'</svg>'}
+function moFill(d,col){return '<path d="'+d+'" fill="'+col+'"/><path d="'+d+'" fill="url(#mop)"/>'}
+function moEye(lens,img){return moFill("M500 450A300 260 0 1 0 1100 450A300 260 0 1 0 500 450Z","#f6f1e7")+moFill("M1050 260A300 260 0 0 1 1050 640L1010 610A260 230 0 0 0 1010 290Z","#c0392b")+moFill("M520 360Q470 450 520 540L560 520Q530 450 560 380Z","#7fb3d5")+
+ '<ellipse cx="610" cy="450" rx="'+(lens||40)+'" ry="110" fill="#2e86c1"/><ellipse cx="610" cy="450" rx="'+(lens||40)+'" ry="110" fill="url(#mop)"/>'+(img||"")}
+function moRays(fx){return '<path d="M120 380L610 380L'+fx+' 450M120 520L610 520L'+fx+' 450" stroke="#f1c40f" stroke-width="10" fill="none"/><circle cx="'+fx+'" cy="450" r="14" fill="'+(Math.abs(fx-1080)<20?"#27ae60":"#c0392b")+'"/>'}
+F.eye=function(host,fd){var R=PL.ru;
+ var S=[
+  {svg:mosaic(moEye()+'<g class="ap d1"><text x="610" y="640" text-anchor="middle" class="mt" font-size="34" fill="#1b4f72">'+(R?"хрусталик":"gavhar")+'</text><text x="1180" y="250" class="mt" font-size="34" fill="#7a2e1f">'+(R?"сетчатка":"to‘r parda")+'</text></g>',R?"ГЛАЗ":"KO‘Z")},
+  {svg:mosaic(moEye(40)+moRays(1080)+'<g class="ap d1"><text x="800" y="790" text-anchor="middle" class="mt" font-size="38" fill="#1e8449">'+(R?"изображение на сетчатке":"tasvir to‘r pardada")+'</text></g>',R?"НОРМАЛЬНЫЙ ГЛАЗ":"NORMAL KO‘Z")},
+  {svg:mosaic(moEye(55)+moRays(940)+'<g class="ap d1"><text x="800" y="790" text-anchor="middle" class="mt" font-size="38" fill="#922b21">'+(R?"перед сетчаткой → вогнутые очки":"to‘r parda oldida → botiq ko‘zoynak")+'</text></g>',R?"БЛИЗОРУКОСТЬ":"YAQINDAN KO‘RARLIK")},
+  {svg:mosaic(moEye(28)+'<path d="M120 380L610 380L1180 490M120 520L610 520L1180 410" stroke="#f1c40f" stroke-width="10" fill="none"/><circle cx="1180" cy="450" r="14" fill="#c0392b"/><g class="ap d1"><text x="800" y="790" text-anchor="middle" class="mt" font-size="38" fill="#922b21">'+(R?"за сетчаткой → выпуклые очки":"to‘r parda ortida → qavariq ko‘zoynak")+'</text></g>',R?"ДАЛЬНОЗОРКОСТЬ":"UZOQDAN KO‘RARLIK")},
+  {svg:mosaic('<g class="ap"><circle cx="560" cy="430" r="150" fill="none" stroke="#1b4f72" stroke-width="26"/><circle cx="1040" cy="430" r="150" fill="none" stroke="#1b4f72" stroke-width="26"/><path d="M710 420Q800 370 890 420" stroke="#1b4f72" stroke-width="22" fill="none"/></g><g class="ap d1"><text x="560" y="450" text-anchor="middle" class="mt" font-size="54" fill="#922b21">D &lt; 0</text><text x="1040" y="450" text-anchor="middle" class="mt" font-size="54" fill="#1e8449">D &gt; 0</text></g>',R?"ОЧКИ":"KO‘ZOYNAK")}
+ ];
+ return F._player(host,S,fd,"eye")};
+
+/* =========================================================
+   SOLARPANK (yashil-oltin, o‘simlik naqshlari, yumaloq shakllar): geliotexnika (T57)
+   ========================================================= */
+function solarpunk(inner,title){return '<svg class="spS" '+VB+'><defs><linearGradient id="spsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3c4"/><stop offset="1" stop-color="#bde7c1"/></linearGradient>'+
+ '<style>.spS .pt{font-family:"Quicksand","Nunito","Exo 2",sans-serif;font-weight:800}.spS .ap{animation:spap 1s ease both}.spS .d1{animation-delay:.8s}.spS .d2{animation-delay:1.6s}@keyframes spap{from{opacity:0;transform:translateY(16px)}}@keyframes spsun{to{transform:rotate(360deg)}}@keyframes spsway{50%{transform:rotate(4deg)}}@keyframes spray{to{stroke-dashoffset:-120}}</style></defs>'+
+ '<rect width="1600" height="900" fill="url(#spsky)"/>'+inner+
+ '<path d="M0 820Q200 780 400 810T800 800T1200 815T1600 795V900H0Z" fill="#2d6a4f"/>'+[120,380,1240,1480].map(function(x,i){return '<g style="transform-origin:'+x+'px 820px;animation:spsway '+(3+i*.4)+'s ease-in-out infinite"><path d="M'+x+' 820Q'+(x-20)+' 740 '+x+' 680" stroke="#40916c" stroke-width="10" fill="none"/><ellipse cx="'+(x-26)+'" cy="730" rx="30" ry="14" fill="#52b788" transform="rotate(-30 '+(x-26)+' 730)"/><ellipse cx="'+(x+26)+'" cy="700" rx="30" ry="14" fill="#52b788" transform="rotate(30 '+(x+26)+' 700)"/></g>'}).join("")+
+ (title?'<g class="ap"><rect x="'+(800-title.length*19)+'" y="50" width="'+(title.length*38)+'" height="90" rx="45" fill="#2d6a4f"/><text x="800" y="112" text-anchor="middle" class="pt" font-size="52" fill="#ffd166">'+title+'</text></g>':'')+'</svg>'}
+function spSun(x,y){var r="";for(var i=0;i<16;i++){var a=i/16*Math.PI*2;r+='<path d="M'+(x+Math.cos(a)*80).toFixed(0)+' '+(y+Math.sin(a)*80).toFixed(0)+'L'+(x+Math.cos(a)*120).toFixed(0)+' '+(y+Math.sin(a)*120).toFixed(0)+'" stroke="#f4a261" stroke-width="12" stroke-linecap="round"/>'}return '<g style="transform-origin:'+x+'px '+y+'px;animation:spsun 30s linear infinite">'+r+'</g><circle cx="'+x+'" cy="'+y+'" r="66" fill="#ffd166"/>'}
+function spPanel(x,y,w){return '<g transform="translate('+x+','+y+') rotate(-25)"><rect x="0" y="0" width="'+w+'" height="'+(w*.5)+'" rx="10" fill="#1d3557"/>'+[1,2,3].map(function(i){return '<path d="M'+(w*i/4)+' 0V'+(w*.5)+'" stroke="#a8dadc" stroke-width="3"/>'}).join("")+'<path d="M0 '+(w*.25)+'H'+w+'" stroke="#a8dadc" stroke-width="3"/></g>'}
+function spRays(x,y,tx,ty){return '<path d="M'+x+' '+y+'L'+tx+' '+ty+'" stroke="#f4a261" stroke-width="6" stroke-dasharray="30 30" style="animation:spray 1s linear infinite"/>'}
+F.solar=function(host,fd){var R=PL.ru;
+ var S=[
+  {svg:solarpunk(spSun(1300,260)+'<g class="ap d1"><text x="700" y="420" text-anchor="middle" class="pt" font-size="56" fill="#2d6a4f">300 … 1340 W/m²</text></g>',R?"СОЛНЦЕ ДАРИТ ЭНЕРГИЮ":"QUYOSH ENERGIYA BERADI")},
+  {svg:solarpunk(spSun(1300,240)+[0,1,2,3,4,5].map(function(i){return '<g transform="translate('+(380+i*110)+',560)"><path d="M0 0q-30 -60 0 -110q30 50 0 110z" fill="#9c6644"/></g>'}).join("")+'<g class="ap d1"><text x="700" y="420" text-anchor="middle" class="pt" font-size="50" fill="#2d6a4f">'+(R?"изюм, курага — с древности":"mayiz, qoqi — qadimdan")+'</text></g>',R?"ДРЕВНОСТЬ":"QADIMDA")},
+  {svg:solarpunk(spSun(1350,220)+spRays(1300,280,560,560)+spRays(1340,300,800,560)+spPanel(420,560,300)+spPanel(720,560,300)+'<g class="ap d1"><text x="560" y="420" text-anchor="middle" class="pt" font-size="48" fill="#1d3557">'+(R?"солнечные батареи → ток":"quyosh batareyalari → tok")+'</text></g>',R?"ФОТОЭЛЕМЕНТЫ":"FOTOELEMENTLAR")},
+  {svg:solarpunk(spSun(1380,200)+'<path d="M300 720Q800 380 1300 720" stroke="#adb5bd" stroke-width="30" fill="none"/>'+[0,1,2,3,4,5,6].map(function(i){var x=360+i*150,y=720-Math.sin((i+.5)/7*Math.PI)*300;return spRays(x,140,x,y)+'<path d="M'+x+' '+y+'L800 380" stroke="#e76f51" stroke-width="4" class="ap d1"/>'}).join("")+'<circle cx="800" cy="380" r="30" fill="#e63946" class="ap d1"/><g class="ap d2"><text x="800" y="300" text-anchor="middle" class="pt" font-size="44" fill="#1d3557">'+(R?"Паркент, 1987 · 1 МВт":"Parkent, 1987 · 1 MW")+'</text></g>',R?"СОЛНЕЧНАЯ ПЕЧЬ":"QUYOSH SANDONI")},
+  {svg:solarpunk(spSun(1300,250)+'<g class="ap"><text x="700" y="400" text-anchor="middle" class="pt" font-size="60" fill="#2d6a4f">'+(R?"экологично и перспективно":"ekologik toza va istiqbolli")+'</text></g>',R?"БУДУЩЕЕ":"KELAJAK")}
+ ];
+ return F._player(host,S,fd,"solar")};
+
 })();
