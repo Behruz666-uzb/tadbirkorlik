@@ -1,0 +1,40 @@
+/* Jahon tarixi 11 · 27-mavzu: Globallashuv muammolari, harbiy, ekstremistik va ekologik xavf-xatarlar (darslik, 112–115-betlar) */
+(function(){
+PH.add({n:27,page:112,title:"XX asr oxiri — XXI asr birinchi choragida globallashuv muammolari, harbiy, ekstremistik va ekologik xavf-xatarlar",video:"",
+hook:{q:"2025-yil mayda qaysi ikki yadroviy davlat o‘rtasida mojaro yuz berdi va bu nimani ko‘rsatdi?",
+ a:"<b>Hindiston va Pokiston.</b> Bu yadro quroli tarqalib borayotgan dunyoda mojarolarda uni qo‘llash xavfi ortib borayotganini ko‘rsatdi. Yadro quroli tarixda ilk bor insoniyatda o‘z-o‘zini yo‘q qilish xavfini tug‘dirgan."},
+goals:["Globallashuv tushunchasi va uning sohalarini bilish","Harbiy va texnogen xavf-xatarlarni misollar bilan tushuntirish","Ekstremizm va terrorizm mohiyatini, ularga qarshi immunitetni anglash","Ekologik muammolar va ularning oqibatlarini bayon qilish"],
+theory:[
+ {k:"def",tag:"1. Globallashuv",h:"Atama",term:"Globallashuv",d:"(globus — Yer shari) umumjahon iqtisodiy, siyosiy, diniy va madaniy integratsiyalashuv va unifikatsiyalashuv jarayoni.",p:"<b>Unifikatsiya</b> — bitta tizim yoki shaklga keltirish. Iqtisodning globallashuvi tufayli moliyaviy yuksalish va inqirozlar umumsayyora miqyosiga ega bo‘lib bormoqda."},
+ {k:"cases",tag:"2. Tarkibiy qismlar",h:"Globallashuv sohalari",items:[["Moliya","kapitalning global miqyosda misli ko‘rilmagan harakati",""],["Ishlab chiqarish","transmilliy korporatsiyalar asosidagi xalqaro tizim",""],["Savdo","liberallashuv, tovarlar harakatidagi cheklovlarni olib tashlash",""],["Gumanitar soha","axborot va bilimlarning cheksiz tarqalishi",""]]},
+ {k:"fact",tag:"3. Madaniy globallashuv",h:"Ziddiyatli natijalar",p:"Internet, turizm, kino va kitoblar xalqlarni yaqinlashtiradi; ammo axloqqa zid «ommaviy madaniyat» milliy madaniyatlarga xavf solmoqda. Ko‘p davlatlarda globallashuv <b>«g‘arblashuv»</b> sifatida qabul qilinadi — hech bir millat o‘z milliy o‘zligini yo‘qotishni istamaydi."},
+ {k:"cases",tag:"4. Harbiy xavf",h:"Yadro quroli",items:[["1950-yillar","olimlar yadro urushi sivilizatsiyani yo‘q qilishidan ogohlantirdi",""],["XXI asr","yadro quroliga ega davlatlar soni ortib bormoqda",""],["2025-yil may","Hindiston — Pokiston mojarosi",""],["Yangi xavf","kimyoviy va bakteriologik qurollarning arzonligi",""]]},
+ {k:"cases",tag:"5. Texnogen halokatlar",h:"Insoniyat uchun saboq",items:[["Bhopal","Hindistondagi kimyo zavodida portlash",""],["Tri-Mayl-Aylend","AQSHdagi AES halokati",""],["Chernobil","SSSRdagi AES halokati",""],["Fukusima-1","Yaponiyadagi AES halokati; Zaporojye AESga raketa hujumlari",""]]},
+ {k:"def",tag:"6. Ekstremizm",h:"«G‘oyaviy» jinoyat",term:"Ekstremizm",d:"ijtimoiy-siyosiy, diniy, milliy maqsadlarga taqiqlangan usullar — qonunda man etilgan kuch ishlatish va zo‘ravonlik orqali erishish nazariyasi va amaliyoti.",p:"Ekstremist o‘z g‘oyalarini kishilar, ayniqsa yoshlar ongiga singdirishga urinadi. Ekstremistik g‘oyalar ijtimoiy tarmoqlar orqali ham tarqalmoqda."},
+ {k:"def",tag:"7. Terrorizm",h:"Ekstremizmning eng xavfli shakli",term:"Terrorizm",d:"aholini qo‘rqitish yoki zo‘ravonlik orqali davlat organlari va xalqaro tashkilotlar qarorlariga ta’sir ko‘rsatish mafkurasi va amaliyoti.",p:"Bugun islom dinini niqob qilgan terroristik tashkilotlar dunyoning eng katta terroristik xavfiga aylanib, dinning mohiyatini buzib ko‘rsatmoqda."},
+ {k:"list",tag:"8. Ekologik xavflar",h:"Biosferaning ifloslanishi",items:["Ozon qatlami buzilmoqda — saraton va kasalliklar xavfi ortmoqda.","Is gazining ko‘p chiqarilishi global iqlim o‘zgarishini boshlab berdi.","Muzliklar erishi, okean sathi ko‘tarilishi qirg‘oq shaharlariga xavf soladi.","Elektromagnit nurlanish, axborot bosimi, kam harakatlilik salomatlikka ta’sir qilmoqda."]},
+ {k:"reveal",tag:"9. O‘ylab ko‘ring",items:[["Nima uchun terrorizm global muammo hisoblanadi?","U chegara tanlamaydi, axborot vositalari orqali tarqaladi, qochoqlar oqimi va beqarorlik bilan bog‘liq — unga qarshi faqat birgalikda kurashish mumkin."],["Globallashuvning ijobiy va salbiy tomonlari nimada?","Ijobiy: bilim, texnologiya, savdo almashinuvi. Salbiy: inqirozlarning tez tarqalishi, milliy madaniyatga tahdid, tengsizlik."]]}
+],
+sims:[{type:"geomap",title:"Xavf-xatarlar xaritasi",task:"Texnogen halokatlar va yadroviy xavf bilan bog‘liq davlatlarni toping va bosib o‘rganing.",box:[-130,-10,150,65],
+  groups:[["Texnogen halokatlar joyi","#d64550"],["2025-yilgi yadroviy davlatlar mojarosi","#e3a857"]],
+  items:[["United States of America","AQSH","Tri-Mayl-Aylend AESidagi halokat.",0,[-99,39],16],["Ukraine","Ukraina","Chernobil AES halokati; urush davrida Yevropadagi eng katta Zaporojye AESiga raketa hujumlari.",0,null,12],["Japan","Yaponiya","Fukusima-1 AESidagi halokat.",0,[138,37],12],["India","Hindiston","Bhopal kimyo zavodidagi portlash; 2025-yil may — Pokiston bilan mojaro.",1,[79,22],15],["Pakistan","Pokiston","Yadro quroliga ega; 2025-yil mayda Hindiston bilan mojaro.",1,[69,29],12]],
+  cities:[["Chernobil",30.1,51.39],["Fukusima",141.03,37.42],["Bhopal",77.41,23.26]]},
+ {type:"cards",title:"Globallashuv: to‘rt yuz",task:"Har bir kartani oching va hayotdan misol keltiring.",cols:2,
+  items:[["Moliyaviy","Kapitalning global harakati.","Axborot tizimlari moliya bozorlarini to‘xtovsiz ishlashga majbur qildi; inqirozlar ham global tus oldi.","$"],["Ishlab chiqarish","Transmilliy korporatsiyalar.","Bir mahsulot turli mamlakatlarda yaratilgan qismlardan yig‘iladi.","⚙"],["Savdo","Cheklovlar olib tashlanmoqda.","Tovarlar butun dunyo bo‘ylab erkin harakatlanishiga intilish.","⇄"],["Gumanitar","Axborot va bilim cheksiz tarqaladi.","Internet, kino, kitoblar; ammo «ommaviy madaniyat» xavfi ham bor.","ℹ"]]}],
+problems:[
+ {tag:"1-savol",text:"Siyosiy, iqtisodiy va madaniy sohalardagi globallashuv jarayoni nimalarda namoyon bo‘ladi?",v:{},given:[],find:"?",steps:["Iqtisodiy: kapital harakati, transmilliy korporatsiyalar, savdoning liberallashuvi, global inqirozlar.","Siyosiy: xalqaro tashkilotlar, umumiy xavflarga qarshi hamkorlik, ko‘p qutbli dunyo.","Madaniy: internet, turizm, kino; ommaviy madaniyat va «g‘arblashuv» xavfi."],answer:"Integratsiya va unifikatsiya"},
+ {tag:"2-savol",text:"Ekstremizmning g‘oyaviy xavfi qanday ko‘rinishlarda aks etadi va unga qarshi qanday himoyalanish mumkin?",v:{},given:[],find:"?",steps:["Ekstremist o‘z g‘oyasining «haqligi»ga ishonib, uni yoshlar ongiga singdirishga urinadi.","Ijtimoiy tarmoqlar orqali tarqaladi; dinni niqob qiladi.","Himoya: bilim, tanqidiy fikrlash, ishonchli manbalar, mafkuraviy immunitet."],answer:"Ongni egallashga urinish — bilim bilan himoya"}
+],
+games:[
+ {type:"match",title:"Halokat va davlat",pairs:[["Bhopal","Hindiston"],["Tri-Mayl-Aylend","AQSH"],["Chernobil","SSSR (Ukraina)"],["Fukusima-1","Yaponiya"]]},
+ {type:"bins",title:"Qaysi xavf turi?",bins:[["Harbiy-texnogen","#d64550"],["Ekstremistik","#e3a857"],["Ekologik","#2fb35a"]],items:[["Yadro qurolining tarqalishi",0,""],["AESga raketa hujumi",0,""],["Tarmoqlarda radikal g‘oyalar",1,""],["Dinni niqob qilgan guruhlar",1,""],["Ozon qatlamining buzilishi",2,""],["Okean sathining ko‘tarilishi",2,""]]},
+ {type:"tf",title:"Rost yoki yolg‘on?",qs:[["Terrorizm — ekstremizmning eng xavfli shakli.",true,""],["Globallashuv faqat iqtisodiy jarayon.",false,"iqtisodiy, siyosiy, diniy va madaniy jarayon"],["Is gazining ko‘p chiqarilishi global iqlim o‘zgarishini boshlab berdi.",true,""]]}
+],
+test:[
+ ["«Globallashuv» so‘zi qaysi so‘zdan olingan?",["Globus — Yer shari","Global — umumiy","Glob — qadimiy","Globo — savdo"],""],
+ ["2025-yil mayda mojaroga kirishgan yadroviy davlatlar:",["Hindiston va Pokiston","Rossiya va Ukraina","Eron va Isroil","Xitoy va Hindiston"],""],
+ ["Fukusima-1 AES halokati qaysi davlatda yuz bergan?",["Yaponiya","AQSH","Ukraina","Hindiston"],""],
+ ["Unifikatsiya — bu:",["Bitta tizim yoki shaklga keltirish","Xilma-xillikni oshirish","Mustaqillikka erishish","Davlatni bo‘lish"],""],
+ ["Ozon qatlami buzilishining oqibati:",["Saraton va kasalliklar xavfi ortishi","Zilzilalar ko‘payishi","Vulqonlar faollashuvi","Okean tuzining kamayishi"],""]
+]});
+})();
