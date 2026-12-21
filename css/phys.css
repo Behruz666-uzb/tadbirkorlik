@@ -458,3 +458,9 @@ input[type=range]::-moz-range-thumb{width:1.4rem;height:1.4rem;border-radius:50%
 .csw-b.on{background:var(--amber);color:#1a1205}
 .pr-grid.nogiven{grid-template-columns:1fr}.pr-grid.nogiven .pr-given{display:none}
 @media (min-width:761px){.sim{height:max(24rem,calc(100dvh - 21.5rem))}}
+/* oflayn rejim */
+.offb{position:relative}.offb .offdot{width:.55rem;height:.55rem;border-radius:50%;background:var(--muted);opacity:.6}.offb.ok .offdot{background:#4ade80;opacity:1;box-shadow:0 0 8px #4ade80}
+.offm{display:grid;gap:.9rem;max-width:34rem}.offm p{margin:0;line-height:1.5}
+.offbar{height:.8rem;border-radius:99px;background:var(--panel2);overflow:hidden;border:1px solid var(--line2)}.offbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),#4ade80);transition:width .25s}
+.offst{color:var(--muted);font:600 .95rem/1.4 var(--f-b)}.offst .ok{color:#4ade80;display:inline-flex;align-items:center;gap:.3rem}.offst .ok .i{width:1.1em;height:1.1em}
+.offnote{margin:0;padding-left:1.1rem;color:var(--muted);font-size:.9rem;line-height:1.5}

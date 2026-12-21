@@ -1,11 +1,67 @@
-/* Fizika darsliklari uchun oflayn rejim (faqat fizika fayllari keshlanadi; Iqtisod sahifalariga tegmaydi).
-   Strategiya: avval tarmoq, internet bo‘lmasa — keshdagi nusxa. /api so‘rovlari keshlanmaydi. */
-var CACHE="phys-v20";
-var CORE=["fizika.html","css/phys.css","js/config.js","js/phys/courses.js","js/f10/nb.js","js/phys/i18n.js","js/phys/ui.js","js/phys/sims.js","js/phys/sims2.js","js/phys/sims3.js","js/phys/sims4.js","js/phys/sims5.js","js/phys/sims6.js","js/phys/sims7.js","js/phys/sims8.js","js/phys/sims9.js","js/phys/sims10.js","js/phys/sims11.js","js/phys/sims12.js","js/phys/sims13.js","js/phys/sims14.js","js/phys/sims15.js","js/phys/sims16.js","js/phys/games.js","js/phys/games2.js","js/phys/films.js","js/phys/films8.js","js/phys/films9.js","js/phys/app.js"];
-self.addEventListener("install",function(e){e.waitUntil(caches.open(CACHE).then(function(c){return c.addAll(CORE)}).catch(function(){}).then(function(){return self.skipWaiting()}))});
-self.addEventListener("activate",function(e){e.waitUntil(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k.indexOf("phys-")===0&&k!==CACHE}).map(function(k){return caches.delete(k)}))}).then(function(){return self.clients.claim()}))});
-function mine(u){if(u.origin===self.location.origin){var p=u.pathname;return /\/(fizika\.html|css\/phys\.css|js\/config\.js|js\/phys\/|js\/f\d+\/)/.test(p)}
- return /fonts\.(googleapis|gstatic)\.com$/.test(u.hostname)}
-self.addEventListener("fetch",function(e){var r=e.request;if(r.method!=="GET")return;var u=new URL(r.url);if(!mine(u))return;
- e.respondWith(fetch(r).then(function(res){if(res&&(res.ok||res.type==="opaque")){var cp=res.clone();caches.open(CACHE).then(function(c){c.put(r,cp)})}return res})
-  .catch(function(){return caches.match(r,{ignoreSearch:true}).then(function(m){return m||new Response("",{status:504})})}))});
+/* =========================================================
+   Fizika darsliklari uchun oflayn rejim (faqat fizika fayllari; Iqtisod sahifalariga tegmaydi).
+   • Fayllar ro‘yxati va xeshlari: js/phys/offline.js (build.mjs yaratadi).
+   • Kesh kaliti = fayl yo‘li + "?h=" + xesh. Fayl o‘zgarmasa, yangilanishda qayta yuklanmaydi.
+   • «Oflayn uchun yuklab olish» yoqilgan bo‘lsa, yangi versiya o‘rnatilganda barcha fayllar yangilanadi.
+   • /api so‘rovlari keshlanmaydi.
+   Versiya: __PH_BUILD__
+   ========================================================= */
+var FILES="phys-files",META="phys-meta",BASE=self.registration.scope;
+try{importScripts("js/phys/offline.js")}catch(e){}
+var LIST=(self.PH_OFFLINE&&self.PH_OFFLINE.files)||{};
+var CORE=["fizika.html","fizika.webmanifest","css/phys.css","css/fonts.css","js/config.js","js/phys/offline.js"];
+
+function rel(u){return u.origin===self.location.origin&&u.href.indexOf(BASE)===0?decodeURIComponent(u.href.slice(BASE.length).split(/[?#]/)[0]):null}
+function keyOf(p){return LIST[p]?BASE+p+"?h="+LIST[p]:BASE+p}
+function mine(p){return p!=null&&(p==="fizika.html"||p==="fizika.webmanifest"||p==="js/config.js"||/^(css\/(phys|fonts)\.css|css\/fonts\/|img\/phys-|js\/phys\/|js\/f\d+\/)/.test(p))}
+function fetchPut(c,p){return fetch(BASE+p,{cache:"no-cache"}).then(function(r){if(!r.ok)throw new Error(p+" "+r.status);return c.put(keyOf(p),r)})}
+function offlineOn(){return caches.open(META).then(function(m){return m.match(BASE+"__offline_on")}).then(function(r){return !!r})}
+
+/* Barcha ro‘yxatdagi fayllarni keshga to‘ldirish (faqat yetishmayotganlari yuklanadi) */
+function fill(paths,onStep){return caches.open(FILES).then(function(c){var i=0,err=0;
+ function next(){if(i>=paths.length)return Promise.resolve(err);var p=paths[i++];
+  return c.match(keyOf(p)).then(function(hit){return hit?null:fetchPut(c,p)}).catch(function(){err++}).then(function(){if(onStep)onStep(i,paths.length);return next()})}
+ return Promise.all([next(),next(),next(),next()]).then(function(a){return a.reduce(function(s,x){return s+(x||0)},0)})})}
+
+self.addEventListener("install",function(e){
+ e.waitUntil(offlineOn().then(function(on){return fill(on?Object.keys(LIST):CORE)}).catch(function(){}).then(function(){return self.skipWaiting()}))});
+
+self.addEventListener("activate",function(e){
+ e.waitUntil(caches.keys().then(function(ks){
+  /* eski versiyadagi "phys-vNN" keshlarini o‘chirish */
+  return Promise.all(ks.filter(function(k){return /^phys-v\d+$/.test(k)}).map(function(k){return caches.delete(k)}))})
+ .then(function(){return caches.open(FILES)}).then(function(c){return c.keys().then(function(ks){
+  /* ro‘yxatda yo‘q yoki xeshi eskirgan fayllarni tozalash */
+  return Promise.all(ks.filter(function(r){var u=new URL(r.url),p=rel(u),h=u.searchParams.get("h");return !p||!LIST[p]||(h&&h!==LIST[p])}).map(function(r){return c.delete(r)}))})})
+ .catch(function(){}).then(function(){return self.clients.claim()}))});
+
+self.addEventListener("fetch",function(e){var r=e.request;if(r.method!=="GET")return;
+ var u=new URL(r.url),p=rel(u);
+ /* Internetsiz bosh sahifani ochishga urinilsa — fizika sahifasi ko‘rsatiladi */
+ if(r.mode==="navigate"&&(p===""||p==="index.html")){
+  e.respondWith(fetch(r).catch(function(){return caches.open(FILES).then(function(c){return c.match(keyOf("fizika.html"))}).then(function(m){return m||Response.error()})}));return}
+ if(!mine(p))return;
+ if(p==="js/phys/offline.js"||p==="fizika.html"){
+  /* ro‘yxat va sahifa: avval tarmoq (tez yangilanishi uchun), internet bo‘lmasa — kesh */
+  e.respondWith(caches.open(FILES).then(function(c){
+   var net=fetch(BASE+p,{cache:"no-cache"}).then(function(res){if(res.ok)c.put(keyOf(p),res.clone());return res});
+   function cached(){return c.match(keyOf(p)).then(function(m){return m||c.match(BASE+p,{ignoreSearch:true})})}
+   return timeout(net,4000).catch(function(){return cached().then(function(m){return m||net})}).catch(function(){return cached().then(function(m){return m||Response.error()})})}));return}
+ /* qolgan fizika fayllari: avval kesh (xesh to‘g‘ri bo‘lsa), bo‘lmasa tarmoq va keshga yozish */
+ e.respondWith(caches.open(FILES).then(function(c){return c.match(keyOf(p)).then(function(hit){if(hit)return hit;
+  return fetch(r).then(function(res){if(res.ok)c.put(keyOf(p),res.clone());return res})
+   .catch(function(){return c.match(BASE+p,{ignoreSearch:true}).then(function(m){return m||Response.error()})})})}))});
+function timeout(pr,ms){return new Promise(function(ok,no){var t=setTimeout(function(){no(new Error("timeout"))},ms);pr.then(function(v){clearTimeout(t);ok(v)},function(x){clearTimeout(t);no(x)})})}
+
+/* Sahifadan buyruqlar: oflayn yuklab olish, holatni so‘rash */
+self.addEventListener("message",function(e){var d=e.data||{},port=e.ports&&e.ports[0];if(!port)return;
+ if(d.cmd==="status"){caches.open(FILES).then(function(c){var ps=Object.keys(LIST),n=0;
+   return Promise.all(ps.map(function(p){return c.match(keyOf(p)).then(function(m){if(m)n++})})).then(function(){return offlineOn()}).then(function(on){port.postMessage({type:"status",have:n,total:ps.length,on:on,v:self.PH_OFFLINE&&self.PH_OFFLINE.v})})})
+  .catch(function(x){port.postMessage({type:"error",msg:String(x)})})}
+ if(d.cmd==="download"){var ps=Object.keys(LIST);
+  e.waitUntil(caches.open(META).then(function(m){return m.put(BASE+"__offline_on",new Response("1"))})
+   .then(function(){var last=0;return fill(ps,function(i,n){var now=Date.now();if(now-last>150||i===n){last=now;port.postMessage({type:"progress",done:i,total:n})}})})
+   .then(function(err){port.postMessage({type:"done",errors:err,total:ps.length})})
+   .catch(function(x){port.postMessage({type:"error",msg:String(x)})}))}
+ if(d.cmd==="off"){e.waitUntil(caches.open(META).then(function(m){return m.delete(BASE+"__offline_on")}).then(function(){port.postMessage({type:"off"})}))}
+});

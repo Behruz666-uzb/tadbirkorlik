@@ -44,7 +44,7 @@ function subjectBtn(){var s=subjects();return s.length>1?'<button class="pbtn gh
 function renderLib(){var m=$("#pmain"),c=COURSE,seen=seenList();
  var h='<section class="lib"><div class="lhero"><div class="lh-t"><div class="eyebrow">'+esc(L(c.label))+' · '+esc(L(c.authors))+'</div><h1>'+esc(L(c.book))+'<em>'+esc(L(c.label))+'</em></h1>'+
  '<p>'+(RU?"Симуляторы, задачи с пошаговым решением, игры и тесты для интерактивной доски.":"Simulyatorlar, qadam-baqadam yechiladigan masalalar, o‘yinlar va testlar — elektron doska uchun.")+'</p>'+
- courseSw()+'<div class="lh-tools"><label class="lsearch">'+ic("search")+'<input id="libQ" type="search" placeholder="'+tr("Mavzu qidirish…")+'" value="'+esc(libQ)+'"></label>'+subjectBtn()+'</div>'+
+ courseSw()+'<div class="lh-tools"><label class="lsearch">'+ic("search")+'<input id="libQ" type="search" placeholder="'+tr("Mavzu qidirish…")+'" value="'+esc(libQ)+'"></label>'+subjectBtn()+offBtn()+'</div>'+
  '<div class="legend">'+["n","p","l","a"].map(function(k){return '<span class="lg k-'+k+'">'+ic(KIND[k].ic)+tr(KIND[k].t)+'</span>'}).join("")+'</div></div>'+hero()+'</div>';
  c.ch.forEach(function(ch){var items=[];for(var n=ch.from;n<=ch.to;n++){var t=titleOf(n);if(libQ&&(n+" "+t).toLowerCase().indexOf(libQ.toLowerCase())<0)continue;items.push(n)}
   if(!items.length)return;
@@ -54,6 +54,7 @@ function renderLib(){var m=$("#pmain"),c=COURSE,seen=seenList();
  var q=$("#libQ");q.oninput=function(){libQ=q.value;var p=q.selectionStart;renderLib();var q2=$("#libQ");q2.focus();try{q2.setSelectionRange(p,p)}catch(e){}};
  $$("[data-open]",m).forEach(function(b){b.onclick=function(){var n=+b.dataset.open;if(!ready(n)){soon(n);return}nav("t"+U.pad(n))}});
  var sb=$("#subjBtn");if(sb)sb.onclick=pickSubject;
+ var ob=$("#offBtn");if(ob){ob.onclick=offlineM;offStatus(function(st){ob.classList.toggle("ok",!!(st&&st.have>=st.total&&st.total))})}
  $$("[data-course]",m).forEach(function(b){b.onclick=function(){switchCourse(b.dataset.course)}});
  topbar(null)}
 function soon(n){U.modal(tr("Mavzu")+" "+n,'<div class="soon-m">'+ic("flask","big")+'<h3>'+esc(titleOf(n))+'</h3><p><b>'+tr("Bu mavzu tayyorlanmoqda")+'</b></p><p>'+tr("Tez orada shu yerda simulyator, masalalar va o‘yinlar paydo bo‘ladi.")+'</p></div>')}
@@ -182,7 +183,8 @@ function secFilm(t,b){var stop=PH.FILMS[t.film.art](b,t.film,t);if(stop)cleanup.
 
 /* ----- Video ----- */
 function ytId(u){if(!u)return null;var m=/(?:youtube\.com\/(?:embed\/|watch\?v=|shorts\/|live\/)|youtu\.be\/)([\w-]{11})/.exec(String(u));return m?m[1]:null}
-function secVideo(t,b){var key="g"+COURSE.id+"-t"+U.pad(t.n),raw=PH.videos[key]||t.video||"",id=ytId(raw);
+function secVideo(t,b){if(!navigator.onLine){b.innerHTML='<div class="perr">'+ic("cloudoff","big")+'<h3>'+tr("Videoni ko‘rish uchun internet kerak")+'</h3><p>'+tr("Darsning qolgan qismlari internetsiz ham ishlaydi.")+'</p></div>';return}
+ var key="g"+COURSE.id+"-t"+U.pad(t.n),raw=PH.videos[key]||t.video||"",id=ytId(raw);
  if(!id){b.innerHTML='<div class="perr">'+ic("video","big")+'<h3>'+tr("Video hali qo‘shilmagan")+'</h3><p>'+tr("Administrator admin panelda havola qo‘sha oladi.")+'</p></div>';return}
  b.innerHTML='<div class="vwrap"><div class="vframe"><iframe src="https://www.youtube-nocookie.com/embed/'+id+'?rel=0&modestbranding=1" title="'+esc(t.title)+'" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>'+
  (t.videoNote?'<p class="vnote">'+t.videoNote+'</p>':'')+'<a class="pbtn ghost" target="_blank" rel="noopener" href="https://youtu.be/'+id+'">'+ic("video")+tr("YouTube’da ochish")+'</a></div>'}
@@ -261,7 +263,7 @@ function tools(){var el=$("#ptools");el.hidden=false;el.className="ptools pfab";
  $$("[data-tl]",el).forEach(function(b){b.onclick=function(){({lib:function(){nav("")},timer:timer,dice:dice,teams:teamsM,sound:function(){U.muted(!U.muted());b.innerHTML=ic(U.muted()?"mute":"sound")+'<span class="fab-l">'+tr("Ovoz")+'</span>'},
   full:function(){try{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen()}catch(e){}},
   lang:function(){PL.setLang(RU?"uz":"ru")},theme:function(){var c=document.documentElement.getAttribute("data-theme")==="light"?"dark":"light";document.documentElement.setAttribute("data-theme",c);U.store("ph-theme",c)},
-  out:function(){U.store("tb-token",null);location.href="index.html"}})[b.dataset.tl]();setTimeout(function(){fabOpen(false)},120)}});
+  out:function(){U.store("tb-token",null);U.store("ph-user",null);location.href="index.html"}})[b.dataset.tl]();setTimeout(function(){fabOpen(false)},120)}});
  setupFab()}
 var fabOpen=function(){};
 function setupFab(){var fab=$("#ptools"),ball=$("#fabBall"),rem=parseFloat(getComputedStyle(document.documentElement).fontSize)||16,pos=null;
@@ -313,6 +315,31 @@ function pickSubject(){var M=U.modal(tr("Fan tanlang"),'<div class="subj">'+subj
  $$(".subj-c",M.el).forEach(function(a){a.addEventListener("click",function(){try{sessionStorage.setItem("tb-subj",a.getAttribute("href")==="fizika.html"?"fizika":"iqtisod")}catch(e){}})})}
 
 /* =========================================================
+   OFLAYN REJIM (internetsiz ishlash) — sw.js bilan MessageChannel orqali
+   ========================================================= */
+function swAsk(msg,onMsg){if(!("serviceWorker" in navigator)||!navigator.serviceWorker.controller&&!navigator.serviceWorker.getRegistration){onMsg({type:"error",msg:"nosw"});return}
+ navigator.serviceWorker.getRegistration().then(function(reg){var w=reg&&(reg.active||reg.waiting||reg.installing);if(!w){onMsg({type:"error",msg:"nosw"});return}
+  var ch=new MessageChannel();ch.port1.onmessage=function(e){onMsg(e.data||{})};w.postMessage(msg,[ch.port2])}).catch(function(){onMsg({type:"error",msg:"nosw"})})}
+function offStatus(cb){swAsk({cmd:"status"},function(d){cb(d.type==="status"?d:null)})}
+function offBtn(){return "serviceWorker" in navigator?'<button class="pbtn ghost offb" id="offBtn">'+ic("down")+'<span>'+tr("Internetsiz ishlash")+'</span><i class="offdot"></i></button>':""}
+function offlineM(){var M=U.modal(tr("Internetsiz ishlash"),'<div class="offm"><p>'+tr("Darslikni kompyuterga bir marta yuklab oling — keyin 8, 9, 10-sinf fizika mavzulari, simulyatorlar, multfilmlar va testlar internetsiz ham ochiladi.")+'</p>'+
+  '<div class="offbar"><i id="offFill"></i></div><p class="offst" id="offSt">'+tr("Tekshirilmoqda…")+'</p>'+
+  '<button class="pbtn" id="offGo" disabled>'+ic("down")+'<span>'+tr("Yuklab olish")+'</span></button>'+
+  '<ul class="offnote"><li>'+tr("Videolar internetsiz ko‘rinmaydi (ular YouTube’da).")+'</li><li>'+tr("Brauzer tarixini tozalashda «Sayt ma’lumotlari»ni o‘chirmang.")+'</li><li>'+tr("Internet chiqqanda yangilanishlar o‘zi yuklanadi.")+'</li></ul></div>');
+ var fill=$("#offFill",M.el),st=$("#offSt",M.el),go=$("#offGo",M.el);
+ function show(have,total){var p=total?Math.round(have/total*100):0;fill.style.width=p+"%";return p}
+ function refresh(){offStatus(function(d){if(!d){st.textContent=tr("Bu brauzerda oflayn rejim ishlamaydi. Chrome yoki Edge’dan foydalaning.");return}
+  var p=show(d.have,d.total);go.disabled=!navigator.onLine;
+  if(d.have>=d.total&&d.on){st.innerHTML='<b class="ok">'+ic("check")+tr("Tayyor — internetsiz ishlaydi")+'</b> · '+d.total+' '+tr("fayl");go.querySelector("span").textContent=tr("Qayta tekshirish")}
+  else st.textContent=(navigator.onLine?"":tr("Internet yo‘q. ")+"")+tr("Saqlangan")+": "+p+"% ("+d.have+"/"+d.total+")"})}
+ go.onclick=function(){go.disabled=true;st.textContent=tr("Yuklanmoqda…");
+  try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
+  swAsk({cmd:"download"},function(d){if(d.type==="progress"){var p=show(d.done,d.total);st.textContent=tr("Yuklanmoqda")+": "+p+"%"}
+   else if(d.type==="done"){if(d.errors){st.textContent=tr("Ba’zi fayllar yuklanmadi")+" ("+d.errors+"). "+tr("Internetni tekshirib, qayta bosing.");go.disabled=false}else{refresh();U.toast(tr("Tayyor — internetsiz ishlaydi"));var ob=$("#offBtn");if(ob)ob.classList.add("ok")}}
+   else if(d.type==="error"){st.textContent=tr("Xatolik. Sahifani yangilab, qayta urinib ko‘ring.");go.disabled=false}})};
+ refresh()}
+
+/* =========================================================
    ISHGA TUSHIRISH
    ========================================================= */
 function api(path){var h={},tok=U.store("tb-token");if(tok)h.authorization="Bearer "+tok;
@@ -326,15 +353,24 @@ function start(user){PH.user=user;COURSE=pickCourse();
  $("#pLoading").hidden=true;$("#papp").hidden=false;tools();U.teams.draw();
  loadScript(COURSE.dir+"/nb.js").catch(function(){}).then(route);
  if(!user.demo)api("/videos").then(function(v){PH.videos=v||{};if(/-video$/.test(location.hash))route()}).catch(function(){});
- if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(function(){})}
+ if("serviceWorker" in navigator&&(location.protocol==="https:"||LOCAL)){var had=!!navigator.serviceWorker.controller;
+  navigator.serviceWorker.register("sw.js").catch(function(){});
+  navigator.serviceWorker.addEventListener("controllerchange",function(){if(had)U.toast(tr("Yangilanish o‘rnatildi"));had=true})}}
 function demo(){start({email:"demo@local",demo:true,grades:PH_ORDER.slice()})}
 var ss=function(k){try{return sessionStorage.getItem(k)}catch(e){return null}};
 if(location.protocol==="file:"||ss("tb-demo")==="1"){demo();return}
+var LOCAL=/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+function savedUser(){try{var u=JSON.parse(U.store("ph-user")||"null");return u&&U.store("tb-token")?u:null}catch(e){return null}}
+function offlineStart(){var u=savedUser();
+ if(u){u.offline=true;start(u);U.toast(tr("Internet yo‘q — oflayn rejimda ishlayapti"));return}
+ if(LOCAL){demo();return}
+ $("#pLoading").innerHTML='<div class="perr" style="--c:var(--cyan)">'+ic("cloudoff","big")+'<h3>'+tr("Internetga ulaning")+'</h3><p>'+tr("Birinchi marta kirish uchun internet kerak. Keyin darslik internetsiz ham ochiladi.")+'</p><button class="pbtn" onclick="location.reload()">'+tr("Qayta urinish")+'</button></div>'}
 fetch(API+"/health",{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;
  if(!U.store("tb-token")){location.replace("index.html");return}
  api("/me").then(function(me){var g=me.grades||[],admin=me.role==="admin";
-  if(!admin&&!g.some(function(x){return PH_COURSES[x]})){location.replace("index.html");return}
-  start({email:me.email,admin:admin,grades:admin?Object.keys(PH_COURSES).concat(["8","9","11"]):g})})
- .catch(function(e){if(e.status===401){U.store("tb-token",null);location.replace("index.html")}else if(!navigator.onLine)demo();else location.replace("index.html")})
-}).catch(function(){if(!navigator.onLine&&U.store("tb-token")){start({email:"",grades:PH_ORDER.slice(),offline:true});U.toast(tr("Internet yo‘q — saqlangan nusxa ko‘rsatilmoqda"))}else demo()});
+  if(!admin&&!g.some(function(x){return PH_COURSES[x]})){U.store("ph-user",null);location.replace("index.html");return}
+  var u={email:me.email,admin:admin,grades:admin?Object.keys(PH_COURSES).concat(["8","9","11"]):g};
+  U.store("ph-user",JSON.stringify(u));start(u)})
+ .catch(function(e){if(e.status===401||e.status===403){U.store("tb-token",null);U.store("ph-user",null);location.replace("index.html")}else offlineStart()})
+}).catch(offlineStart);
 })();

@@ -1,0 +1,17 @@
+{
+  "name": "Fizika — interaktiv darslik",
+  "short_name": "Fizika",
+  "description": "Fizika 8, 9, 10-sinf: simulyatorlar, masalalar, o‘yinlar va testlar (internetsiz ham ishlaydi)",
+  "start_url": "fizika.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#0b1630",
+  "theme_color": "#0b1630",
+  "lang": "uz",
+  "icons": [
+    { "src": "img/phys-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "img/phys-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "img/phys-mask-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
