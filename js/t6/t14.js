@@ -1,6 +1,7 @@
 /* Qadimgi dunyo tarixi 6 · 14-§: Ahamoniylar davlati (darslik, 55–57-betlar) */
 (function(){
 PH.add({n:14,page:55,title:"Ahamoniylar davlati",video:"",
+film:{art:"ahamoniy",scenes:[{cap:["Mil. avv. 558-yilda Kir II barcha fors qabilalarini birlashtirdi.","Ahamoniylar davlatiga asos solindi; poytaxtlar — Pasargad, keyinroq Persepol."]},{cap:["Forslar Lidiya, Bobil (539) va Misr (525, Kambiz II) ni bosib oldi.","Fors davlati Old Osiyoning eng katta saltanatiga aylandi."]},{cap:["Mil. avv. 522-yildan Doro I hukmronlik qildi.","Davlat satrapiyalarga bo‘lindi, uzoq viloyatlarni «Shoh yo‘li» bog‘ladi."]},{cap:["Doro I davrida Persepolda ulug‘vor saroy qurildi.","Devorlarda tobe xalqlar elchilarining sovg‘a olib kelayotgani tasvirlangan."]},{cap:["Doro I butun mamlakat uchun yagona oltin tanga — «darik»ni joriy qildi.","Bu savdo-sotiqni rivojlantirdi."]}]},
 hook:{q:"Doro I davrida Persepoldan O‘rta Yer dengizigacha qurilgan yo‘l qanday atalgan?",
  a:"<b>«Shoh yo‘li».</b> Bu ulkan savdo yo‘li saltanatning uzoq viloyatlarini bog‘lagan. Doro I yana butun mamlakat uchun yagona oltin tanga — <b>«darik»</b>ni joriy qilgan."},
 goals:["Qadimgi Eron aholisi va davlatlari (Elam, Midiya, Fors) ni bilish","Kir II va Doro I faoliyatini bayon qilish","Doro I islohotlari va qadimgi forslar madaniyatini tavsiflash"],

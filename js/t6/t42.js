@@ -1,6 +1,7 @@
 /* Qadimgi dunyo tarixi 6 · 48-§: G‘arbiy Rim imperiyasining tanazzuli va halokati (darslik, 169–172-betlar) */
 (function(){
 PH.add({n:42,page:169,title:"G‘arbiy Rim imperiyasining tanazzuli va halokati",video:"",
+film:{art:"rimqulash",scenes:[{cap:["Milodiy II asrda Rim imperiyasi eng katta hududga ega edi.","Ammo III asrdan imperiya zaiflasha boshladi."]},{cap:["330-yilda Konstantinopol poytaxt qilindi, 395-yilda imperiya ikkiga bo‘lindi.","G‘arbiy Rim parchalana boshladi, Sharqiy Rimda yagona hokimiyat saqlandi."]},{cap:["410-yilda Alarix boshchiligidagi gotlar Rimni uch kun taladi.","452-yilda Attila boshchiligidagi hunlar, 455-yilda vandallar bostirib keldi."]},{cap:["476-yilda Odoakr so‘nggi imperator Romulni taxtdan ag‘dardi.","G‘arbiy Rim quladi: qadimgi dunyo tarixi tugab, o‘rta asrlar boshlandi."]}]},
 hook:{q:"Nima uchun milodiy 476-yil butun qadimgi dunyo tarixining oxiri hisoblanadi?",
  a:"Shu yili german yollanma qo‘shini sarkardasi <b>Odoakr</b> so‘nggi imperator <b>Romul</b>ni taxtdan ag‘darib, imperator nishonini Konstantinopolga jo‘natdi. <b>G‘arbiy Rim imperiyasi</b> qulab, qadimgi dunyo tarixi tugadi va <b>o‘rta asrlar</b> boshlandi."},
 goals:["Rim imperiyasi tanazzulining sabablarini tushuntirish","Imperiyaning G‘arbiy va Sharqiy qismlarga bo‘linishini bilish","Varvarlar bosqinlari va 476-yil ahamiyatini bayon qilish"],

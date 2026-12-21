@@ -1,6 +1,7 @@
 /* Qadimgi dunyo tarixi 6 · 46-§: Qullar va gladiatorlar (darslik, 161–164-betlar) */
 (function(){
 PH.add({n:40,page:161,title:"Qullar va gladiatorlar",video:"",
+film:{art:"spartak",scenes:[{cap:["Rimliklarning sevimli tomoshasi — gladiatorlar jangi amfiteatrlarda o‘tkazilgan.","Eng kattasi — 50 ming tomoshabin sig‘adigan Kolizey."]},{cap:["Qilich va qalqonli gladiator to‘r va changakli raqib bilan olishgan.","Yengilganning taqdirini tomoshabinlar bosh barmog‘i bilan hal qilgan."]},{cap:["Mil. avv. 74-yilda Spartak Kapuyadagi gladiatorlar maktabidan qochdi.","Vezuviy tog‘ida qamalda qolgan qullar uzum novdasidan narvon to‘qib, pastga tushib olishdi."]},{cap:["Qo‘zg‘olonchilar Italiya bo‘ylab yurib, katta qo‘shinga aylandi.","Mil. avv. 71-yil bahorida Mark Krass ularni yengdi, Spartak jangda halok bo‘ldi."]}]},
 hook:{q:"Spartak va uning safdoshlari Vezuviy tog‘ida qamalda qolganda qanday qutulishgan?",
  a:"Ular <b>yovvoyi uzum novdalaridan narvon</b> to‘qib, dushman ko‘rmaydigan tarafdan qoyadan pastga tushishdi va rimliklarga <b>orqadan zarba berib</b>, ularni tor-mor etishdi. Bu Spartakning birinchi katta g‘alabasi edi."},
 goals:["Rimda quldorlik va qullar mavqeini bilish","Qullar, kolonlar va «kulbali qullar»ni farqlash","Gladiatorlar janglari va Spartak qo‘zg‘olonini bayon qilish"],

@@ -1,6 +1,7 @@
 /* Qadimgi dunyo tarixi 6 · 35–36-§: O‘rta Osiyo aholisining yunon-makedon istilochilariga qarshi kurashi (darslik, 122–127-betlar) */
 (function(){
 PH.add({n:31,page:122,lessons:2,title:"O‘rta Osiyo aholisining yunon-makedon istilochilariga qarshi kurashi",video:"",
+film:{art:"aleksandr",scenes:[{cap:["Makedoniyalik Aleksandr mil. avv. 334-yilda Sharqqa yurish boshladi.","U Misr, Bobil va Persepolni egallab, Ahamoniylar davlatini tugatdi."]},{cap:["Mil. avv. 329-yilda Aleksandr Baqtriya orqali Sug‘diyonaga kirdi.","Maroqanda (Samarqand) egallandi, Sirdaryo bo‘yida Aleksandriya Esxata qurildi."]},{cap:["Spitaman boshchiligida sug‘diylar qo‘zg‘olon ko‘tardi.","Politimet (Zarafshon) bo‘yida pistirma qo‘yib, 2 mingga yaqin yunon-makedon jangchisini qirib tashladi."]},{cap:["Sug‘diylar va baqtriyaliklar uch yil davomida mardonavor kurashdi.","Mil. avv. 328-yilda Spitaman xoinlarcha o‘ldirildi, ammo uning nomi qahramonlik timsoli bo‘lib qoldi."]}]},
 hook:{q:"«Yengilmas» Makedoniyalik Aleksandr qo‘shini birinchi marta qayerda va kimdan qattiq mag‘lubiyatga uchragan?",
  a:"<b>Sug‘diyonada, Spitamandan!</b> Zarafshon (Politimet) daryosi bo‘yida Spitaman pistirma qo‘yib, 2 mingga yaqin yunon-makedon jangchisini qirib tashladi. Bu mag‘lubiyat Aleksandr qo‘shinining yengilmasligi haqidagi afsonani chippakka chiqardi."},
 goals:["Makedoniyalik Aleksandrning Sharqqa yurishini bilish","O‘rta Osiyo jangchilarining qurol-yarog‘i va harbiy san’atini tavsiflash","Spitaman qo‘zg‘oloni va istilo oqibatlarini tushuntirish"],

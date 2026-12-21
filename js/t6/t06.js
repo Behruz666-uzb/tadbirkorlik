@@ -1,6 +1,7 @@
 /* Qadimgi dunyo tarixi 6 · 6-§: Nil vodiysi va uning aholisi (darslik, 28–31-betlar) */
 (function(){
 PH.add({n:6,page:28,title:"Nil vodiysi va uning aholisi",video:"",
+film:{art:"nil",scenes:[{cap:["Misr Afrikaning shimoli-sharqida, Nil daryosi vodiysida joylashgan.","Ikki tomonida qumli sahrolar — shuning uchun hayot faqat daryo bo‘yida qaynagan."]},{cap:["Har yili yozda Nil toshib, dalalarni suv bosgan.","Suv qaytgach, yerda qora, serhosil loyqa qolgan — Misr «Nil in’omi» deb atalgan."]},{cap:["Dehqonlar shodufda suv chiqarib, dalani sug‘organ, qoramol bilan yer haydagan.","Boshoqlar mis o‘roqlar bilan o‘rilgan."]},{cap:["Avval Misr Quyi va Yuqori Misrga bo‘lingan edi.","Mil. avv. 3000-yilda Menes ularni birlashtirdi; poytaxt — Memfis."]}]},
 hook:{q:"Qadimgi misrliklar o‘z yurtini «Qora tuproq» deb atagan. Nega aynan «qora»?",
  a:"Nil har yili toshib, dalalarga <b>qora, serhosil loyqa</b> yotqizib ketgan. Daryo bo‘yidagi 3–22 km kenglikdagi shu qora tuproqli yerlar butun Misrni boqqan. Shuning uchun Misr <b>«Nil in’omi»</b> deb ham atalgan."},
 goals:["Nil vodiysining tabiiy sharoiti va dehqonchilikka qulayligini tushuntirish","Misrliklarning mashg‘ulotlari va hunarlarini bilish","Misr davlatining tashkil topishini bayon qilish"],

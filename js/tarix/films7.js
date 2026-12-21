@@ -192,4 +192,7 @@ F.allomalar=function(host,fd){
   {svg:art(acad,'Ma’mun akademiyasi',sky("#16343c","#3a2a22"))}
  ];
  return F._player(host,S,fd,"allomalar")};
+/* 6-sinf va boshqa kurslar uchun yordamchilar */
+F._m7={map:map,reg:reg,lbl:lbl,city:city,arrow:arrow,route:route,art:art,sky:sky,person:person,rider:rider,banner:banner,star8:star8,camel:camel,P:P,f1:f1,line:line,legend:legend,pill:pill,frame:frame,CITY:CITY,
+ C:{SEA:SEA,LAND:LAND,LAND2:LAND2,INK:INK,GOLD:GOLD,TQ:TQ,TER:TER,PAPER:PAPER,RIV:RIV}};
 })();

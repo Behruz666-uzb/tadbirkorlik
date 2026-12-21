@@ -1,6 +1,7 @@
 /* Qadimgi dunyo tarixi 6 · 18-§: Miloddan avvalgi III asrda Xitoy (darslik, 69–72-betlar) */
 (function(){
 PH.add({n:18,page:69,title:"Miloddan avvalgi III asrda Xitoy",video:"",
+film:{art:"xitoy",scenes:[{cap:["Sin Shixuandi tarqoq Xitoy podsholiklarini bitta davlatga birlashtirdi.","«Sinning birinchi hukmdori» ulkan imperiyani qattiqqo‘llik bilan boshqardi."]},{cap:["Shimoldan ko‘chmanchi hunlar hujum qilib turardi.","Sin Shixuandi ulardan himoya uchun devorni mustahkamlashni buyurdi."]},{cap:["Buyuk Xitoy devori tog‘lar va vodiylar osha cho‘zilgan.","Qurilishda yuz minglab dehqonlar majburan ishlatilgan."]},{cap:["Imperator maqbarasini 720 ming kishi 37 yil qurgan.","Maqbarani 6 ming sopol askar haykali «qo‘riqlaydi» — har birining yuzi boshqacha."]},{cap:["Qadimgi Xitoyda kompas, seysmograf, qog‘oz ixtiro qilingan.","Xitoy ipagi esa butun dunyoga mashhur bo‘lgan."]}]},
 hook:{q:"Xitoyning birinchi imperatori maqbarasini «qo‘riqlash» uchun nima qo‘yilgan?",
  a:"<b>6 ming sopol askar haykali!</b> Har bir askarning yuzi boshqacha. Maqbarani <b>720 ming kishi 37 yil</b> davomida qurgan — u Misr piramidalari bilan bellasha oladi."},
 goals:["Sin Shixuandi tomonidan markazlashgan davlat tuzilishini bilish","Buyuk Xitoy devori haqidagi faktlarni sanash","Qadimgi Xitoy madaniyati va ixtirolarini (qog‘oz, kompas, seysmograf) tavsiflash"],

@@ -1,6 +1,7 @@
 /* Qadimgi dunyo tarixi 6 · 2-§: Eng qadimgi odamlarning rivojlanish bosqichlari (darslik, 11–16-betlar) */
 (function(){
 PH.add({n:2,page:11,title:"Eng qadimgi odamlarning rivojlanish bosqichlari",video:"",
+film:{art:"ibtidoiy",scenes:[{cap:["Bundan 2 mln yildan ko‘proq avval Sharqiy Afrikada «ishbilarmon odam» yashagan.","U toshlarni bir-biriga urib, ilk oddiy tosh qurollarni yasagan."]},{cap:["«Tik yuruvchi odam» tabiiy olovdan foydalanishni o‘rgandi.","Gulxan isitgan, yovvoyi hayvonlardan qo‘riqlagan, ovqatni pishirishga yordam bergan."]},{cap:["Buyuk muzlik davrida havo keskin soviydi.","Odamlar birgalikda mamont kabi yirik hayvonlarni ovlab, sovuqqa moslashdi."]},{cap:["O‘zbekiston hududida ham eng qadimgi odamlarning izlari topilgan.","Boysun tog‘laridagi Teshiktosh g‘orida neandertal bolaning dafni aniqlangan."]},{cap:["So‘nggi paleolitda odamlar g‘or devorlariga rasm chizdi.","Ular ov qilinadigan hayvonlar — bizon, bug‘ularni va qo‘l izlarini tasvirlagan."]}]},
 hook:{q:"Ispaniyadagi Altamira g‘oridagi qadimiy rasmlarni birinchi bo‘lib kim ko‘rgan?",
  a:"<b>Arxeologning kichkina qizi!</b> Otasi tosh qurollarni yig‘ayotganda qizcha g‘or shiftiga qarab: «Dada, qarang, ho‘kiz!» deb qichqirgan. Chiroq yoritgach, yovvoyi buqa, to‘ng‘iz va bug‘ularning rasmlari ko‘rindi."},
 goals:["Eng qadimgi odamlarning rivojlanish bosqichlarini bilish","O‘rta Osiyodagi paleolit yodgorliklarini (Selungur, Ko‘lbuloq, Teshiktosh) sanash","O‘zlashtiruvchi xo‘jalik va diniy e’tiqodlarning paydo bo‘lishini tushuntirish"],
