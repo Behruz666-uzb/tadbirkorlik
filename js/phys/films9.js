@@ -60,4 +60,52 @@ F.boyle=function(host,fd){var R=PL.ru;
  ];
  return F._player(host,S,fd,"boyle")};
 
+
+/* =========================================================
+   STIMPANK (latun, mis, parchalangan qog‘oz): Joul tajribasi (T22)
+   ========================================================= */
+var SB="#2b1d12",SQ="#c8963e",SC="#8c5a2b",SP="#e9d8b4";
+function steam(inner,title){return '<svg class="spS" '+VB+'><defs><radialGradient id="spv" cx=".5" cy=".5" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient><linearGradient id="spb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6d58b"/><stop offset=".5" stop-color="'+SQ+'"/><stop offset="1" stop-color="#7a4f1d"/></linearGradient>'+
+ '<style>.spS .st{font-family:"Cinzel","Georgia",serif;font-weight:700;letter-spacing:.05em}.spS .fd{animation:spfd .9s ease both}.spS .d1{animation-delay:.8s}.spS .d2{animation-delay:1.7s}.spS .d3{animation-delay:2.6s}.spS .gear{transform-box:fill-box;transform-origin:center;animation:sprot 6s linear infinite}.spS .gr{animation-direction:reverse}'+
+ '@keyframes spfd{from{opacity:0;transform:translateY(16px)}}@keyframes sprot{to{transform:rotate(360deg)}}@keyframes spdrop{from{transform:translateY(0)}to{transform:translateY(240px)}}@keyframes spth{from{transform:scaleY(.35)}to{transform:scaleY(1)}}@keyframes spsteam{0%{opacity:0;transform:translateY(0) scale(.6)}40%{opacity:.7}100%{opacity:0;transform:translateY(-140px) scale(1.4)}}</style></defs>'+
+ '<rect width="1600" height="900" fill="'+SP+'"/><g opacity=".18" stroke="'+SC+'" stroke-width="2">'+Array.from({length:16},function(_,i){return '<path d="M0 '+(i*60)+'H1600"/>'}).join("")+'</g>'+inner+
+ (title?'<g class="fd"><rect x="520" y="56" width="560" height="90" rx="12" fill="url(#spb)" stroke="'+SB+'" stroke-width="6"/><circle cx="548" cy="101" r="9" fill="'+SB+'"/><circle cx="1052" cy="101" r="9" fill="'+SB+'"/><text x="800" y="116" text-anchor="middle" class="st" font-size="44" fill="'+SB+'">'+title+'</text></g>':'')+
+ '<rect width="1600" height="900" fill="url(#spv)"/><rect x="18" y="18" width="1564" height="864" fill="none" stroke="'+SC+'" stroke-width="12" rx="20"/></svg>'}
+function gear(x,y,r,cls){var t=Math.max(8,Math.round(r/9)),p=[];for(var i=0;i<t*2;i++){var a=i/(t*2)*Math.PI*2,q=i%2?r:r*.82;p.push((x+Math.cos(a)*q).toFixed(1)+","+(y+Math.sin(a)*q).toFixed(1))}
+ return '<g class="gear '+(cls||"")+'"><polygon points="'+p.join(" ")+'" fill="url(#spb)" stroke="'+SB+'" stroke-width="5"/><circle cx="'+x+'" cy="'+y+'" r="'+(r*.35)+'" fill="'+SP+'" stroke="'+SB+'" stroke-width="5"/></g>'}
+function vessel(x,y,hot){return '<g><rect x="'+(x-150)+'" y="'+y+'" width="300" height="260" rx="20" fill="url(#spb)" stroke="'+SB+'" stroke-width="7"/><rect x="'+(x-130)+'" y="'+(y+30)+'" width="260" height="210" rx="10" fill="'+(hot?"#c96f4a":"#6c8ea3")+'" opacity=".55"/>'+
+ '<g class="gear" style="animation-duration:1.4s"><path d="M'+(x-90)+' '+(y+135)+'H'+(x+90)+'M'+x+' '+(y+60)+'V'+(y+210)+'" stroke="'+SB+'" stroke-width="16"/></g><path d="M'+x+' '+(y-120)+'V'+(y+60)+'" stroke="'+SB+'" stroke-width="10"/></g>'}
+function thermo(x,y,anim){return '<g><rect x="'+(x-16)+'" y="'+y+'" width="32" height="240" rx="16" fill="'+SP+'" stroke="'+SB+'" stroke-width="5"/><g style="transform-box:fill-box;transform-origin:bottom;'+(anim||"")+'"><rect x="'+(x-7)+'" y="'+(y+60)+'" width="14" height="170" fill="#b23a2a"/></g><circle cx="'+x+'" cy="'+(y+250)+'" r="26" fill="#b23a2a" stroke="'+SB+'" stroke-width="5"/></g>'}
+F.joule=function(host,fd){var R=PL.ru;
+ var S=[
+  {svg:steam(gear(300,640,150)+gear(520,560,100,"gr")+gear(1330,620,130,"gr")+'<g class="fd d1"><text x="800" y="460" text-anchor="middle" class="st" font-size="120" fill="'+SB+'">1845</text><text x="800" y="540" text-anchor="middle" class="st" font-size="46" fill="'+SC+'">Manchester</text></g>',R?"Джеймс Джоуль":"Jeyms Joul")},
+  {svg:steam(vessel(800,500,false)+'<path d="M800 380V300H1150V320" stroke="'+SB+'" stroke-width="8" fill="none"/>'+gear(800,300,46)+'<g style="animation:spdrop 4s ease-in forwards"><rect x="1110" y="320" width="80" height="110" rx="8" fill="#5b5b5b" stroke="'+SB+'" stroke-width="5"/><text x="1150" y="392" text-anchor="middle" class="st" font-size="40" fill="'+SP+'">m</text></g>',R?"Груз вращает лопасти":"Yuk parrakni aylantiradi")},
+  {svg:steam(vessel(700,500,true)+thermo(1060,420,"animation:spth 3.5s ease-out both")+[0,1,2].map(function(i){return '<ellipse cx="'+(640+i*60)+'" cy="480" rx="30" ry="22" fill="#fff" style="animation:spsteam 2s '+(i*.6)+'s ease-out infinite"/>'}).join(""),R?"Вода нагрелась!":"Suv isidi!")},
+  {svg:steam('<g class="fd"><rect x="330" y="300" width="940" height="250" rx="24" fill="url(#spb)" stroke="'+SB+'" stroke-width="8"/><text x="800" y="420" text-anchor="middle" class="st" font-size="88" fill="'+SB+'">4,19 J = 1 cal</text></g><g class="fd d1"><text x="800" y="510" text-anchor="middle" class="st" font-size="40" fill="'+SB+'">'+(R?"работа → теплота":"ish → issiqlik")+'</text></g>'+gear(220,760,90)+gear(1380,760,90,"gr"),R?"Механический эквивалент":"Mexanik ekvivalent")},
+  {svg:steam('<g class="fd"><circle cx="800" cy="470" r="230" fill="url(#spb)" stroke="'+SB+'" stroke-width="10"/><text x="800" y="500" text-anchor="middle" class="st" font-size="120" fill="'+SB+'">J</text></g><g class="fd d1"><text x="800" y="790" text-anchor="middle" class="st" font-size="48" fill="'+SC+'">'+(R?"Энергия сохраняется":"Energiya saqlanadi")+'</text></g>'+gear(360,450,110)+gear(1240,450,110,"gr"),R?"Джоуль":"Joul")}
+ ];
+ return F._player(host,S,fd,"joule")};
+
+/* =========================================================
+   VHS (kassetani orqaga aylantirish): vaqt yo‘nalishi (T24)
+   ========================================================= */
+function vhs(inner,stamp,rew){return '<svg class="vhS" '+VB+'><defs><filter id="vhc"><feOffset dx="5" in="SourceGraphic" result="r"/><feColorMatrix in="r" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .35 0" result="rr"/><feOffset dx="-5" in="SourceGraphic" result="b"/><feColorMatrix in="b" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 .35 0" result="bb"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="rr"/><feMergeNode in="bb"/></feMerge></filter>'+
+ '<pattern id="vhl" width="4" height="6" patternUnits="userSpaceOnUse"><rect width="4" height="2" fill="#000" opacity=".35"/></pattern><style>.vhS .vt{font-family:"VT323","Courier New",monospace;font-weight:700}.vhS .bl{animation:vhbl 1s steps(2) infinite}.vhS .tr{animation:vhtr 3s linear infinite}.vhS .fd{animation:vhfd .8s ease both}.vhS .d1{animation-delay:.8s}.vhS .d2{animation-delay:1.6s}'+
+ '@keyframes vhbl{50%{opacity:0}}@keyframes vhtr{0%,85%{transform:translateY(0)}86%{transform:translateY(-14px)}90%{transform:translateY(8px)}94%,100%{transform:translateY(0)}}@keyframes vhfd{from{opacity:0}}@keyframes vhup{0%{opacity:0;transform:translateY(0)}30%{opacity:.8}100%{opacity:0;transform:translateY(-200px)}}@keyframes vhdn{0%{opacity:0;transform:translateY(-200px)}70%{opacity:.8}100%{opacity:0;transform:translateY(0)}}@keyframes vhout{0%{opacity:.9;transform:translate(0,0)}100%{opacity:0;transform:translate(var(--x),var(--y))}}@keyframes vhin{0%{opacity:0;transform:translate(var(--x),var(--y))}100%{opacity:.9;transform:translate(0,0)}}</style></defs>'+
+ '<rect width="1600" height="900" fill="#101820"/><g filter="url(#vhc)" class="tr">'+inner+'</g><rect width="1600" height="900" fill="url(#vhl)"/>'+
+ '<g class="vt" font-size="58" fill="#e8f5e9"><text x="80" y="110">'+(rew?"◀◀ REW":"▶ PLAY")+'</text><text x="1520" y="110" text-anchor="end">'+stamp+'</text><text x="80" y="830" class="bl">● REC</text></g></svg>'}
+function cup(x,y,hot,steamDir){var s='<g><path d="M'+(x-150)+' '+y+'H'+(x+150)+'L'+(x+120)+' '+(y+200)+'Q'+x+' '+(y+240)+' '+(x-120)+' '+(y+200)+'Z" fill="#e0e0e0" stroke="#fff" stroke-width="6"/><path d="M'+(x+150)+' '+(y+40)+'q80 0 60 80q-10 40 -70 40" fill="none" stroke="#fff" stroke-width="14"/><ellipse cx="'+x+'" cy="'+(y+12)+'" rx="140" ry="22" fill="'+(hot?"#a0522d":"#7b5a44")+'"/>';
+ if(steamDir)for(var i=0;i<4;i++)s+='<path d="M'+(x-60+i*40)+' '+(y-20)+'q-24 -40 0 -80q24 -40 0 -80" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" style="animation:'+(steamDir>0?"vhup":"vhdn")+' 2s '+(i*.4)+'s ease-out infinite"/>';
+ return s+'</g>'}
+function heatDots(x,y,inward){var s="";for(var i=0;i<14;i++){var a=i/14*Math.PI*2,dx=Math.cos(a)*520,dy=Math.sin(a)*300;s+='<circle cx="'+x+'" cy="'+y+'" r="12" fill="#ff7043" style="--x:'+dx.toFixed(0)+'px;--y:'+dy.toFixed(0)+'px;animation:'+(inward?"vhin":"vhout")+' 2.4s '+(i*.12).toFixed(2)+'s ease-in-out infinite"/>'}return s}
+F.arrow=function(host,fd){var R=PL.ru;
+ var S=[
+  {svg:vhs(cup(800,360,true,1)+'<g class="fd d1"><text x="800" y="690" text-anchor="middle" class="vt" font-size="64" fill="#ffcc80">90 °C</text></g>',"00:00:01",false)},
+  {svg:vhs(cup(800,360,false,0)+heatDots(800,440,false)+'<g class="fd d1"><text x="800" y="690" text-anchor="middle" class="vt" font-size="64" fill="#90caf9">25 °C</text></g>',"00:30:00",false)},
+  {svg:vhs(cup(800,360,true,-1)+heatDots(800,440,true)+'<g class="fd d1"><text x="800" y="690" text-anchor="middle" class="vt" font-size="64" fill="#ffcc80">25 → 90 °C ?</text></g>',"00:15:00",true)},
+  {svg:vhs('<g class="fd"><circle cx="800" cy="450" r="260" fill="none" stroke="#ef5350" stroke-width="40"/><path d="M620 270L980 630" stroke="#ef5350" stroke-width="40"/></g>'+cup(800,400,true,-1),"ERROR",true)},
+  {svg:vhs('<g class="fd"><rect x="260" y="290" width="1080" height="240" rx="20" fill="#263238" stroke="#e8f5e9" stroke-width="6"/><text x="800" y="390" text-anchor="middle" class="vt" font-size="74" fill="#ffcc80">'+(R?"ГОРЯЧЕЕ → ХОЛОДНОЕ":"ISSIQ → SOVUQ")+'</text><text x="800" y="480" text-anchor="middle" class="vt" font-size="50" fill="#e8f5e9">'+(R?"2-й закон термодинамики":"Termodinamikaning 2-qonuni")+'</text></g><g class="fd d1"><path d="M560 640H1040" stroke="#e8f5e9" stroke-width="14"/><path d="M1070 640l-44-26v52z" fill="#e8f5e9"/><text x="800" y="710" text-anchor="middle" class="vt" font-size="48" fill="#e8f5e9">'+(R?"стрела времени":"vaqt o‘qi")+'</text></g>',"THE END",false)}
+ ];
+ return F._player(host,S,fd,"arrow")};
+
 })();

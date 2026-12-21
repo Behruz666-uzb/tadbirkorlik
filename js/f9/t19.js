@@ -1,0 +1,27 @@
+/* Fizika 9 · 19-mavzu: Amaliy mashg‘ulot. Moddalarda issiqlik muvozanatini o‘rganish (darslik, 63-bet) · ikki tilli */
+(function(){
+PH.add({bi:1,n:19,page:63,title:L("Amaliy mashg‘ulot. Moddalarda issiqlik muvozanatini o‘rganish","Практическое занятие. Изучение теплового равновесия в веществах"),video:L("https://youtu.be/pF1n7DWGLMI","https://youtu.be/bcmJcVmgs5k"),
+hook:{q:L("Issiq suvga sovuq suvli paket solsak, ularning temperaturalari qanday o‘zgaradi va qachon to‘xtaydi?","Если опустить пакет с холодной водой в горячую воду, как будут меняться температуры и когда это прекратится?"),
+ a:L("Issiq suv soviydi, sovuq suv isiydi — ular <b>bir xil temperaturaga</b> yetguncha. Shundan keyin termometrlar ko‘rsatishi o‘zgarmaydi: issiqlik muvozanati qaror topdi.","Горячая вода остывает, холодная нагревается — пока температуры не станут <b>одинаковыми</b>. После этого показания термометров не меняются: установилось тепловое равновесие.")},
+goals:[L("Issiqlik muvozanatining qaror topishini kuzatish","Наблюдать установление теплового равновесия"),L("Temperatura–vaqt grafigini chizish","Строить график температура–время"),L("Muvozanat temperaturasi va vaqtini aniqlash","Определять температуру и время установления равновесия")],
+theory:[
+ {k:"list",tag:L("Jihozlar","Оборудование"),h:L("Kerakli jihozlar","Необходимое оборудование"),items:[L("Idish, issiq va sovuq suv","Сосуд, горячая и холодная вода"),L("Ikkita termometr, elektron soat","Два термометра, электронные часы"),L("Polietilen paket, shtativ va ip","Полиэтиленовый пакет, штатив и нить")]},
+ {k:"list",tag:L("Tartib","Порядок"),h:L("Ishni bajarish tartibi","Порядок выполнения"),items:[L("Jadval chizing: vaqt (min), issiq suv t, sovuq suv t.","Начертите таблицу: время (мин), t горячей воды, t холодной воды."),L("Idishga issiq suv quying, termometrni tushiring.","Налейте в сосуд горячую воду, опустите термометр."),L("Paketga sovuq suv quyib, ikkinchi termometrni tushiring.","Налейте в пакет холодную воду, опустите второй термометр."),L("Paketni termometr bilan issiq suvga tushiring.","Опустите пакет с термометром в горячую воду."),L("Har daqiqada ikkala termometr ko‘rsatishini yozing.","Каждую минуту записывайте показания обоих термометров."),L("Muvozanat temperaturasi va vaqtini aniqlang, grafik chizing.","Определите температуру и время равновесия, постройте график.")]},
+ {k:"law",tag:L("Xulosa","Вывод"),h:L("Kutilayotgan natija","Ожидаемый результат"),q:L("Issiqlik almashinuvi temperaturalar tenglashguncha davom etadi; muvozanat temperaturasi boshlang‘ich temperaturalar orasida bo‘ladi.","Теплообмен продолжается, пока температуры не выравняются; температура равновесия лежит между начальными температурами."),src:L("amaliy mashg‘ulot","практическое занятие"),
+  p:L("Grafikda issiq suv chizig‘i pasayib, sovuq suv chizig‘i ko‘tarilib, bitta gorizontal chiziqqa qo‘shiladi. Farq qancha katta bo‘lsa, temperatura shuncha tez o‘zgaradi.","На графике линия горячей воды опускается, холодной — поднимается, и они сливаются в одну горизонтальную. Чем больше разность, тем быстрее меняется температура.")}
+],
+sims:[{type:"heat",title:L("Virtual tajriba","Виртуальный опыт"),task:L("«Boshlash»ni bosing va grafikni kuzating. Massalarni o‘zgartirib, θ qanday siljishini ko‘ring.","Нажмите «Начать» и следите за графиком. Меняйте массы и смотрите, как смещается θ."),mode:0,m1:1,t1:70,m2:.5,t2:15}],
+problems:[
+ {tag:L("Tajriba","Опыт"),text:L("{m1} kg issiq suv ({t1} °C) ichiga {m2} kg sovuq suvli paket ({t2} °C) solindi. Muvozanat temperaturasini oldindan hisoblang.","В {m1} кг горячей воды ({t1} °C) опустили пакет с {m2} кг холодной воды ({t2} °C). Рассчитайте температуру равновесия заранее."),
+  v:{m1:1,t1:70,m2:.5,t2:15},rnd:{m1:[.5,2,.5],t1:[50,90,5],m2:[.2,1,.1],t2:[5,25,5]},calc:function(v){v.th=+((v.m1*v.t1+v.m2*v.t2)/(v.m1+v.m2)).toFixed(1)},given:[["m₁","{m1} kg",""],["t₁","{t1} °C",""],["m₂","{m2} kg",""],["t₂","{t2} °C",""]],find:"θ",steps:["θ = (m₁t₁ + m₂t₂)/(m₁ + m₂)","θ ≈ {th} °C"],answer:"θ ≈ {th} °C"},
+ {tag:L("Savol","Вопрос"),text:L("Nima uchun tajribada o‘lchangan θ hisoblangandan biroz kichik chiqadi?","Почему измеренная θ получается немного меньше расчётной?"),v:{},given:[],find:"?",steps:[L("Issiqlikning bir qismi idish va havoga o‘tadi","Часть теплоты уходит на сосуд и воздух")],answer:L("issiqlik yo‘qotilishi","потери теплоты")}
+],
+games:[
+ {type:"order",title:L("Tajriba tartibi","Порядок опыта"),rounds:[{q:L("Tartiblang","Расположите"),items:[L("Jadval chizish","Начертить таблицу"),L("Issiq suv quyish","Налить горячую воду"),L("Paketga sovuq suv","Холодная вода в пакет"),L("Paketni tushirish","Опустить пакет"),L("Har daqiqada yozish","Записывать каждую минуту"),L("Grafik chizish","Построить график")],why:""}]},
+ {type:"tf",title:L("Rost yoki yolg‘on?","Правда или ложь?"),qs:[[L("Muvozanatda ikki termometr bir xil ko‘rsatadi.","В равновесии оба термометра показывают одинаково."),true,""],[L("θ har doim t₁ va t₂ ning o‘rta arifmetigiga teng.","θ всегда равна среднему арифметическому t₁ и t₂."),false,L("Faqat m₁ = m₂ bo‘lsa","Только если m₁ = m₂")]]}
+],
+test:[
+ [L("Muvozanat temperaturasi qayerda bo‘ladi?","Где лежит температура равновесия?"),[L("t₁ va t₂ orasida","между t₁ и t₂"),L("t₁ dan yuqori","выше t₁"),L("t₂ dan past","ниже t₂"),L("0 °C da","при 0 °C")],""],
+ [L("1 kg 80 °C va 3 kg 20 °C suv. θ = ?","1 кг воды 80 °C и 3 кг 20 °C. θ = ?"),["35 °C","50 °C","40 °C","60 °C"],""]
+]});
+})();

@@ -1,0 +1,35 @@
+/* Fizika 9 · 21-mavzu: Yoqilg‘ining solishtirma yonish issiqligi (darslik, 65–66-betlar) · ikki tilli */
+(function(){
+PH.add({bi:1,n:21,page:65,title:L("Yoqilg‘ining solishtirma yonish issiqligi","Удельная теплота сгорания топлива"),video:L("https://youtu.be/PloqX4bZZQQ","https://youtu.be/_xqjqLEIESY"),
+hook:{q:L("Nima uchun yoqilg‘i yonganda issiqlik ajraladi? Bu energiya qayerda «yashiringan»?","Почему при сгорании топлива выделяется теплота? Где «спрятана» эта энергия?"),
+ a:L("Yoqilg‘i molekulalaridagi uglerod va vodorod atomlari kislorod bilan birikib, yangi molekulalar (CO₂, H₂O) hosil qiladi. Atomlar birikkanda ularning kinetik energiyasi ortadi — <b>kimyoviy energiya ichki energiyaga</b> aylanadi.","Атомы углерода и водорода из молекул топлива соединяются с кислородом и образуют новые молекулы (CO₂, H₂O). При соединении атомов их кинетическая энергия растёт — <b>химическая энергия превращается во внутреннюю</b>.")},
+goals:[L("Yonishda issiqlik ajralishini tushuntirish","Объяснять выделение теплоты при горении"),L("Solishtirma yonish issiqligi ta’rifini bilish","Знать определение удельной теплоты сгорания"),L("Q = qm formulasini qo‘llash","Применять формулу Q = qm")],
+theory:[
+ {k:"fact",tag:L("1. Yonish","1. Горение"),h:L("Molekula va atomlar","Молекулы и атомы"),p:L("Molekulalar atomlardan tuzilgan, masalan azot molekulasi N₂ ikki atomdan. Molekulani atomlarga ajratish uchun tortishish kuchlariga qarshi ish bajarish — energiya sarflash kerak. Aksincha, atomlar birikib molekula hosil qilganda <b>energiya ajraladi</b>.","Молекулы состоят из атомов, например молекула азота N₂ — из двух. Чтобы разделить молекулу на атомы, нужно совершить работу против сил притяжения — затратить энергию. Наоборот, при соединении атомов в молекулу <b>энергия выделяется</b>.")},
+ {k:"fact",tag:L("2. Yoqilg‘ida","2. В топливе"),h:L("C + O₂ → CO₂","C + O₂ → CO₂"),p:L("Odatdagi yoqilg‘i (ko‘mir, tabiiy gaz, benzin) tarkibida uglerod bor. Yonishda uglerod atomlari kislorod bilan birikib, karbonat angidrid hosil qiladi; bunda hosil bo‘lgan molekulalarning kinetik energiyasi katta bo‘ladi — ya’ni yonish mahsulotlari qiziydi.","В обычном топливе (уголь, природный газ, бензин) содержится углерод. При горении атомы углерода соединяются с кислородом, образуя углекислый газ; образовавшиеся молекулы имеют большую кинетическую энергию — продукты сгорания нагреваются.")},
+ {k:"def",tag:L("3. Ta’rif","3. Определение"),h:L("q, J/kg","q, Дж/кг"),term:L("Yoqilg‘ining solishtirma yonish issiqligi","Удельная теплота сгорания топлива"),d:L("massasi 1 kg bo‘lgan yoqilg‘i to‘liq yonganda ajraladigan issiqlik miqdoriga teng fizik kattalik.","физическая величина, равная количеству теплоты, выделяющемуся при полном сгорании 1 кг топлива."),p:"q = Q/m,  [q] = J/kg"},
+ {k:"formula",tag:L("4. Formula","4. Формула"),h:L("Ajraladigan issiqlik","Выделяемая теплота"),f:"Q = q·m",vars:[["Q",L("ajralgan issiqlik","выделившаяся теплота"),"J"],["q",L("solishtirma yonish issiqligi","удельная теплота сгорания"),"J/kg"],["m",L("yoqilg‘i massasi","масса топлива"),"kg"]]},
+ {k:"cases",tag:L("5. Jadval","5. Таблица"),h:L("q, 10⁷ J/kg","q, 10⁷ Дж/кг"),items:[[L("Quruq o‘tin","Сухие дрова"),"1,0",""],[L("Torf","Торф"),"1,4",""],[L("Toshko‘mir","Каменный уголь"),"2,7",""],[L("Spirt","Спирт"),"2,7",""],[L("Tabiiy gaz","Природный газ"),"4,4",""],[L("Benzin, kerosin","Бензин, керосин"),"4,6",""],[L("Vodorod","Водород"),"12",""]]},
+ {k:"formula",tag:L("6. FIK","6. КПД"),h:L("Isituvchi qurilma FIKi","КПД нагревателя"),f:"η = Q_foyd / Q_to‘liq = c·m_s·Δt / (q·m) · 100%",vars:[["η",L("foydali ish koeffitsiyenti","коэффициент полезного действия"),"%"]],
+  p:L("Yoqilg‘i yonganda ajralgan issiqlikning hammasi isitishga sarflanmaydi: bir qismi idishni, havoni isitadi, tutun bilan chiqib ketadi.","Не вся теплота сгорания идёт на нагрев: часть нагревает сосуд, воздух, уходит с дымом.")}
+],
+sims:[{type:"heat",title:L("Yoqilg‘i va suv","Топливо и вода"),task:L("Turli yoqilg‘ilarni sinang. 2 kg suvni qaynatish uchun qancha benzin va qancha o‘tin kerak?","Испытайте разные виды топлива. Сколько бензина и сколько дров нужно, чтобы вскипятить 2 кг воды?"),mode:2}],
+problems:[
+ {tag:L("Namuna","Образец"),text:L("{m} kg {F} to‘liq yonganda qancha issiqlik ajraladi? (q = {q}·10⁷ J/kg)","Сколько теплоты выделится при полном сгорании {m} кг: {F}? (q = {q}·10⁷ Дж/кг)"),
+  v:{m:2,i:4},rnd:{m:[.5,10,.5],i:[0,4,1]},calc:function(v){var A=[[L("o‘tin","дрова"),1],[L("toshko‘mir","каменный уголь"),2.7],[L("spirt","спирт"),2.7],[L("tabiiy gaz","природный газ"),4.4],[L("benzin","бензин"),4.6]][v.i];v.F=A[0];v.q=A[1];v.Q=+(v.q*v.m*10).toFixed(1)},given:[["m","{m} kg",""],["q","{q}·10⁷ J/kg",""]],find:"Q",steps:["Q = qm = {q}·10⁷ · {m}","Q = {Q} MJ"],answer:"Q = {Q} MJ"},
+ {tag:L("Hisob","Расчёт"),text:L("{mw} kg suvni 20 °C dan 100 °C gacha isitish uchun qancha tabiiy gaz yoqish kerak? (FIK {e} %, q = 4,4·10⁷ J/kg)","Сколько природного газа нужно сжечь, чтобы нагреть {mw} кг воды от 20 °C до 100 °C? (КПД {e} %, q = 4,4·10⁷ Дж/кг)"),
+  v:{mw:3,e:50},rnd:{mw:[1,10,1],e:[30,80,10]},calc:function(v){v.Qs=+(4200*v.mw*80/1000).toFixed(0);v.mg=+(v.Qs*1000/(v.e/100*4.4e7)*1000).toFixed(1)},given:[["m_s","{mw} kg",""],["Δt","80 °C",""],["η","{e} %",""]],find:"m",steps:["Q_s = cmΔt = 4200 · {mw} · 80 = {Qs} kJ","ηqm = Q_s ⇒ m = Q_s/(ηq)","m ≈ {mg} g"],answer:"m ≈ {mg} g"},
+ {tag:L("Hisob","Расчёт"),text:L("{m} g yoqilg‘i to‘liq yonganda {Q} kJ issiqlik ajraldi. Bu qanday yoqilg‘i?","При полном сгорании {m} г топлива выделилось {Q} кДж. Что это за топливо?"),
+  v:{m:20,i:3},rnd:{m:[10,100,10],i:[0,3,1]},calc:function(v){var A=[[1,L("o‘tin","дрова")],[2.7,L("toshko‘mir yoki spirt","уголь или спирт")],[4.4,L("tabiiy gaz","природный газ")],[4.6,L("benzin","бензин")]][v.i];v.q=A[0];v.F=A[1];v.Q=Math.round(v.q*1e7*v.m/1000/1000)},given:[["m","{m} g",""],["Q","{Q} kJ",""]],find:"q",steps:["q = Q/m = {Q}·10³ / {m}·10⁻³","q ≈ {q}·10⁷ J/kg"],answer:"q ≈ {q}·10⁷ J/kg — {F}"}
+],
+games:[
+ {type:"order",title:L("q ortib borishi tartibida","По возрастанию q"),rounds:[{q:L("Yoqilg‘ilar","Виды топлива"),items:[L("O‘tin","Дрова"),L("Torf","Торф"),L("Toshko‘mir","Уголь"),L("Tabiiy gaz","Природный газ"),L("Benzin","Бензин"),L("Vodorod","Водород")],why:""}]},
+ {type:"tf",title:L("Rost yoki yolg‘on?","Правда или ложь?"),qs:[[L("Yonishda kimyoviy energiya ichki energiyaga aylanadi.","При горении химическая энергия превращается во внутреннюю."),true,""],[L("1 kg o‘tin 1 kg benzindan ko‘proq issiqlik beradi.","1 кг дров даёт больше теплоты, чем 1 кг бензина."),false,""]]}
+],
+test:[
+ [L("Solishtirma yonish issiqligi formulasi:","Формула удельной теплоты сгорания:"),["q = Q/m","q = Qm","q = Q/(mΔt)","q = m/Q"],""],
+ [L("2 kg benzin (q = 4,6·10⁷ J/kg) yonsa, Q =","Сгорает 2 кг бензина (q = 4,6·10⁷ Дж/кг), Q ="),["92 MJ","46 MJ","23 MJ","9,2 MJ"],""],
+ [L("Eng katta q ga ega yoqilg‘i:","Наибольшая q у топлива:"),[L("vodorod","водород"),L("o‘tin","дрова"),L("ko‘mir","уголь"),L("torf","торф")],""],
+ [L("q birligi:","Единица q:"),["J/kg","J/(kg·°C)","J","W"],""]
+]});
+})();
