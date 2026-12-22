@@ -251,4 +251,5 @@ F.mustaqillik=function(host,fd){
  ];
  return F._player(host,S,fd,"mustaqillik")};
 
+F._t10={AA:AA,crowd:crowd,soldier:soldier,cannon:cannon,loco:loco,rails:rails,factory:factory,paper:paper,board:board,desk:desk,globe:globe,tank:tank,car:car,hall:hall,podium:podium,fw:fw,skyline:skyline,papersFly:papersFly,memorial:memorial,ROBES:ROBES,HATS:HATS};
 })();

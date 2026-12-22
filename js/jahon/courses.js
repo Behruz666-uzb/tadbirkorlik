@@ -19,6 +19,22 @@ window.PH_COURSES={
    {n:"II",from:11,to:18,c:"#b5483b",ic:"globe",uz:"Osiyo, Afrika va Amerika xalqlari"},
    {n:"III",from:19,to:25,c:"#5b7fb8",ic:"scroll",uz:"Jahon xalqlarining ijtimoiy-iqtisodiy va madaniy hayoti"}
   ]},
+ "j10":{id:"j10",grade:10,dir:"js/j10",
+  label:{uz:"10-sinf",ru:"10 класс"},
+  book:{uz:"Jahon tarixi",ru:"Всемирная история"},
+  sub:{uz:"XIX asr oxiri — XX asr (1991-yilgacha)",ru:"Конец XIX — XX век (до 1991 года)"},
+  authors:{uz:"Sh. Ergashev, B. Xodjayev, J. Abdullayev, N. Hakimov",ru:"Ш. Эргашев, Б. Ходжаев, Ж. Абдуллаев, Н. Хакимов"},
+  year:2022,
+  ready:[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31],
+  kinds:"nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn",
+  les:["1","2","3","4","5","6","7","8","9","10","11","12","13","14","15","16","17","18","19","20","21","22","23","24","25","26","27","28","29","30","31"],
+  titles:{uz:["Industrial sivilizatsiyaning qaror topishi","«Yanada Buyuk Britaniya» uchun: yangi iqtisodiy va mafkuraviy tizimning paydo bo‘lishi","Fransiya va Germaniya: Yevropada yetakchilik uchun kurash","Sharqiy Yevropa va Rossiya: jamiyatni isloh qilish muammolari","Ikki xil Amerika: Shimoliy va Janubiy Amerikada taraqqiyot yo‘nalishlari","Yaponiya, Xitoy va Hindiston: islohotlarning osiyocha yo‘li","Islom sivilizatsiyasi mamlakatlarida an’anaviylik va islohotchilik o‘rtasidagi kurash","Afrika mamlakatlarida mustamlakachilik va taraqqiyot muammolari","Birinchi jahon urushining kelib chiqish sabablari va oqibatlari","Liberal-demokratik mamlakatlarda taraqqiyotning yangi muammolari","Totalitar va avtoritar diktatura mamlakatlari: yangi urush o‘chog‘ining paydo bo‘lishi","Osiyo mamlakatlarida mustaqillik va taraqqiyot muammolari","Afrikada milliy uyg‘onish va mustaqillik g‘oyalarining paydo bo‘lishi","Ikkinchi jahon urushining kelib chiqish sabablari va oqibatlari","G‘arbiy Yevropa va Shimoliy Amerika mamlakatlari rivojlanishining asosiy yo‘nalishlari","SSSR va Sharqiy Yevropa mamlakatlari rivojlanishining asosiy yo‘nalishlari","AQSH: yangi liderning paydo bo‘lishi","Buyuk Britaniya va Fransiya: yangi Yevropani qurish","Germaniya va Italiya: mag‘lubiyatdan keyingi taraqqiyot","G‘arbiy Yevropada iqtisodiy va siyosiy integratsiya jarayonlari","Janubiy va Shimoliy Yevropa mamlakatlari: diktatura va demokratiya","Sovet Ittifoqida islohotlar va inqiroz: imperiyaning tugatilishi","Markaziy va Sharqiy Yevropa mamlakatlari totalitarizm va demokratiya oralig‘ida","Osiyo, Afrika va Lotin Amerikasi mamlakatlari rivojlanishining asosiy yo‘nalishlari","Yaponiya, Xitoy va Janubiy Koreya: Osiyo sivilizatsiyasi qadriyatlari va G‘arb ishlab chiqarish usuli uyg‘unligi","Hindiston va Pokistonda mustaqillikning murakkab yo‘li","Turkiya, Eron va Afg‘oniston: diniy qadriyatlar va zamonaviy sivilizatsiya muammolari","Suriya, Iroq va Janubi-g‘arbiy Osiyo mamlakatlari","Lotin Amerikasida milliy islohotchilik va taraqqiyotning boshqa yo‘llari","Afrikada mustaqillik, qashshoqlik va taraqqiyot muammolari","XX asrning ikkinchi yarmida ilm-fan va madaniyatning rivojlanishi"]},
+  ch:[
+   {n:"I",from:1,to:8,c:"#c9a24a",ic:"landmark",uz:"XIX asr oxiri — XX asr boshlarida dunyo"},
+   {n:"II",from:9,to:14,c:"#b5483b",ic:"flag",uz:"Jahon urushlari oralig‘ida: demokratiya va diktatura"},
+   {n:"III",from:15,to:23,c:"#3f7fc8",ic:"globe",uz:"1945–1991-yillarda Yevropa va Shimoliy Amerika"},
+   {n:"IV",from:24,to:31,c:"#2fa37a",ic:"bulb",uz:"Uyg‘onayotgan dunyo: Osiyo, Afrika, Lotin Amerikasi"}
+  ]},
  "j11":{id:"j11",grade:11,dir:"js/j11",
   label:{uz:"11-sinf",ru:"11 класс"},
   book:{uz:"Jahon tarixi",ru:"Всемирная история"},
@@ -35,8 +51,9 @@ window.PH_COURSES={
    {n:"V",from:27,to:29,c:"#4ade80",ic:"bulb",uz:"Jahon sivilizatsiyasi muammolari"}
   ]}
 };
-window.PH_ORDER=["j8","j11"];
+window.PH_ORDER=["j8","j10","j11"];
 
 /* darslik sahifalari (avtomatik) */
 PH_COURSES.j8.pg=[8,14,21,25,30,35,40,45,52,58,66,72,77,84,89,96,102,108,116,122,128,134,140,146,152];
+PH_COURSES.j10.pg=[6,11,16,22,27,32,38,43,50,56,61,67,73,77,86,91,95,100,106,112,118,124,130,138,143,149,154,158,163,167,172];
 PH_COURSES.j11.pg=[5,9,13,18,22,26,30,35,40,45,48,52,55,59,63,68,72,76,80,84,88,92,95,99,103,107,112,116,120];
