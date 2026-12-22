@@ -54,6 +54,22 @@ window.PH_COURSES={
    {n:"III",from:9,to:17,c:"#4a7fd0",ic:"landmark",uz:"Amir Temur davlati"},
    {n:"IV",from:18,to:26,c:"#e0a35a",ic:"bulb",uz:"Temuriylar davri: davlat va madaniyat"}
   ]},
+ "t10":{id:"t10",grade:10,dir:"js/t10",
+  label:{uz:"10-sinf",ru:"10 класс"},
+  book:{uz:"O‘zbekiston tarixi",ru:"История Узбекистана"},
+  sub:{uz:"XIX asr ikkinchi yarmi — XX asr oxiri",ru:"Вторая половина XIX — конец XX века"},
+  authors:{uz:"S. Tilabayev, D. Kenjayev va boshqalar",ru:"С. Тилабаев, Д. Кенжаев и другие"},
+  year:2022,
+  ready:[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31],
+  kinds:"nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn",
+  les:["1","2","3","4","5","6","7","8","9","10","11","12","13","14","15","16","17","18","19","20","21","22","23","24","25","26","27","28","29","30","31"],
+  titles:{uz:["Kirish. Mustamlaka va sovet davri tarixini o‘rganish","Rossiya imperiyasi bosqini arafasida Buxoro amirligi, Qo‘qon va Xiva xonliklaridagi ijtimoiy-siyosiy va iqtisodiy ahvol","Rossiya imperiyasining O‘rta Osiyoga yurishi va Turkiston general-gubernatorligining tashkil topishi","Buxoro amirligi va Xiva xonligining Rossiya imperiyasi vassaliga aylanishi","Turkiston o‘lkasida siyosiy-ma’muriy boshqaruv tizimi","Turkistonda Rossiya imperiyasiga qarshi milliy-ozodlik harakatlari","Birinchi jahon urushining boshlanishi va uning Turkistonga ta’siri","Turkistonda 1916-yilgi qo‘zg‘olonning boshlanishi","XIX asrning ikkinchi yarmi – XX asrning boshlarida Buxoro amirligi","XIX asrning ikkinchi yarmi – XX asrning boshlarida Xiva xonligi","XIX asr ikkinchi yarmi – XX asr boshlarida qoraqalpoqlar madaniyati","Turkistonda jadidchilik harakati","Jadidchilik harakati namoyandalari va ularning faoliyati","Turkistonda ilm-fan va madaniyat","Turkiston o‘lkasi 1917-yil fevral–oktyabr oralig‘ida","Yosh buxoroliklar faoliyati va Buxoro amirligining tugatilishi","Xiva xonligining tugatilishi","Turkiston muxtoriyati","Turkiston o‘lkasida sovet hokimiyati boshqaruv tizimining o‘rnatilishi","Turkiston ASSR, BXSR va XXSRda sovet hokimiyatiga qarshi qurolli harakatlar","O‘rta Osiyoda hududiy chegaralanish","O‘zbekiston SSRning tashkil topishi","Sovet hokimiyati amalga oshirgan islohotlarning mohiyati. Industrlashtirish siyosati va uning natijalari","O‘zbekistonda sovet hokimiyati yuritgan madaniy siyosat","Sovet hokimiyatining O‘zbekistondagi qatag‘on siyosati","O‘zbekiston Ikkinchi jahon urushi yillarida","O‘zbekistonliklarning frontdagi jasorati va qahramonliklari","O‘zbekiston fani va madaniyati g‘alaba uchun xizmatda","O‘zbekiston xalq xo‘jaligining urushdan keyingi yillardagi rivojlanishi","1980–1990-yillarda O‘zbekiston","O‘zbekistonda ijtimoiy-siyosiy faollik va mustaqillik sari intilishning kuchayishi"]},
+  ch:[
+   {n:"I",from:1,to:11,c:"#b5543a",ic:"flag",uz:"Mustamlaka davri: bosqin va qarshilik"},
+   {n:"II",from:12,to:18,c:"#3f8a8a",ic:"scroll",uz:"Jadidlar va 1917–1920-yillar"},
+   {n:"III",from:19,to:25,c:"#8a6a3a",ic:"landmark",uz:"Sovet hokimiyati va O‘zbekiston SSR"},
+   {n:"IV",from:26,to:31,c:"#4a7fd0",ic:"bulb",uz:"Urush, urushdan keyingi yillar va mustaqillik sari"}
+  ]},
  "t11":{id:"t11",grade:11,dir:"js/t11",
   label:{uz:"11-sinf",ru:"11 класс"},
   book:{uz:"O‘zbekiston tarixi",ru:"История Узбекистана"},
@@ -71,10 +87,11 @@ window.PH_COURSES={
    {n:"VI",from:21,to:22,c:"#d64550",ic:"flag",uz:"Xalqaro va mintaqaviy tashkilotlar bilan hamkorlik"}
   ]}
 };
-window.PH_ORDER=["t6","t7","t8","t11"];
+window.PH_ORDER=["t6","t7","t8","t10","t11"];
 
 /* darslik sahifalari (avtomatik) */
 PH_COURSES.t6.pg=[7,11,17,21,26,28,32,34,36,40,43,48,52,55,58,62,66,69,73,81,85,88,93,95,99,103,105,109,111,114,122,128,132,137,143,148,151,154,158,161,165,169,173];
 PH_COURSES.t7.pg=[3,8,10,15,18,24,32,39,48,54,62,72,80,86,93,100,108,118,125,130,136,140,147,151,161,167,172,176,180,186];
 PH_COURSES.t8.pg=[8,12,20,36,41,52,63,70,76,87,94,100,112,117,127,132,137,146,149,159,163,169,172,178,183,186];
+PH_COURSES.t10.pg=[3,6,19,26,33,39,46,49,53,58,62,66,71,80,90,93,99,102,105,109,116,121,126,133,139,143,155,164,170,177,185];
 PH_COURSES.t11.pg=[7,13,18,26,30,36,45,54,61,66,71,74,82,86,92,96,102,105,110,114,119,123];

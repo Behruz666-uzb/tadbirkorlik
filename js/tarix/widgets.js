@@ -219,7 +219,7 @@ S.bars=function(host,cfg){
    Kutubxona sahifasi uchun bezak (tarix.html)
    ========================================================= */
 if(window.PH_SUBJ&&PH_SUBJ.id==="tarix")PH_SUBJ.hero=function(){
- var dc=document.documentElement.getAttribute("data-course");return dc==="t8"?heroT8():dc==="t7"?heroT7():dc==="t6"?heroT6():heroT11()};
+ var dc=document.documentElement.getAttribute("data-course");return dc==="t10"?heroT10():dc==="t8"?heroT8():dc==="t7"?heroT7():dc==="t6"?heroT6():heroT11()};
 /* 6-sinf: piramidalar va Sfinks, yunon ibodatxonasi, Quyosh diski — «Qadimgi dunyo» */
 function heroT6(){var G="#e8b54a",L="#3b6fd6",i;
  var stars="";for(i=0;i<30;i++){stars+='<circle cx="'+((i*149)%500+10)+'" cy="'+((i*53)%110+8)+'" r="'+(i%4?1:1.7)+'" fill="#f4ead2" opacity="'+(i%3?.35:.75)+'"/>'}
@@ -276,6 +276,23 @@ function heroT8(){var G="#e3b45a",T="#3cc0c8",L="#2f5fb8",i;
  '<text x="260" y="276" text-anchor="middle" fill="'+G+'" style="font:900 15px var(--f-h);letter-spacing:.22em">XIII–XV ASRLAR</text>'+
  '<text x="260" y="292" text-anchor="middle" fill="#eef3ff" opacity=".85" style="font:700 9.5px var(--f-m);letter-spacing:.32em">AMIR TEMUR VA TEMURIYLAR</text></g>'+
  '<rect x="8" y="4" width="504" height="292" rx="26" fill="none" stroke="'+G+'" stroke-width="3" opacity=".75"/><rect x="16" y="12" width="488" height="276" rx="20" fill="none" stroke="'+T+'" stroke-width="1.5" opacity=".6"/></svg>'}
+/* 10-sinf: arxiv va jadid gazetasi — Kalon minorasi, bug‘ parovozi, gazeta sahifasi, siyoh va zang qizil */
+function heroT10(){var S="#e8d2a6",R="#b5543a",I="#2a1d14",i;
+ var lines="";for(i=0;i<7;i++){lines+='<rect x="'+(350+(i%2)*62)+'" y="'+(112+Math.floor(i/2)*16)+'" width="54" height="3.5" fill="#6a5338" opacity=".7"/><rect x="'+(350+(i%2)*62)+'" y="'+(119+Math.floor(i/2)*16)+'" width="40" height="3" fill="#8a7352" opacity=".6"/>'}
+ var bands="";for(i=0;i<9;i++){var y=88+i*16;bands+='<rect x="'+(130-i*.6).toFixed(1)+'" y="'+y+'" width="'+(28+i*1.2).toFixed(1)+'" height="4" fill="'+R+'" opacity=".55"/>'}
+ var puffs="";for(i=0;i<3;i++)puffs+='<circle class="h10-puff" style="animation-delay:'+(i*.8)+'s" cx="246" cy="196" r="12" fill="#efe2c4" opacity=".55"/>';
+ return '<svg class="hero-art" viewBox="0 0 520 300" aria-hidden="true"><defs><linearGradient id="h10s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2a1e"/><stop offset=".6" stop-color="#6e4a30"/><stop offset="1" stop-color="#c88a52"/></linearGradient><clipPath id="h10c"><rect x="8" y="4" width="504" height="292" rx="26"/></clipPath></defs>'+
+ '<g clip-path="url(#h10c)"><rect width="520" height="300" fill="url(#h10s)"/><circle cx="420" cy="70" r="40" fill="#f3d9a0" opacity=".18"/><circle cx="420" cy="70" r="20" fill="#f3d9a0" opacity=".55"/>'+
+ /* Kalon minorasi */'<g><path d="M124 250L130 70h40l6 180z" fill="#a87a4a"/>'+bands+'<path d="M122 70h56l-6-14h-44z" fill="#8a5a33"/><path d="M128 56q22-26 44 0z" fill="#8a5a33"/><path d="M150 30v-8" stroke="#8a5a33" stroke-width="3"/></g>'+
+ /* gumbaz */'<path d="M40 250v-50h70v50z" fill="#9a6e44"/><path d="M42 200q33-50 66 0z" fill="#3f8a8a"/>'+
+ /* gazeta */'<g class="h10-paper"><g transform="rotate(4 400 150)"><rect x="336" y="64" width="140" height="170" fill="'+S+'" stroke="'+I+'" stroke-width="2"/><text x="406" y="92" text-anchor="middle" fill="'+I+'" style="font:900 19px var(--f-h)">Oyina</text><path d="M344 100h124" stroke="'+I+'" stroke-width="2"/>'+lines+'<rect x="350" y="176" width="116" height="46" fill="'+R+'" opacity=".25"/><text x="408" y="205" text-anchor="middle" fill="'+R+'" style="font:900 14px var(--f-h)">1913</text></g></g>'+
+ /* temiryo‘l va parovoz */'<path d="M0 252h520" stroke="'+I+'" stroke-width="4"/><path d="M0 259h520" stroke="'+I+'" stroke-width="2" stroke-dasharray="10 10"/>'+
+ '<g class="h10-train"><rect x="190" y="212" width="46" height="36" rx="4" fill="'+I+'"/><path d="M236 222h40a10 10 0 0 1 10 10v16h-50z" fill="#3a2a20"/><rect x="240" y="198" width="12" height="24" fill="'+I+'"/><circle cx="204" cy="250" r="9" fill="#1a120c" stroke="#8a6a4a" stroke-width="2.5"/><circle cx="228" cy="250" r="9" fill="#1a120c" stroke="#8a6a4a" stroke-width="2.5"/><circle cx="266" cy="251" r="6" fill="#1a120c"/><rect x="198" y="218" width="18" height="14" fill="#f3d9a0" opacity=".8"/>'+
+ '<rect x="120" y="220" width="64" height="28" rx="3" fill="'+R+'"/><circle cx="134" cy="251" r="6" fill="#1a120c"/><circle cx="170" cy="251" r="6" fill="#1a120c"/></g>'+puffs+
+ '<path d="M0 262h520v38H0z" fill="#2a1d14"/>'+
+ '<text x="260" y="282" text-anchor="middle" fill="'+S+'" style="font:900 15px var(--f-h);letter-spacing:.22em">XIX–XX ASRLAR</text>'+
+ '<text x="260" y="294" text-anchor="middle" fill="'+S+'" opacity=".8" style="font:700 8.5px var(--f-m);letter-spacing:.32em">MUSTAMLAKADAN MUSTAQILLIKKA</text></g>'+
+ '<rect x="8" y="4" width="504" height="292" rx="26" fill="none" stroke="'+S+'" stroke-width="3" opacity=".75"/><rect x="16" y="12" width="488" height="276" rx="20" fill="none" stroke="'+R+'" stroke-width="1.5" opacity=".7"/></svg>'}
 function heroT11(){
  var G="#d9a441",st="";for(var j=0;j<3;j++)for(var i=0;i<3+j;i++){var cx=96-i*13,cy=12+j*11,p="";for(var k=0;k<10;k++){var a=-Math.PI/2+k*Math.PI/5,r=k%2?2.1:5;p+=(k?"L":"M")+(cx+r*Math.cos(a)).toFixed(1)+" "+(cy+r*Math.sin(a)).toFixed(1)}st+='<path d="'+p+'Z" fill="#fff"/>'}
  var rays="";for(var k=0;k<24;k++){var a=Math.PI+k*Math.PI/23,x=260+Math.cos(a)*175,y=176+Math.sin(a)*175;rays+='<path d="M260 176L'+x.toFixed(0)+' '+y.toFixed(0)+'" stroke="'+G+'" stroke-opacity="'+(k%2?.18:.32)+'" stroke-width="'+(k%2?2:4)+'"/>'}
