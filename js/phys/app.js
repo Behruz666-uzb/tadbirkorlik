@@ -425,7 +425,7 @@ function teamsM(){var M=U.modal(tr("Jamoalar"),'<div class="tmm"><label class="t
 
 /* ---------- fan tanlash ---------- */
 var SUBJ=[{id:"iqtisod",t:"Iqtisodiyot",grades:["8","9","11"],href:"index.html",ic:"lib",c:"#f4b73f"},{id:"fizika",t:"Fizika",grades:["f8","f9","f10"],href:"fizika.html",ic:"atom",c:"#22d3ee"},{id:"tarix",t:"O‘zbekiston tarixi",grades:["t11"],href:"tarix.html",ic:"scroll",c:"#e8794a"},{id:"jahon",t:"Jahon tarixi",grades:["j11"],href:"jahon.html",ic:"globe",c:"#38c3d3"}];
-function subjects(){var u=PH.user||{},g=u.grades||[];return SUBJ.filter(function(s){return u.demo||u.admin||s.grades.some(function(x){return g.indexOf(x)>=0})})}
+function subjects(){var u=PH.user||{},g=u.grades||[];if(window.PH_PAKET)return [];return SUBJ.filter(function(s){return u.demo||u.admin||s.grades.some(function(x){return g.indexOf(x)>=0})})}
 function pickSubject(){var M=U.modal(tr("Fan tanlang"),'<div class="subj">'+subjects().map(function(s){return '<a class="subj-c" href="'+s.href+'" style="--c:'+s.c+'">'+ic(s.ic,"big")+'<b>'+tr(s.t)+'</b></a>'}).join("")+'</div>');
  $$(".subj-c",M.el).forEach(function(a){a.addEventListener("click",function(){try{sessionStorage.setItem("tb-subj",{"fizika.html":"fizika","tarix.html":"tarix","jahon.html":"jahon"}[a.getAttribute("href")]||"iqtisod")}catch(e){}})})}
 
@@ -436,22 +436,21 @@ function swAsk(msg,onMsg){msg.pack=SJ.id;if(!("serviceWorker" in navigator)||!na
  navigator.serviceWorker.getRegistration().then(function(reg){var w=reg&&(reg.active||reg.waiting||reg.installing);if(!w){onMsg({type:"error",msg:"nosw"});return}
   var ch=new MessageChannel();ch.port1.onmessage=function(e){onMsg(e.data||{})};w.postMessage(msg,[ch.port2])}).catch(function(){onMsg({type:"error",msg:"nosw"})})}
 function offStatus(cb){swAsk({cmd:"status"},function(d){cb(d.type==="status"?d:null)})}
-function offBtn(){return SJ.offline&&"serviceWorker" in navigator?'<button class="pbtn ghost offb" id="offBtn">'+ic("down")+'<span>'+tr("Internetsiz ishlash")+'</span><i class="offdot"></i></button>':""}
+function offBtn(){return location.protocol!=="file:"&&SJ.offline&&"serviceWorker" in navigator?'<button class="pbtn ghost offb" id="offBtn">'+ic("down")+'<span>'+tr("Internetsiz ishlash")+'</span><i class="offdot"></i></button>':""}
 /* Ish stoliga o‘rnatish tugmasi faol bo‘lmasa — brauzerga qarab aniq yo‘l-yo‘riq */
 function brw(){var u=navigator.userAgent||"";return /YaBrowser/.test(u)?"yandex":/OPR\//.test(u)?"opera":/Firefox\//.test(u)?"firefox":/Edg\//.test(u)?"edge":/Chrome\//.test(u)?"chrome":"other"}
 function instHelp(){var b=brw(),a=SJ.appName||"Fizika";
  if(b==="chrome")return '<b>'+tr("Tugma faol bo‘lmasa")+':</b><ol><li>'+tr("Manzil qatorining o‘ng chetidagi «O‘rnatish» belgisini (⊕ yoki monitor belgisi) bosing.")+'</li><li>'+tr("Belgi bo‘lmasa — ilova bu kompyuterda allaqachon o‘rnatilgan (Google akkaunti orqali sinxronlangan bo‘lishi ham mumkin). Manzil qatoriga")+' <code>chrome://apps</code> '+tr("yozing → «")+esc(a)+tr("» ikonkasiga o‘ng tugma → «Создать ярлыки» → «Рабочий стол» belgisini qo‘ying.")+'</li><li>'+tr("Ilgari «Bekor qilish» bosilgan bo‘lsa, Chrome taklifni bir muddat ko‘rsatmaydi — ⋮ → «Saqlash va ulashish» → «Sahifani ilova sifatida o‘rnatish».")+'</li></ol>';
  if(b==="edge")return '<b>'+tr("Tugma faol bo‘lmasa")+':</b><ol><li>'+tr("Manzil qatoridagi «Ilova mavjud — o‘rnatish» belgisini bosing yoki … → «Ilovalar» → «Bu saytni ilova sifatida o‘rnatish».")+'</li><li>'+tr("O‘rnatgandan keyin chiqadigan oynada «Ish stolida yorliq yaratish» belgisini qo‘ying.")+'</li><li>'+tr("Ilova allaqachon o‘rnatilgan bo‘lsa: manzil qatoriga")+' <code>edge://apps</code> '+tr("yozing → «")+esc(a)+tr("» → o‘ng tugma → «Ярлык на рабочем столе».")+'</li></ol>';
  return '<b>'+tr("Bu brauzerda ish stoliga o‘rnatish ishlamaydi")+' ('+({yandex:"Yandex",opera:"Opera",firefox:"Firefox"}[b]||tr("noma’lum brauzer"))+').</b> '+tr("Saytni Google Chrome yoki Microsoft Edge’da oching (shu akkaunt bilan kiring), «Yuklab olish»ni bosing, so‘ng «Ish stoliga o‘rnatish»ni bosing. Yoki pastdagi yorliq faylidan foydalaning.")}
-function dlLink(){var url=location.origin+location.pathname,body="[InternetShortcut]\r\nURL="+url+"\r\n",a=document.createElement("a");
- a.href=URL.createObjectURL(new Blob([body],{type:"application/octet-stream"}));a.download=(SJ.appName||"Darslik")+".url";document.body.appendChild(a);a.click();
- setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1500);U.toast(tr("Yorliq yuklandi — «Yuklanmalar»dan ish stoliga sudrab qo‘ying"))}
 function offlineM(){var M=U.modal(tr("Internetsiz ishlash"),'<div class="offm"><p>'+(SJ.offText||tr("Darslikni kompyuterga bir marta yuklab oling — keyin 8, 9, 10-sinf fizika mavzulari, simulyatorlar, multfilmlar va testlar internetsiz ham ochiladi."))+'</p>'+
   '<div class="offbar"><i id="offFill"></i></div><p class="offst" id="offSt">'+tr("Tekshirilmoqda…")+'</p>'+
   '<button class="pbtn" id="offGo" disabled>'+ic("down")+'<span>'+tr("Yuklab olish")+'</span></button>'+
-  '<div class="offinst"><b>'+tr("Ish stoliga o‘rnatish")+'</b><p id="instSt">'+(isApp()?tr("Darslik ilova sifatida ochilgan — ikonka ish stolida bor"):nm("Bitta tugma — ish stolida «Fizika» ikonkasi paydo bo‘ladi va darslik alohida oynada ochiladi."))+'</p>'+
-  (isApp()?'':'<button class="pbtn ghost" id="instGo"'+(instEv?'':' disabled')+'>'+ic("full")+'<span>'+tr("Ish stoliga o‘rnatish")+'</span></button><div class="offhint" id="instHint"'+(instEv?' hidden':'')+'>'+instHelp()+'</div><button class="pbtn ghost" id="lnkGo">'+ic("down")+'<span>'+tr("Yorliq faylini yuklab olish")+'</span></button><p class="offhint">'+tr("Zaxira yo‘l: yuklangan yorliqni ish stoliga sudrab qo‘ying — darslik shu brauzerda ochiladi va internetsiz ham ishlaydi.")+'</p>')+'</div>'+
-  '<ul class="offnote"><li>'+tr("Videolar internetsiz ko‘rinmaydi (ular YouTube’da).")+'</li><li>'+tr("Brauzer tarixini tozalashda «Sayt ma’lumotlari»ni o‘chirmang.")+'</li><li>'+tr("Internet chiqqanda yangilanishlar o‘zi yuklanadi.")+'</li></ul></div>');
+  '<div class="offinst"><b>'+tr("Ish stoliga o‘rnatish")+'</b><p id="instSt">'+(isApp()?tr("Darslik ilova sifatida ochilgan — ikonka ish stolida bor"):nm("Bitta tugma — ish stolida «Fizika» ikonkasi paydo bo‘ladi. Istalgan brauzerda ishlaydi, xohlagancha qayta o‘rnatish mumkin."))+'</p>'+
+  '<button class="pbtn ghost" id="instGo">'+ic("full")+'<span>'+tr("Ish stoliga o‘rnatish")+'</span></button>'+
+  '<div class="offhint pakhelp" id="pakHelp" hidden><b>'+tr("O‘rnatish paketi yuklanmoqda. Keyin:")+'</b><ol><li>'+tr("«Yuklanmalar» papkasidagi ZIP fayl ustida o‘ng tugma → «Извлечь все» (Extract all).")+'</li><li>'+tr("Chiqqan papkadagi «ORNATISH» faylini ikki marta bosing.")+'</li><li>'+tr("Windows «Компьютер защищен» desa: «Подробнее» → «Выполнить в любом случае».")+'</li><li>'+nm("Tayyor — ish stolida «Fizika» ikonkasi paydo bo‘ladi va darslik internetsiz ochiladi.")+'</li></ol><a href="#" id="pakAgain">'+tr("Yuklanmadimi? Qayta yuklab olish")+'</a></div>'+
+  (brw()==="chrome"||brw()==="edge"?'<details class="offhint" id="instHint"><summary>'+tr("Brauzerning o‘zi orqali o‘rnatish (Chrome/Edge)")+'</summary>'+instHelp()+'</details>':'')+'</div>'+
+'<ul class="offnote"><li>'+tr("Videolar internetsiz ko‘rinmaydi (ular YouTube’da).")+'</li><li>'+tr("Brauzer tarixini tozalashda «Sayt ma’lumotlari»ni o‘chirmang.")+'</li><li>'+tr("Internet chiqqanda yangilanishlar o‘zi yuklanadi.")+'</li></ul></div>');
  var fill=$("#offFill",M.el),st=$("#offSt",M.el),go=$("#offGo",M.el);
  function show(have,total){var p=total?Math.round(have/total*100):0;fill.style.width=p+"%";return p}
  function refresh(){offStatus(function(d){if(!d){st.textContent=tr("Bu brauzerda oflayn rejim ishlamaydi. Chrome yoki Edge’dan foydalaning.");return}
@@ -463,14 +462,16 @@ function offlineM(){var M=U.modal(tr("Internetsiz ishlash"),'<div class="offm"><
   swAsk({cmd:"download"},function(d){if(d.type==="progress"){var p=show(d.done,d.total);st.textContent=tr("Yuklanmoqda")+": "+p+"%"}
    else if(d.type==="done"){if(d.errors){st.textContent=tr("Ba’zi fayllar yuklanmadi")+" ("+d.errors+"). "+tr("Internetni tekshirib, qayta bosing.");go.disabled=false}else{refresh();U.toast(tr("Tayyor — internetsiz ishlaydi"));var ob=$("#offBtn");if(ob)ob.classList.add("ok")}}
    else if(d.type==="error"){st.textContent=tr("Xatolik. Sahifani yangilab, qayta urinib ko‘ring.");go.disabled=false}})};
- var ig=$("#instGo",M.el);if(ig)ig.onclick=function(){if(!instEv){var h=$("#instHint",M.el);if(h)h.hidden=false;return}
-  var ev=instEv;instEv=null;ig.disabled=true;ev.prompt();
+ function paket(){var h=$("#pakHelp",M.el);if(h)h.hidden=false;var a=document.createElement("a");a.href="paket/"+SJ.id+".zip";a.download=(SJ.appName||"Darslik").replace(/[‘’']/g,"")+" - ornatish.zip";document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},1000);
+  if(h)h.scrollIntoView({block:"nearest",behavior:"smooth"})}
+ var pa=$("#pakAgain",M.el);if(pa)pa.onclick=function(e){e.preventDefault();paket()};
+ var ig=$("#instGo",M.el);if(ig)ig.onclick=function(){
+  /* brauzer o‘zi taklif qila olsa (Chrome/Edge, hali o‘rnatilmagan) — oddiy oyna; aks holda — har qanday brauzerda ishlaydigan paket */
+  if(!instEv){paket();return}
+  var ev=instEv;instEv=null;ev.prompt();
   (ev.userChoice||Promise.resolve({})).then(function(r){if(r&&r.outcome==="accepted"){$("#instSt",M.el).innerHTML='<b class="ok">'+ic("check")+nm("O‘rnatildi — ish stolidagi «Fizika» ikonkasidan oching")+'</b>';
-    /* internetsiz ishlash hali yuklanmagan bo‘lsa — avtomatik boshlaymiz */
     offStatus(function(d){if(d&&!(d.have>=d.total&&d.on)&&navigator.onLine&&!go.disabled)go.click()})}
-   else{ig.disabled=true;var h=$("#instHint",M.el);if(h)h.hidden=false}})};
- var lg=$("#lnkGo",M.el);if(lg)lg.onclick=dlLink;
- try{if(!isApp()&&!instEv&&navigator.getInstalledRelatedApps)navigator.getInstalledRelatedApps().then(function(l){if(l&&l.length){var t=$("#instSt",M.el);if(t)t.innerHTML='<b class="ok">'+ic("check")+tr("Bu kompyuterda ilova allaqachon o‘rnatilgan.")+'</b> '+tr("Ish stolida ikonka bo‘lmasa — quyidagi yo‘l bilan yorliq yarating.");var h=$("#instHint",M.el);if(h)h.hidden=false}})}catch(e){}
+   else paket()})};
  refresh()}
 
 /* =========================================================
