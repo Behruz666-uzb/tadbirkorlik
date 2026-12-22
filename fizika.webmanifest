@@ -27,5 +27,11 @@
       "purpose": "maskable"
     }
   ],
-  "id": "fizika.html"
+  "id": "fizika.html",
+  "related_applications": [
+    {
+      "platform": "webapp",
+      "url": "/fizika.webmanifest"
+    }
+  ]
 }

@@ -1,7 +1,7 @@
 {
   "name": "O‘zbekiston tarixi — interaktiv darslik",
   "short_name": "Tarix",
-  "description": "O‘zbekiston tarixi 6, 7, 8, 11-sinf: xronologiya, xaritalar, multfilmlar, o‘yinlar va testlar (internetsiz ham ishlaydi)",
+  "description": "O‘zbekiston tarixi 6, 7, 8, 10, 11-sinf: xronologiya, xaritalar, multfilmlar, o‘yinlar va testlar (internetsiz ham ishlaydi)",
   "id": "tarix.html",
   "start_url": "tarix.html",
   "scope": "tarix.html",
@@ -26,6 +26,12 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
+    }
+  ],
+  "related_applications": [
+    {
+      "platform": "webapp",
+      "url": "/tarix.webmanifest"
     }
   ]
 }

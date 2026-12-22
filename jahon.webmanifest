@@ -1,7 +1,7 @@
 {
   "name": "Jahon tarixi — interaktiv darslik",
   "short_name": "Jahon tarixi",
-  "description": "Jahon tarixi 8 va 11-sinf: xaritalar, multfilmlar, o‘yinlar va testlar (internetsiz ham ishlaydi)",
+  "description": "Jahon tarixi 8, 10 va 11-sinf: xaritalar, multfilmlar, o‘yinlar va testlar (internetsiz ham ishlaydi)",
   "id": "jahon.html",
   "start_url": "jahon.html",
   "scope": "jahon.html",
@@ -26,6 +26,12 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
+    }
+  ],
+  "related_applications": [
+    {
+      "platform": "webapp",
+      "url": "/jahon.webmanifest"
     }
   ]
 }

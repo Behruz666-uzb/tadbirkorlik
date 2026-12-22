@@ -437,11 +437,20 @@ function swAsk(msg,onMsg){msg.pack=SJ.id;if(!("serviceWorker" in navigator)||!na
   var ch=new MessageChannel();ch.port1.onmessage=function(e){onMsg(e.data||{})};w.postMessage(msg,[ch.port2])}).catch(function(){onMsg({type:"error",msg:"nosw"})})}
 function offStatus(cb){swAsk({cmd:"status"},function(d){cb(d.type==="status"?d:null)})}
 function offBtn(){return SJ.offline&&"serviceWorker" in navigator?'<button class="pbtn ghost offb" id="offBtn">'+ic("down")+'<span>'+tr("Internetsiz ishlash")+'</span><i class="offdot"></i></button>':""}
+/* Ish stoliga o‘rnatish tugmasi faol bo‘lmasa — brauzerga qarab aniq yo‘l-yo‘riq */
+function brw(){var u=navigator.userAgent||"";return /YaBrowser/.test(u)?"yandex":/OPR\//.test(u)?"opera":/Firefox\//.test(u)?"firefox":/Edg\//.test(u)?"edge":/Chrome\//.test(u)?"chrome":"other"}
+function instHelp(){var b=brw(),a=SJ.appName||"Fizika";
+ if(b==="chrome")return '<b>'+tr("Tugma faol bo‘lmasa")+':</b><ol><li>'+tr("Manzil qatorining o‘ng chetidagi «O‘rnatish» belgisini (⊕ yoki monitor belgisi) bosing.")+'</li><li>'+tr("Belgi bo‘lmasa — ilova bu kompyuterda allaqachon o‘rnatilgan (Google akkaunti orqali sinxronlangan bo‘lishi ham mumkin). Manzil qatoriga")+' <code>chrome://apps</code> '+tr("yozing → «")+esc(a)+tr("» ikonkasiga o‘ng tugma → «Создать ярлыки» → «Рабочий стол» belgisini qo‘ying.")+'</li><li>'+tr("Ilgari «Bekor qilish» bosilgan bo‘lsa, Chrome taklifni bir muddat ko‘rsatmaydi — ⋮ → «Saqlash va ulashish» → «Sahifani ilova sifatida o‘rnatish».")+'</li></ol>';
+ if(b==="edge")return '<b>'+tr("Tugma faol bo‘lmasa")+':</b><ol><li>'+tr("Manzil qatoridagi «Ilova mavjud — o‘rnatish» belgisini bosing yoki … → «Ilovalar» → «Bu saytni ilova sifatida o‘rnatish».")+'</li><li>'+tr("O‘rnatgandan keyin chiqadigan oynada «Ish stolida yorliq yaratish» belgisini qo‘ying.")+'</li><li>'+tr("Ilova allaqachon o‘rnatilgan bo‘lsa: manzil qatoriga")+' <code>edge://apps</code> '+tr("yozing → «")+esc(a)+tr("» → o‘ng tugma → «Ярлык на рабочем столе».")+'</li></ol>';
+ return '<b>'+tr("Bu brauzerda ish stoliga o‘rnatish ishlamaydi")+' ('+({yandex:"Yandex",opera:"Opera",firefox:"Firefox"}[b]||tr("noma’lum brauzer"))+').</b> '+tr("Saytni Google Chrome yoki Microsoft Edge’da oching (shu akkaunt bilan kiring), «Yuklab olish»ni bosing, so‘ng «Ish stoliga o‘rnatish»ni bosing. Yoki pastdagi yorliq faylidan foydalaning.")}
+function dlLink(){var url=location.origin+location.pathname,body="[InternetShortcut]\r\nURL="+url+"\r\n",a=document.createElement("a");
+ a.href=URL.createObjectURL(new Blob([body],{type:"application/octet-stream"}));a.download=(SJ.appName||"Darslik")+".url";document.body.appendChild(a);a.click();
+ setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1500);U.toast(tr("Yorliq yuklandi — «Yuklanmalar»dan ish stoliga sudrab qo‘ying"))}
 function offlineM(){var M=U.modal(tr("Internetsiz ishlash"),'<div class="offm"><p>'+(SJ.offText||tr("Darslikni kompyuterga bir marta yuklab oling — keyin 8, 9, 10-sinf fizika mavzulari, simulyatorlar, multfilmlar va testlar internetsiz ham ochiladi."))+'</p>'+
   '<div class="offbar"><i id="offFill"></i></div><p class="offst" id="offSt">'+tr("Tekshirilmoqda…")+'</p>'+
   '<button class="pbtn" id="offGo" disabled>'+ic("down")+'<span>'+tr("Yuklab olish")+'</span></button>'+
   '<div class="offinst"><b>'+tr("Ish stoliga o‘rnatish")+'</b><p id="instSt">'+(isApp()?tr("Darslik ilova sifatida ochilgan — ikonka ish stolida bor"):nm("Bitta tugma — ish stolida «Fizika» ikonkasi paydo bo‘ladi va darslik alohida oynada ochiladi."))+'</p>'+
-  (isApp()?'':'<button class="pbtn ghost" id="instGo"'+(instEv?'':' disabled')+'>'+ic("full")+'<span>'+tr("Ish stoliga o‘rnatish")+'</span></button><p class="offhint" id="instHint"'+(instEv?' hidden':'')+'>'+tr("Tugma faol bo‘lmasa: Chrome’da ⋮ → «Saqlash va ulashish» → «Sahifani ilova sifatida o‘rnatish»; Edge’da … → «Ilovalar» → «Bu saytni ilova sifatida o‘rnatish». Agar ikonka allaqachon bo‘lsa, qayta o‘rnatish shart emas.")+'</p>')+'</div>'+
+  (isApp()?'':'<button class="pbtn ghost" id="instGo"'+(instEv?'':' disabled')+'>'+ic("full")+'<span>'+tr("Ish stoliga o‘rnatish")+'</span></button><div class="offhint" id="instHint"'+(instEv?' hidden':'')+'>'+instHelp()+'</div><button class="pbtn ghost" id="lnkGo">'+ic("down")+'<span>'+tr("Yorliq faylini yuklab olish")+'</span></button><p class="offhint">'+tr("Zaxira yo‘l: yuklangan yorliqni ish stoliga sudrab qo‘ying — darslik shu brauzerda ochiladi va internetsiz ham ishlaydi.")+'</p>')+'</div>'+
   '<ul class="offnote"><li>'+tr("Videolar internetsiz ko‘rinmaydi (ular YouTube’da).")+'</li><li>'+tr("Brauzer tarixini tozalashda «Sayt ma’lumotlari»ni o‘chirmang.")+'</li><li>'+tr("Internet chiqqanda yangilanishlar o‘zi yuklanadi.")+'</li></ul></div>');
  var fill=$("#offFill",M.el),st=$("#offSt",M.el),go=$("#offGo",M.el);
  function show(have,total){var p=total?Math.round(have/total*100):0;fill.style.width=p+"%";return p}
@@ -460,6 +469,8 @@ function offlineM(){var M=U.modal(tr("Internetsiz ishlash"),'<div class="offm"><
     /* internetsiz ishlash hali yuklanmagan bo‘lsa — avtomatik boshlaymiz */
     offStatus(function(d){if(d&&!(d.have>=d.total&&d.on)&&navigator.onLine&&!go.disabled)go.click()})}
    else{ig.disabled=true;var h=$("#instHint",M.el);if(h)h.hidden=false}})};
+ var lg=$("#lnkGo",M.el);if(lg)lg.onclick=dlLink;
+ try{if(!isApp()&&!instEv&&navigator.getInstalledRelatedApps)navigator.getInstalledRelatedApps().then(function(l){if(l&&l.length){var t=$("#instSt",M.el);if(t)t.innerHTML='<b class="ok">'+ic("check")+tr("Bu kompyuterda ilova allaqachon o‘rnatilgan.")+'</b> '+tr("Ish stolida ikonka bo‘lmasa — quyidagi yo‘l bilan yorliq yarating.");var h=$("#instHint",M.el);if(h)h.hidden=false}})}catch(e){}
  refresh()}
 
 /* =========================================================
