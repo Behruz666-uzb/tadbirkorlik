@@ -57,7 +57,30 @@ S.geomap=function(host,cfg){
 /* =========================================================
    Kutubxona sahifasi uchun bezak (jahon.html): haqiqiy dunyo xaritasi
    ========================================================= */
+function heroJ8(){var G="#d9b25a",R="#c0483a",B="#3f6fb8",D="#2a1218",i,o="";
+ function rose(cx,cy,r){var p='<g class="j8-rose"><circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="#1b0c10" stroke="'+G+'" stroke-width="3"/>';
+  for(i=0;i<12;i++){var a=i*Math.PI/6,x=cx+Math.cos(a)*r*.62,y=cy+Math.sin(a)*r*.62;p+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+(r*.26).toFixed(1)+'" fill="'+(i%3===0?R:i%3===1?B:G)+'" fill-opacity=".85" stroke="'+G+'" stroke-width="1.2"/>'}
+  return p+'<circle cx="'+cx+'" cy="'+cy+'" r="'+(r*.3)+'" fill="'+G+'"/><circle cx="'+cx+'" cy="'+cy+'" r="'+(r*.14)+'" fill="'+R+'"/></g>'}
+ function lancet(x,y,w,h,c){return '<path d="M'+x+' '+(y+h)+'V'+(y+w*.7)+'Q'+x+' '+y+' '+(x+w/2)+' '+(y-w*.2)+'Q'+(x+w)+' '+y+' '+(x+w)+' '+(y+w*.7)+'V'+(y+h)+'z" fill="'+c+'" fill-opacity=".8" stroke="'+G+'" stroke-width="1.6"/>'}
+ function tower(x,w){var t='<rect x="'+x+'" y="110" width="'+w+'" height="160" fill="'+D+'" stroke="'+G+'" stroke-opacity=".6" stroke-width="2"/>'+
+  '<path d="M'+(x-4)+' 112L'+(x+w/2)+' 26L'+(x+w+4)+' 112z" fill="'+D+'" stroke="'+G+'" stroke-width="2"/>'+
+  '<path d="M'+(x+w/2)+' 26V8" stroke="'+G+'" stroke-width="2"/><path class="j8-flag" d="M'+(x+w/2)+' 8h22l-6 6 6 6h-22z" fill="'+R+'"/>';
+  t+=lancet(x+10,140,w-20,46,B)+lancet(x+10,200,(w-26)/2,40,R)+lancet(x+16+(w-26)/2,200,(w-26)/2,40,G);
+  for(var k=0;k<4;k++)t+='<path d="M'+(x+4+k*(w-8)/3)+' 112l-3-10 3 0z" fill="'+G+'"/>';return t}
+ for(i=0;i<40;i++){var sx=(i*137)%520,sy=(i*71)%120;o+='<circle cx="'+sx+'" cy="'+sy+'" r="'+(i%5?0.9:1.6)+'" fill="#f6ecdc" fill-opacity="'+(i%3?.35:.7)+'"/>'}
+ return '<svg class="hero-art" viewBox="0 0 520 300" aria-hidden="true"><defs><radialGradient id="j8g" cx=".5" cy=".55" r=".6"><stop offset="0" stop-color="'+R+'" stop-opacity=".35"/><stop offset="1" stop-color="'+R+'" stop-opacity="0"/></radialGradient></defs>'+o+
+  '<ellipse cx="260" cy="170" rx="240" ry="130" fill="url(#j8g)"/>'+
+  '<path d="M40 270V200l20-14 20 14v70M440 270V200l20-14 20 14v70" fill="'+D+'" stroke="'+G+'" stroke-opacity=".4" stroke-width="2"/>'+
+  '<path d="M90 190l-20 40M110 190l-26 52M410 190l20 40M430 190l26 52" stroke="'+G+'" stroke-opacity=".45" stroke-width="3"/>'+
+  tower(140,62)+tower(318,62)+
+  '<rect x="202" y="96" width="116" height="174" fill="'+D+'" stroke="'+G+'" stroke-opacity=".6" stroke-width="2"/>'+
+  '<path d="M196 98L260 46L324 98z" fill="'+D+'" stroke="'+G+'" stroke-width="2"/><path d="M260 46V30M254 36h12" stroke="'+G+'" stroke-width="2.4"/>'+
+  rose(260,134,30)+
+  '<path d="M228 270V222Q228 188 260 178Q292 188 292 222V270z" fill="#12070a" stroke="'+G+'" stroke-width="2.4"/><path d="M236 270V226Q236 198 260 190Q284 198 284 226V270" fill="none" stroke="'+R+'" stroke-width="1.6"/><path d="M260 190V270" stroke="'+G+'" stroke-opacity=".6"/>'+
+  '<path d="M20 270H500" stroke="'+G+'" stroke-width="2.5"/>'+
+  '<text x="260" y="292" text-anchor="middle" fill="'+G+'" style="font:700 13px var(--f-m);letter-spacing:.35em">XIII — XV ASRLAR</text></svg>'}
 if(window.PH_SUBJ&&PH_SUBJ.id==="jahon"&&G)PH_SUBJ.hero=function(){
+ if(document.documentElement.getAttribute("data-course")==="j8")return heroJ8();
  var s=520/G.W,land="";Object.keys(G.c).forEach(function(n){land+=G.c[n]});
  var T=G.p(69.24,41.3),grid="";for(var lo=-180;lo<=180;lo+=30){var d="";for(var la=-80;la<=85;la+=5){var p=G.p(lo,la);d+=(la===-80?"M":"L")+p[0]+" "+p[1]}grid+='<path d="'+d+'"/>'}
  for(var la2=-60;la2<=80;la2+=20){var d2="";for(var lo2=-180;lo2<=180;lo2+=6){var p2=G.p(lo2,la2);d2+=(lo2===-180?"M":"L")+p2[0]+" "+p2[1]}grid+='<path d="'+d2+'"/>'}

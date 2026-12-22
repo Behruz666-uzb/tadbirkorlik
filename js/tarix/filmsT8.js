@@ -237,4 +237,5 @@ F.navoiy8=function(host,fd){
    lbl("Navoiyga haykallar",[30,20],k,44,"#ffe6b0",1.8)},"Jahon e’tirofi")}
  ];
  return F._player(host,S,fd,"navoiy8")};
+F._m8={A:A,SK:SK,T:T,d:d,ground:ground,stars:stars,moon:moon,sun:sun,wall:wall,tower:tower,fire:fire,smoke:smoke,warrior:warrior,horseman:horseman,tent:tent,elephant:elephant,portal:portal,dome:dome,minaret:minaret,rainL:rainL,scroll:scroll,tree:tree,boat:boat,arrowsRain:arrowsRain};
 })();
