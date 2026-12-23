@@ -219,8 +219,24 @@ S.bars=function(host,cfg){
    Kutubxona sahifasi uchun bezak (tarix.html)
    ========================================================= */
 if(window.PH_SUBJ&&PH_SUBJ.id==="tarix")PH_SUBJ.hero=function(){
- var dc=document.documentElement.getAttribute("data-course");return dc==="t10"?heroT10():dc==="t8"?heroT8():dc==="t7"?heroT7():dc==="t6"?heroT6():heroT11()};
+ var dc=document.documentElement.getAttribute("data-course");return dc==="t5r"?heroT5r():dc==="t10"?heroT10():dc==="t8"?heroT8():dc==="t7"?heroT7():dc==="t6"?heroT6():heroT11()};
 /* 6-sinf: piramidalar va Sfinks, yunon ibodatxonasi, Quyosh diski — «Qadimgi dunyo» */
+/* 5-sinf (rus): ochiq kitob — undan tarix sahifalari: qoyatosh rasmi, minora, kema, globus */
+function heroT5r(){var G="#f0a848",T="#2a9d8f",R="#d1495b",i;
+ var stars="";for(i=0;i<26;i++){stars+='<circle cx="'+((i*163)%500+10)+'" cy="'+((i*47)%100+8)+'" r="'+(i%4?1:1.6)+'" fill="#fdf3dc" opacity="'+(i%3?.35:.8)+'"/>'}
+ var sparks="";for(i=0;i<12;i++){var a=-Math.PI*(0.12+0.76*i/11),r=118+(i%3)*14;sparks+='<circle class="h5-sp" style="animation-delay:'+(i*.25)+'s" cx="'+(260+Math.cos(a)*r).toFixed(1)+'" cy="'+(214+Math.sin(a)*r*.82).toFixed(1)+'" r="'+(i%2?2:3)+'" fill="'+(i%3?G:"#fff3c4")+'"/>'}
+ return '<svg class="hero-art" viewBox="0 0 520 300" aria-hidden="true"><defs><linearGradient id="h5s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#071a1d"/><stop offset=".7" stop-color="#123a3c"/><stop offset="1" stop-color="#2a5b55"/></linearGradient><radialGradient id="h5g"><stop offset="0" stop-color="#ffe2a0" stop-opacity=".85"/><stop offset="1" stop-color="#ffe2a0" stop-opacity="0"/></radialGradient><clipPath id="h5c"><rect x="8" y="4" width="504" height="292" rx="26"/></clipPath></defs>'+
+ '<style>.h5-sp{animation:h5tw 3s ease-in-out infinite}@keyframes h5tw{0%,100%{opacity:.2}50%{opacity:1}}@media (prefers-reduced-motion:reduce){.h5-sp{animation:none}}</style>'+
+ '<g clip-path="url(#h5c)"><rect width="520" height="300" fill="url(#h5s)"/>'+stars+'<ellipse cx="260" cy="200" rx="200" ry="120" fill="url(#h5g)"/>'+
+ /* qoyatosh: ovchi va kiyik */'<g transform="translate(70 120)"><rect x="-8" y="-6" width="96" height="70" rx="10" fill="#8a5a3a"/><path d="M10 44l10-18 10 18M20 26v-12m0 4l-8 6m8-6l10-4" stroke="#f3d1a0" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M48 40q8-12 22-8l6-8 2 8q4 6-2 10l2 10M56 40l-2 12M66 42l2 10" stroke="#f3d1a0" stroke-width="3" fill="none" stroke-linecap="round"/></g>'+
+ /* minora (Kalon) */'<g transform="translate(212 64)"><path d="M14 0h20l6 124H8z" fill="#d9a35a"/><path d="M10 30h28M9 60h30M8 90h32" stroke="#a8713a" stroke-width="3"/><rect x="10" y="-8" width="28" height="10" rx="3" fill="#e9c07a"/><path d="M14 -8l10-14 10 14" fill="'+T+'"/></g>'+
+ /* globus */'<g transform="translate(318 74)"><circle cx="40" cy="40" r="38" fill="'+T+'"/><path d="M18 22q14 6 10 18t8 22M52 10q-8 14 6 22t14 18" stroke="#9ad8c8" stroke-width="5" fill="none" stroke-linecap="round"/><ellipse cx="40" cy="40" rx="38" ry="14" fill="none" stroke="#fdf3dc" stroke-opacity=".4"/><path d="M40 78v14M24 94h32" stroke="'+G+'" stroke-width="5" stroke-linecap="round"/></g>'+
+ /* kema */'<g transform="translate(392 150)"><path d="M0 30h76l-12 18H12z" fill="#7a4a2a"/><path d="M36 30V-6" stroke="#5a3a20" stroke-width="3"/><path d="M38 -4q26 14 0 30z" fill="#fdf3dc"/><path d="M34 0q-22 12 0 26z" fill="#efe0c0"/><path d="M38 -6l12 -4-12-4z" fill="'+R+'"/></g>'+
+ sparks+
+ /* ochiq kitob */'<g transform="translate(260 222)"><path d="M0 0q-70-26-170-10v58q100-14 170 10z" fill="#fdf3dc"/><path d="M0 0q70-26 170-10v58q-100-14-170 10z" fill="#f4e6c6"/><path d="M0 0v58" stroke="#c9a46a" stroke-width="2"/><path d="M-150 8q70-10 140 6M-150 22q70-10 140 6M-150 36q70-10 140 6M10 14q70-16 140-6M10 28q70-16 140-6M10 42q70-16 140-6" stroke="#c9b48a" stroke-width="1.6" fill="none"/><path d="M-174 52q90-12 174 12 84-24 174-12v8q-90-10-174 12-84-22-174-12z" fill="'+R+'"/></g>'+
+ '<text x="260" y="38" text-anchor="middle" fill="'+G+'" style="font:900 24px var(--f-h);letter-spacing:.1em">РАССКАЗЫ ПО ИСТОРИИ</text>'+
+ '<text x="260" y="292" text-anchor="middle" fill="#fdf3dc" opacity=".85" style="font:700 10px var(--f-m);letter-spacing:.28em">5 КЛАСС · ОТ ДРЕВНОСТИ ДО XXI ВЕКА</text></g>'+
+ '<rect x="8" y="4" width="504" height="292" rx="26" fill="none" stroke="'+G+'" stroke-width="3" opacity=".75"/><rect x="16" y="12" width="488" height="276" rx="20" fill="none" stroke="'+T+'" stroke-width="1.5" opacity=".6"/></svg>'}
 function heroT6(){var G="#e8b54a",L="#3b6fd6",i;
  var stars="";for(i=0;i<30;i++){stars+='<circle cx="'+((i*149)%500+10)+'" cy="'+((i*53)%110+8)+'" r="'+(i%4?1:1.7)+'" fill="#f4ead2" opacity="'+(i%3?.35:.75)+'"/>'}
  var cols="";for(i=0;i<6;i++){var x=330+i*28;cols+='<rect x="'+x+'" y="150" width="14" height="86" fill="#e9dcc0"/><path d="M'+(x+3)+' 152v82M'+(x+7)+' 152v82M'+(x+11)+' 152v82" stroke="#b8a77f" stroke-width="1"/>'}

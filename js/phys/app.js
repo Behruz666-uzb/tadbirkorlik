@@ -67,7 +67,7 @@ function heroF10(){return '<svg class="hero-art" viewBox="0 0 520 300" aria-hidd
  /* mayatnik */'<g transform="translate(400 40)"><path d="M-40 0H40" stroke="currentColor" stroke-width="4" opacity=".5"/><g class="h-pend"><path d="M0 0V150" stroke="currentColor" stroke-width="2.5" opacity=".7"/><circle cy="160" r="16" fill="#22d3ee"/></g></g>'+
  /* to‘lqin */'<path class="h-wave" d="M250 260q20-30 40 0t40 0 40 0 40 0 40 0 40 0" fill="none" stroke="#a78bfa" stroke-width="3.5" stroke-linecap="round"/>'+
  /* formula */'<text x="300" y="70" class="h-f" fill="currentColor" opacity=".55">F = ma</text><text x="270" y="215" class="h-f" fill="currentColor" opacity=".4">T = 2π√(l/g)</text></svg>'}
-function courseSw(){var m=myCourses();if(m.length<2)return "";return '<div class="csw" role="tablist">'+m.map(function(id){var c=PH_COURSES[id];return '<button class="csw-b'+(id===COURSE.id?" on":"")+'" data-course="'+id+'">'+ic(SJ.ic||"atom")+esc(L(c.label))+'</button>'}).join("")+'</div>'}
+function courseSw(){var m=langCourses();if(m.length<2)return "";return '<div class="csw" role="tablist">'+m.map(function(id){var c=PH_COURSES[id];return '<button class="csw-b'+(id===COURSE.id?" on":"")+'" data-course="'+id+'">'+ic(SJ.ic||"atom")+esc(L(c.label))+'</button>'}).join("")+'</div>'}
 function subjectBtn(){var s=subjects();return s.length>1?'<button class="pbtn ghost" id="subjBtn">'+ic("grid")+'<span>'+tr("Fanlar")+'</span></button>':""}
 function renderLib(){var m=$("#pmain"),c=COURSE,seen=seenList();
  var h='<section class="lib"><div class="lhero"><div class="lh-t"><div class="eyebrow">'+esc(L(c.label))+' · '+esc(L(c.authors))+'</div><h1>'+esc(L(c.book))+'<em>'+esc(L(c.label))+'</em></h1>'+
@@ -342,13 +342,13 @@ window.addEventListener("hashchange",route);
    ========================================================= */
 var TM={left:180,total:180,run:false,iv:null};
 function tools(){var el=$("#ptools");el.hidden=false;el.className="ptools pfab";
- var T=[["lib","lib","Kutubxona"],["pen","pen","Chizish"],["timer","timer","Taymer"],["dice","dice","Kim javob beradi?"],["teams","teams","Jamoalar"],["sound",U.muted()?"mute":"sound","Ovoz"],["full","full","To‘liq ekran"],["lang",null,"Til"],["theme","theme","Rang"]].filter(function(x){return x[0]!=="lang"||SJ.langs.length>1});
+ var T=[["lib","lib","Kutubxona"],["pen","pen","Chizish"],["timer","timer","Taymer"],["dice","dice","Kim javob beradi?"],["teams","teams","Jamoalar"],["sound",U.muted()?"mute":"sound","Ovoz"],["full","full","To‘liq ekran"],["lang",null,"Til"],["theme","theme","Rang"]].filter(function(x){return x[0]!=="lang"||(langMode()?!!otherLangCourse():SJ.langs.length>1)});
  if(!PH.user.demo)T.push(["out","out","Chiqish"]);
  el.innerHTML='<div class="fab-ring" aria-hidden="true"></div>'+T.map(function(x,k){return '<button class="fab-it" data-tl="'+x[0]+'" style="--i:'+k+'" aria-label="'+tr(x[2])+'">'+(x[1]?ic(x[1]):'<span class="tl-lang">'+(RU?"UZ":"RU")+'</span>')+'<span class="fab-l">'+tr(x[2])+'</span></button>'}).join("")+
   '<button class="fab-ball" id="fabBall" aria-label="'+tr("Asboblar")+'">'+ic("plus")+'<span class="tl-timer" id="miniT" hidden></span></button>';
  $$("[data-tl]",el).forEach(function(b){b.onclick=function(){({lib:function(){nav("")},pen:penToggle,timer:timer,dice:dice,teams:teamsM,sound:function(){U.muted(!U.muted());b.innerHTML=ic(U.muted()?"mute":"sound")+'<span class="fab-l">'+tr("Ovoz")+'</span>'},
   full:function(){try{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen()}catch(e){}},
-  lang:function(){PL.setLang(RU?"uz":"ru")},theme:function(){var c=document.documentElement.getAttribute("data-theme")==="light"?"dark":"light";document.documentElement.setAttribute("data-theme",c);U.store("ph-theme",c)},
+  lang:function(){var o=otherLangCourse();if(o){switchCourse(o);return}PL.setLang(RU?"uz":"ru")},theme:function(){var c=document.documentElement.getAttribute("data-theme")==="light"?"dark":"light";document.documentElement.setAttribute("data-theme",c);U.store("ph-theme",c)},
   out:function(){U.store("tb-token",null);U.store("ph-user",null);location.href="index.html"}})[b.dataset.tl]();setTimeout(function(){fabOpen(false)},120)}});
  setupFab()}
 var fabOpen=function(){};
@@ -480,6 +480,11 @@ function offlineM(){var M=U.modal(tr("Internetsiz ishlash"),'<div class="offm"><
 function api(path){var h={},tok=U.store("tb-token");if(tok)h.authorization="Bearer "+tok;
  return fetch(API+path,{headers:h,cache:"no-store"}).then(function(r){return r.json().catch(function(){return {}}).then(function(d){if(!r.ok){var e=new Error(d.message||r.status);e.status=r.status;throw e}return d})})}
 function myCourses(){var g=(PH.user&&PH.user.grades)||[];return PH_ORDER.filter(function(id){return g.indexOf(id)>=0})}
+/* ruscha va o‘zbekcha darsliklar alohida kurs: til tugmasi faqat ikkala tilga ruxsat bo‘lsa ko‘rinadi */
+function cLang(c){return (c&&c.lang)||"uz"}
+function langMode(){return PH_ORDER.some(function(id){return PH_COURSES[id]&&PH_COURSES[id].lang})}
+function langCourses(){if(!langMode()||!COURSE)return myCourses();var L=cLang(COURSE);return myCourses().filter(function(id){return cLang(PH_COURSES[id])===L})}
+function otherLangCourse(){if(!langMode()||!COURSE)return null;var L=cLang(COURSE),m=myCourses().filter(function(id){return cLang(PH_COURSES[id])!==L});if(!m.length)return null;var s=m.filter(function(id){return PH_COURSES[id].grade===COURSE.grade});return s[0]||m[0]}
 function pickCourse(){var mine=myCourses(),st=U.store(CKEY);if(st&&mine.indexOf(st)>=0)return PH_COURSES[st];
  return PH_COURSES[mine.indexOf("f10")>=0?"f10":(mine[0]||PH_ORDER[0])]}
 function switchCourse(id){if(COURSE&&COURSE.id===id)return;U.store(CKEY,id);location.hash="";location.reload()}
