@@ -539,3 +539,5 @@ input[type=range]::-moz-range-thumb{width:1.4rem;height:1.4rem;border-radius:50%
 .pen-on .ptools .fab-it[data-tl=pen]{color:var(--amber)}
 .offhint ol{margin:.35rem 0 0;padding-left:1.2rem;display:grid;gap:.3rem}.offhint code{background:var(--panel2);border:1px solid var(--line2);border-radius:6px;padding:0 .35em;font-size:.92em;user-select:all}
 .offhint summary{cursor:pointer;font-weight:600;color:var(--text)}.pakhelp{background:var(--panel2);border:1px solid var(--line2);border-radius:12px;padding:.7rem .9rem}.pakhelp a{color:var(--cyan);font-size:.92em}
+
+.csw-l{font:900 .62rem/1 var(--f-m,inherit);letter-spacing:.06em;padding:.18rem .32rem;border-radius:.35rem;background:var(--line,rgba(255,255,255,.15));color:inherit;margin-left:.1rem}

@@ -67,7 +67,8 @@ function heroF10(){return '<svg class="hero-art" viewBox="0 0 520 300" aria-hidd
  /* mayatnik */'<g transform="translate(400 40)"><path d="M-40 0H40" stroke="currentColor" stroke-width="4" opacity=".5"/><g class="h-pend"><path d="M0 0V150" stroke="currentColor" stroke-width="2.5" opacity=".7"/><circle cy="160" r="16" fill="#22d3ee"/></g></g>'+
  /* to‘lqin */'<path class="h-wave" d="M250 260q20-30 40 0t40 0 40 0 40 0 40 0 40 0" fill="none" stroke="#a78bfa" stroke-width="3.5" stroke-linecap="round"/>'+
  /* formula */'<text x="300" y="70" class="h-f" fill="currentColor" opacity=".55">F = ma</text><text x="270" y="215" class="h-f" fill="currentColor" opacity=".4">T = 2π√(l/g)</text></svg>'}
-function courseSw(){var m=langCourses();if(m.length<2)return "";return '<div class="csw" role="tablist">'+m.map(function(id){var c=PH_COURSES[id];return '<button class="csw-b'+(id===COURSE.id?" on":"")+'" data-course="'+id+'">'+ic(SJ.ic||"atom")+esc(L(c.label))+'</button>'}).join("")+'</div>'}
+/* barcha ochilgan kurslar ko‘rinadi; boshqa tildagi kursda til belgisi (RU/UZ) bor */
+function courseSw(){var m=myCourses(),lm=langMode();if(m.length<2)return "";return '<div class="csw" role="tablist">'+m.map(function(id){var c=PH_COURSES[id],ol=lm&&cLang(c)!==cLang(COURSE);return '<button class="csw-b'+(id===COURSE.id?" on":"")+'" data-course="'+id+'">'+ic(SJ.ic||"atom")+esc(L(c.label))+(ol?'<small class="csw-l">'+cLang(c).toUpperCase()+'</small>':"")+'</button>'}).join("")+'</div>'}
 function subjectBtn(){var s=subjects();return s.length>1?'<button class="pbtn ghost" id="subjBtn">'+ic("grid")+'<span>'+tr("Fanlar")+'</span></button>':""}
 function renderLib(){var m=$("#pmain"),c=COURSE,seen=seenList();
  var h='<section class="lib"><div class="lhero"><div class="lh-t"><div class="eyebrow">'+esc(L(c.label))+' · '+esc(L(c.authors))+'</div><h1>'+esc(L(c.book))+'<em>'+esc(L(c.label))+'</em></h1>'+
@@ -501,7 +502,9 @@ function start(user){PH.user=user;COURSE=pickCourse();
  if(!user.demo)api("/videos").then(function(v){PH.videos=v||{};if(/-video$/.test(location.hash))route()}).catch(function(){});
  if("serviceWorker" in navigator&&(location.protocol==="https:"||LOCAL)){var had=!!navigator.serviceWorker.controller;
   navigator.serviceWorker.register("sw.js").catch(function(){});
-  navigator.serviceWorker.addEventListener("controllerchange",function(){if(had)U.toast(tr("Yangilanish o‘rnatildi"));had=true})}}
+  navigator.serviceWorker.addEventListener("controllerchange",function(){if(had){var rl=0;try{rl=+sessionStorage.getItem("ph-swrl")||0}catch(e){}
+   /* yangi versiya: kutubxonada bo‘lsa bir marta avtomatik yangilanadi (yangi sinflar darhol ko‘rinadi) */
+   if(!location.hash&&!rl){try{sessionStorage.setItem("ph-swrl","1")}catch(e){}location.reload();return}U.toast(tr("Yangilanish o‘rnatildi"))}had=true})}}
 function demo(){start({email:"demo@local",demo:true,grades:PH_ORDER.slice()})}
 var ss=function(k){try{return sessionStorage.getItem(k)}catch(e){return null}};
 if(location.protocol==="file:"||ss("tb-demo")==="1"){demo();return}

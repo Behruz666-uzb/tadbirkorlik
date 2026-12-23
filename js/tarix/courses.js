@@ -5,7 +5,7 @@
 window.PH=window.PH||{topics:{uz:{},ru:{}},videos:{},user:null,SIMS:{},GAMES:{},FILMS:{}};
 window.PH_COURSES={
  "t5r":{id:"t5r",grade:5,dir:"js/t5r",lang:"ru",
-  label:{uz:"5-sinf (rus)",ru:"5 класс"},
+  label:{uz:"5-sinf",ru:"5 класс"},
   book:{uz:"Tarixdan hikoyalar (rus tilida)",ru:"Рассказы по истории"},
   sub:{uz:"Tarixdan hikoyalar",ru:"Рассказы по истории"},
   authors:{uz:"U. Jo‘rayev, K. Usmonov, A. Nurqulov, G. Jo‘rayeva",ru:"У. Джураев, К. Усманов, А. Нуркулов, Г. Джураева"},

@@ -5,7 +5,7 @@
 window.PH=window.PH||{topics:{uz:{},ru:{}},videos:{},user:null,SIMS:{},GAMES:{},FILMS:{}};
 window.PH_COURSES={
  "j7":{id:"j7",grade:7,dir:"js/j7",lang:"ru",
-  label:{uz:"7-sinf (rus)",ru:"7 класс"},
+  label:{uz:"7-sinf",ru:"7 класс"},
   book:{uz:"Jahon tarixi (rus tilida)",ru:"Всемирная история"},
   sub:{uz:"V–XIII asrlar",ru:"V–XIII века"},
   authors:{uz:"T. Salimov, L. Nasrullayev va boshqalar",ru:"Т. Салимов, Л. Насруллаев и др."},
