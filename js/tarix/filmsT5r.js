@@ -28,6 +28,7 @@ function reuse(art,src,dict){F[art]=function(host,fd){var cache={},S=[];
  src.forEach(function(p){var all=cache[p[0]]||(cache[p[0]]=grab(p[0])),s=all[p[1]];if(s)S.push({svg:tx(s.svg,dict),sfx:s.sfx})});
  return F._player(host,S,fd,art)}}
 var CITY={"Samarqand":"Самарканд","Buxoro":"Бухара","Toshkent":"Ташкент","Marv":"Мерв","Shosh":"Шаш","Axsikent":"Ахсикет","Rim":"Рим","Antioxiya":"Антиохия","Qoshg‘ar":"Кашгар","Balx":"Балх","G‘azna":"Газна","Istanbul":"Стамбул","Oksford":"Оксфорд","Hirot":"Герат","Moskva":"Москва","Boku":"Баку","Shanxay":"Шанхай","Tokio":"Токио","Vashington":"Вашингтон","Qo‘qon":"Коканд","Turkiston":"Туркестан","Oqmachit":"Ак-Мечеть","Anqara":"Анкара","Terek":"Терек","Azoq":"Азов","Saroy Berka":"Сарай-Берке"};
+F._reuse=reuse;F._ruCity=CITY;
 function D(o){var r={},k;for(k in CITY)r[k]=CITY[k];for(k in o)r[k]=o[k];return r}
 
 reuse("t5kamen",[["ibtidoiy",0],["ibtidoiy",1],["ibtidoiy",2],["ibtidoiy",3],["ibtidoiy",4]],D({

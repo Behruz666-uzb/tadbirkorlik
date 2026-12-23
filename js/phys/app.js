@@ -190,9 +190,11 @@ function confirmStop(){var b=$("#lsnTimer");if(!b)return;if(b.dataset.ask){timer
  b.dataset.ask=1;b.classList.add("ask");var sm=b.querySelector("small");if(sm)sm.textContent=tr("To‘xtatish uchun yana bosing");setTimeout(function(){if(b){delete b.dataset.ask;b.classList.remove("ask")}},2500)}
 function timerStart(t,rows,part){part=part||1;var off=(part-1)*LESSON;timerSet({n:t.n,dn:dn(t.n),les:t.lessons||1,part:part,start:Date.now(),rows:rows.filter(function(r){return r.les===part}).map(function(r){return {id:r.id,t:r.t,from:r.from-off,to:r.to-off}})});timerTick();if(!timerIv)timerIv=setInterval(timerTick,1000)}
 if(timerGet()){setTimeout(function(){timerTick();if(!timerIv)timerIv=setInterval(timerTick,1000)},300)}
-function plBtnTxt(x){var many=$$(".pl-start").length>1;return ic("clock")+(many?x.dataset.part+'-'+tr("darsni boshlash"):tr("Darsni boshlash (45 daqiqa)"))}
+/* «1-darsni boshlash» / «Начать урок 1» */
+function nthLesson(p){return PL.ru?"Начать урок "+p:p+"-"+tr("darsni boshlash")}
+function plBtnTxt(x){var many=$$(".pl-start").length>1;return ic("clock")+(many?nthLesson(x.dataset.part):tr("Darsni boshlash (45 daqiqa)"))}
 function planHTML(t){var rows=lessonPlan(t),NL=t.lessons||1,tk="t"+U.pad(t.n)+"-",v=timerGet(),on=v&&v.n===t.n;
- function btn(p){var act=on&&(v.part||1)===p;return '<button class="pbtn '+(act?"":"gold")+' pl-start'+(act?" on":"")+'" data-part="'+p+'">'+ic("clock")+(act?tr("Taymer ishlamoqda"):(NL>1?p+'-'+tr("darsni boshlash"):tr("Darsni boshlash (45 daqiqa)")))+'</button>'}
+ function btn(p){var act=on&&(v.part||1)===p;return '<button class="pbtn '+(act?"":"gold")+' pl-start'+(act?" on":"")+'" data-part="'+p+'">'+ic("clock")+(act?tr("Taymer ishlamoqda"):(NL>1?nthLesson(p):tr("Darsni boshlash (45 daqiqa)")))+'</button>'}
  var btns='';for(var p=1;p<=NL;p++)btns+=btn(p);
  var KIND={intro:"k-st",end:"k-st",end1:"k-st",theory:"k-learn",sim:"k-learn",film:"k-learn",video:"k-learn",problems:"k-prac",games:"k-prac",test:"k-test"};
  function list(rs){return '<ol class="pl-list" style="--n:'+rs.length+'">'+rs.map(function(r){var i=rows.indexOf(r),go=(r.id==="intro"||/^end/.test(r.id))?"":' data-go="'+tk+r.id+'"',off=(r.les-1)*LESSON;
@@ -425,7 +427,7 @@ function teamsM(){var M=U.modal(tr("Jamoalar"),'<div class="tmm"><label class="t
  $("#tmOn").onchange=function(){U.teams.toggle(this.checked)};$("#tnA").oninput=function(){U.teams.rename(0,this.value)};$("#tnB").oninput=function(){U.teams.rename(1,this.value)};$("#tmZ").onclick=function(){U.teams.reset()}}
 
 /* ---------- fan tanlash ---------- */
-var SUBJ=[{id:"iqtisod",t:"Iqtisodiyot",grades:["8","9","11"],href:"index.html",ic:"lib",c:"#f4b73f"},{id:"fizika",t:"Fizika",grades:["f8","f9","f10"],href:"fizika.html",ic:"atom",c:"#22d3ee"},{id:"tarix",t:"O‘zbekiston tarixi",grades:["t5r","t6","t7","t8","t10","t11"],href:"tarix.html",ic:"scroll",c:"#e8794a"},{id:"jahon",t:"Jahon tarixi",grades:["j7","j8","j10","j11"],href:"jahon.html",ic:"globe",c:"#38c3d3"}];
+var SUBJ=[{id:"iqtisod",t:"Iqtisodiyot",grades:["8","9","11"],href:"index.html",ic:"lib",c:"#f4b73f"},{id:"fizika",t:"Fizika",grades:["f8","f9","f10"],href:"fizika.html",ic:"atom",c:"#22d3ee"},{id:"tarix",t:"O‘zbekiston tarixi",grades:["t5r","t6","t7","t7r","t8","t10","t11"],href:"tarix.html",ic:"scroll",c:"#e8794a"},{id:"jahon",t:"Jahon tarixi",grades:["j7","j8","j10","j11"],href:"jahon.html",ic:"globe",c:"#38c3d3"}];
 function subjects(){var u=PH.user||{},g=u.grades||[];if(window.PH_PAKET)return [];return SUBJ.filter(function(s){return u.demo||u.admin||s.grades.some(function(x){return g.indexOf(x)>=0})})}
 function pickSubject(){var M=U.modal(tr("Fan tanlang"),'<div class="subj">'+subjects().map(function(s){return '<a class="subj-c" href="'+s.href+'" style="--c:'+s.c+'">'+ic(s.ic,"big")+'<b>'+tr(s.t)+'</b></a>'}).join("")+'</div>');
  $$(".subj-c",M.el).forEach(function(a){a.addEventListener("click",function(){try{sessionStorage.setItem("tb-subj",{"fizika.html":"fizika","tarix.html":"tarix","jahon.html":"jahon"}[a.getAttribute("href")]||"iqtisod")}catch(e){}})})}

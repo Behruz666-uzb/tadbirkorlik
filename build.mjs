@@ -54,7 +54,7 @@ function writeOfflineList() {
   const packs = {
     fizika: ["fizika.html", "fizika.webmanifest"].concat(common, walk("img").filter((f) => /phys-/.test(f)), walk("js/f8"), walk("js/f9"), walk("js/f10")),
     tarix: ["tarix.html", "tarix.webmanifest"].concat(common, tarixCss, walk("img").filter((f) => /tarix-/.test(f)), walk("js/tarix"), ["js/jahon/geo.js", "js/jahon/widgets.js"],
-      ...["t5r", "t6", "t7", "t8", "t10", "t11"].map((d) => walk("js/" + d))),
+      ...["t5r", "t6", "t7", "t7r", "t8", "t10", "t11"].map((d) => walk("js/" + d))),
     jahon: ["jahon.html", "jahon.webmanifest", "css/jahon.css"].concat(common, tarixCss, walk("img").filter((f) => /jahon-/.test(f)), walk("js/jahon"),
       ["js/tarix/widgets.js", "js/tarix/films.js", "js/tarix/films7.js", "js/tarix/filmsT8.js", "js/tarix/filmsT10.js"], walk("js/j7"), walk("js/j8"), walk("js/j10"), walk("js/j11")),
   };

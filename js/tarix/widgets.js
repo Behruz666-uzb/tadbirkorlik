@@ -219,7 +219,7 @@ S.bars=function(host,cfg){
    Kutubxona sahifasi uchun bezak (tarix.html)
    ========================================================= */
 if(window.PH_SUBJ&&PH_SUBJ.id==="tarix")PH_SUBJ.hero=function(){
- var dc=document.documentElement.getAttribute("data-course");return dc==="t5r"?heroT5r():dc==="t10"?heroT10():dc==="t8"?heroT8():dc==="t7"?heroT7():dc==="t6"?heroT6():heroT11()};
+ var dc=document.documentElement.getAttribute("data-course");return dc==="t5r"?heroT5r():dc==="t10"?heroT10():dc==="t8"?heroT8():dc==="t7r"?heroT7().replace(">ASRLAR<",">ВЕКА<").replace("BUYUK IPAK YO‘LI","ШЁЛКОВЫЙ ПУТЬ"):dc==="t7"?heroT7():dc==="t6"?heroT6():heroT11()};
 /* 6-sinf: piramidalar va Sfinks, yunon ibodatxonasi, Quyosh diski — «Qadimgi dunyo» */
 /* 5-sinf (rus): ochiq kitob — undan tarix sahifalari: qoyatosh rasmi, minora, kema, globus */
 function heroT5r(){var G="#f0a848",T="#2a9d8f",R="#d1495b",i;
