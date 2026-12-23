@@ -22,6 +22,15 @@ let [s,r]=await call("POST","/admin/login",{email:"dilfuzamavlanova446@gmail.com
 [s,r]=await call("POST","/admin/users/reset",{email:"teacher@gmail.com"},at); ok(s===200&&r.code!==code,"reset code");
 [s,r]=await call("GET","/me",null,ut); ok(s===401,"old token revoked after reset");
 [s,r]=await call("POST","/login",{email:"dilfuzamavlanova446@gmail.com",code:PW}); ok(s===200&&r.role==="admin","admin can enter site");
+{const {readFileSync}=await import("node:fs");const {GRADES}=await import("../netlify/core.mjs");
+ /* har bir sinf: admin panelda, kirish sahifasida va «Fanlar» oynasida bo‘lishi shart */
+ for(const [f,re] of [["admin/index.html",/ADM_GRADES=\[.*?\];/s],["js/auth.js",/var ECON=.*?SUBJ_PAGES=.*?\}\};/s],["js/phys/app.js",/var SUBJ=\[.*?\}\];/s]]){
+  const src=readFileSync(new URL("../"+f,import.meta.url),"utf8").match(re)[0];const miss=GRADES.filter(g=>!src.includes('"'+g+'"'));ok(!miss.length,"all grades wired in "+f+" "+miss)}}
+{const [q,u]=await call("POST","/admin/users",{email:"paste@gmail.com",grades:["11"]},at);
+ [s,r]=await call("POST","/login",{email:"paste@gmail.com",code:"paste@gmail.com — "+u.code});ok(s===200,"pasted «email — code» works");
+ const cyr=u.code.replace(/[ABCEHKMPTXY]/g,x=>({A:"А",B:"В",C:"С",E:"Е",H:"Н",K:"К",M:"М",P:"Р",T:"Т",X:"Х",Y:"У"})[x]);
+ [s,r]=await call("POST","/login",{email:" Paste@gmail.com ",code:cyr});ok(s===200,"cyrillic lookalike code works");
+ await call("DELETE","/admin/users?email=paste@gmail.com",null,at)}
 /* ---- sinflar ---- */
 [s,r]=await call("POST","/admin/users",{email:"t9@gmail.com",note:"9-B",grades:["9"]},at); ok(s===201&&r.grades.join()==="9","add user with grade 9"); const c9=r.code;
 [s,r]=await call("POST","/admin/users",{email:"none@gmail.com",grades:[]},at); ok(s===400&&r.error==="no_grades","empty grades rejected");

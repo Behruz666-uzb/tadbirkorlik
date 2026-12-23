@@ -37,6 +37,9 @@ const unb64u = (s) => Buffer.from(s.replace(/-/g, "+").replace(/_/g, "/"), "base
 const normEmail = (e) => String(e || "").trim().toLowerCase();
 const okEmail = (e) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e) && e.length <= 120;
 const normCode = (c) => String(c || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+/* kirishda kod: «email — XXXX-XXXX» butunicha qo‘yilsa ham, ruscha klaviaturadagi o‘xshash harflar bo‘lsa ham tushuniladi */
+const CYR = { А: "A", В: "B", С: "C", Е: "E", Н: "H", К: "K", М: "M", Р: "P", Т: "T", Х: "X", У: "Y" };
+function loginCode(c) { return normCode(String(c || "").toUpperCase().replace(/[АВСЕНКМРТХУ]/g, (x) => CYR[x])).slice(-8); }
 
 export function scrypt(pw, salt) { return crypto.scryptSync(String(pw), salt, 32, { N: 16384, r: 8, p: 1 }).toString("hex"); }
 function check(pw, rec) { if (!rec || !rec.salt || !rec.hash) return false; const a = Buffer.from(scrypt(pw, rec.salt), "hex"), b = Buffer.from(rec.hash, "hex"); return a.length === b.length && crypto.timingSafeEqual(a, b); }
@@ -94,7 +97,7 @@ export async function handle(req, store, env = {}) {
 
     /* ---- o‘qituvchi / o‘quvchi kirishi: email + kirish kodi ---- */
     if (path === "/login" && m === "POST") {
-      const b = await body(req), email = normEmail(b.email), code = normCode(b.code);
+      const b = await body(req), email = normEmail(b.email), code = loginCode(b.code);
       if (!okEmail(email) || !code) return err(400, "bad_input", "Email va kodni kiriting");
       if (await locked(store, email)) return err(429, "locked", "Juda ko‘p urinish");
       const secret = await getSecret(store, env);

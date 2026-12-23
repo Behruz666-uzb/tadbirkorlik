@@ -13,7 +13,7 @@ var RU={
 "Kirish kodi":"Код доступа","Kirish kodini administratordan oling.":"Код доступа выдаёт администратор.","Kodni ko‘rsatish":"Показать код",
 "Bu email uchun saytdan foydalanishga ruxsat berilmagan. Ruxsat va kirish kodini olish uchun administratorga murojaat qiling.":"Для этого email доступ к сайту не открыт. Чтобы получить доступ и код, обратитесь к администратору.",
 "Boshqa email bilan kirish":"Войти с другим email","Server topilmadi":"Сервер не найден","Sayt Netlify’da ishga tushirilganda kirish tizimi avtomatik ishlaydi. Yo‘riqnoma README.md faylida.":"Система входа заработает автоматически, когда сайт будет запущен на Netlify. Инструкция — в README.md.",
-"Hozircha saytni demo rejimda ko‘rib chiqishingiz mumkin:":"Пока можно посмотреть сайт в демо-режиме:","Kirish kodi noto‘g‘ri":"Неверный код доступа","Juda ko‘p urinish. 15 daqiqadan keyin qayta urining.":"Слишком много попыток. Повторите через 15 минут.",
+"Hozircha saytni demo rejimda ko‘rib chiqishingiz mumkin:":"Пока можно посмотреть сайт в демо-режиме:","Kirish kodi noto‘g‘ri":"Неверный код доступа","Bu email ro‘yxatda yo‘q":"Этого email нет в списке","Emailni admin panelda qanday yozilgan bo‘lsa, aynan shunday yozing.":"Введите email точно так, как он записан в админ-панели.","-sinf":" класс","Juda ko‘p urinish. 15 daqiqadan keyin qayta urining.":"Слишком много попыток. Повторите через 15 минут.",
 "Email va kirish kodini kiriting":"Введите email и код доступа","Server bilan bog‘lanib bo‘lmadi. Internetni tekshiring.":"Не удалось связаться с сервером. Проверьте интернет.","Sessiya tugadi. Qayta kiring.":"Сеанс истёк. Войдите снова.","DEMO rejim · server ulanmagan":"ДЕМО-режим · сервер не подключён",
 
 /* --- admin kirish --- */

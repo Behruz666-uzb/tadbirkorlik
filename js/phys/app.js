@@ -350,7 +350,7 @@ function tools(){var el=$("#ptools");el.hidden=false;el.className="ptools pfab";
  $$("[data-tl]",el).forEach(function(b){b.onclick=function(){({lib:function(){nav("")},pen:penToggle,timer:timer,dice:dice,teams:teamsM,sound:function(){U.muted(!U.muted());b.innerHTML=ic(U.muted()?"mute":"sound")+'<span class="fab-l">'+tr("Ovoz")+'</span>'},
   full:function(){try{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen()}catch(e){}},
   lang:function(){var o=otherLangCourse();if(o){switchCourse(o);return}PL.setLang(RU?"uz":"ru")},theme:function(){var c=document.documentElement.getAttribute("data-theme")==="light"?"dark":"light";document.documentElement.setAttribute("data-theme",c);U.store("ph-theme",c)},
-  out:function(){U.store("tb-token",null);U.store("ph-user",null);location.href="index.html"}})[b.dataset.tl]();setTimeout(function(){fabOpen(false)},120)}});
+  out:function(){U.store("tb-token",null);U.store("ph-user",null);try{sessionStorage.removeItem("tb-subj")}catch(e){}location.href="index.html"}})[b.dataset.tl]();setTimeout(function(){fabOpen(false)},120)}});
  setupFab()}
 var fabOpen=function(){};
 /* ---------- Doskaga chizish (qalam) — iqtisod darsligidagidek ---------- */
@@ -425,7 +425,7 @@ function teamsM(){var M=U.modal(tr("Jamoalar"),'<div class="tmm"><label class="t
  $("#tmOn").onchange=function(){U.teams.toggle(this.checked)};$("#tnA").oninput=function(){U.teams.rename(0,this.value)};$("#tnB").oninput=function(){U.teams.rename(1,this.value)};$("#tmZ").onclick=function(){U.teams.reset()}}
 
 /* ---------- fan tanlash ---------- */
-var SUBJ=[{id:"iqtisod",t:"Iqtisodiyot",grades:["8","9","11"],href:"index.html",ic:"lib",c:"#f4b73f"},{id:"fizika",t:"Fizika",grades:["f8","f9","f10"],href:"fizika.html",ic:"atom",c:"#22d3ee"},{id:"tarix",t:"O‘zbekiston tarixi",grades:["t11"],href:"tarix.html",ic:"scroll",c:"#e8794a"},{id:"jahon",t:"Jahon tarixi",grades:["j11"],href:"jahon.html",ic:"globe",c:"#38c3d3"}];
+var SUBJ=[{id:"iqtisod",t:"Iqtisodiyot",grades:["8","9","11"],href:"index.html",ic:"lib",c:"#f4b73f"},{id:"fizika",t:"Fizika",grades:["f8","f9","f10"],href:"fizika.html",ic:"atom",c:"#22d3ee"},{id:"tarix",t:"O‘zbekiston tarixi",grades:["t5r","t6","t7","t8","t10","t11"],href:"tarix.html",ic:"scroll",c:"#e8794a"},{id:"jahon",t:"Jahon tarixi",grades:["j7","j8","j10","j11"],href:"jahon.html",ic:"globe",c:"#38c3d3"}];
 function subjects(){var u=PH.user||{},g=u.grades||[];if(window.PH_PAKET)return [];return SUBJ.filter(function(s){return u.demo||u.admin||s.grades.some(function(x){return g.indexOf(x)>=0})})}
 function pickSubject(){var M=U.modal(tr("Fan tanlang"),'<div class="subj">'+subjects().map(function(s){return '<a class="subj-c" href="'+s.href+'" style="--c:'+s.c+'">'+ic(s.ic,"big")+'<b>'+tr(s.t)+'</b></a>'}).join("")+'</div>');
  $$(".subj-c",M.el).forEach(function(a){a.addEventListener("click",function(){try{sessionStorage.setItem("tb-subj",{"fizika.html":"fizika","tarix.html":"tarix","jahon.html":"jahon"}[a.getAttribute("href")]||"iqtisod")}catch(e){}})})}
