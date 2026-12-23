@@ -40,3 +40,9 @@
 .j10-rocket{animation:j10rk 3s ease-in-out infinite alternate}@keyframes j10rk{to{transform:translateY(-10px)}}
 .j10-flame{animation:j10fl .3s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 0}@keyframes j10fl{to{transform:scaleY(1.4)}}
 @media (prefers-reduced-motion:reduce){.j10-puff,.j10-wave,.j10-rocket,.j10-flame{animation:none}}
+:root[data-course=j7]{--gold:#d9b25a;--tq:#b5302a;--crim:#b5302a}
+:root[data-course=j7]:not([data-theme=light]){--bg:#141019;--bg2:#1b1622;--panel:#221b2c;--panel2:#2a2236;--line:rgba(217,178,90,.15);--line2:rgba(217,178,90,.42);--text:#f1ebdf;--muted:#b3a8b8;--cyan:#8fb0d8;--amber:#d9b25a}
+:root[data-course=j7][data-theme=light]{--bg:#f3eee6;--bg2:#e8e0d2;--panel:#ffffff;--panel2:#f7f2ea;--line:rgba(30,20,34,.13);--line2:rgba(60,40,70,.42);--text:#1e1622;--muted:#625868;--cyan:#2f5f98;--amber:#9a7426;--gold:#9a7426}
+:root[data-course=j7] .lhero{background:linear-gradient(135deg,color-mix(in srgb,var(--panel) 84%,#d9b25a),var(--bg2) 58%,color-mix(in srgb,var(--bg2) 86%,#b5302a))}
+:root[data-course=j7] .csw-b.on{background:var(--tq);color:#fff4ee}
+.j7-flag{animation:j7fl 1.6s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:0 50%}@keyframes j7fl{to{transform:scaleX(.8)}}

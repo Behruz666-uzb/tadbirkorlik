@@ -206,7 +206,7 @@ function secIntro(t,b){var ch=chOf(t.n);
  b.innerHTML='<div class="intro"><div class="in-q"><div class="eyebrow">'+tr("Savol")+'</div><h2>'+(t.hook?t.hook.q:"")+'</h2>'+(t.hook&&t.hook.art?'<div class="in-art">'+t.hook.art+'</div>':'')+
  (t.hook&&t.hook.a?'<button class="pbtn gold big" id="inA">'+ic("eye")+tr("Javobni ko‘rish")+'</button><div class="in-a" id="inAns" hidden>'+t.hook.a+'</div>':'')+'</div>'+
  (t.goals?'<div class="in-g"><div class="eyebrow">'+tr("Bu darsda")+'</div><ol>'+t.goals.map(function(g){return '<li>'+g+'</li>'}).join("")+'</ol>'+
- (t.page?'<small class="in-p">'+ic("theory")+(RU?"Учебник, с. ":"Darslik, ")+(COURSE.les&&String(dn(t.n)).indexOf("–")>0?dn(t.n)+"-mavzular, ":"")+t.page+(RU?"":"-bet")+'</small>':'')+'</div>':'')+planHTML(t)+'</div>';
+ (t.page?'<small class="in-p">'+ic("theory")+(RU?"Учебник, "+(COURSE.les&&String(dn(t.n)).indexOf("–")>0?"темы "+dn(t.n)+", ":"")+"с. ":"Darslik, "+(COURSE.les&&String(dn(t.n)).indexOf("–")>0?dn(t.n)+"-mavzular, ":""))+t.page+(RU?"":"-bet")+'</small>':'')+'</div>':'')+planHTML(t)+'</div>';
  var a=$("#inA");if(a)a.onclick=function(){$("#inAns").hidden=false;a.hidden=true;U.ok()};
  $$(".pl-start",b).forEach(function(ps){ps.onclick=function(){var v=timerGet(),pt=+ps.dataset.part||1;if(v&&v.n===t.n&&(v.part||1)===pt){confirmStop();return}timerStart(t,lessonPlan(t),pt);$$(".pl-start",b).forEach(function(x){var a=x===ps;x.classList.toggle("on",a);x.classList.toggle("gold",!a);x.innerHTML=a?ic("clock")+tr("Taymer ishlamoqda"):plBtnTxt(x)});U.ok()}});
  timerTick()}
@@ -443,7 +443,7 @@ function instHelp(){var b=brw(),a=SJ.appName||"Fizika";
  if(b==="chrome")return '<b>'+tr("Tugma faol bo‘lmasa")+':</b><ol><li>'+tr("Manzil qatorining o‘ng chetidagi «O‘rnatish» belgisini (⊕ yoki monitor belgisi) bosing.")+'</li><li>'+tr("Belgi bo‘lmasa — ilova bu kompyuterda allaqachon o‘rnatilgan (Google akkaunti orqali sinxronlangan bo‘lishi ham mumkin). Manzil qatoriga")+' <code>chrome://apps</code> '+tr("yozing → «")+esc(a)+tr("» ikonkasiga o‘ng tugma → «Создать ярлыки» → «Рабочий стол» belgisini qo‘ying.")+'</li><li>'+tr("Ilgari «Bekor qilish» bosilgan bo‘lsa, Chrome taklifni bir muddat ko‘rsatmaydi — ⋮ → «Saqlash va ulashish» → «Sahifani ilova sifatida o‘rnatish».")+'</li></ol>';
  if(b==="edge")return '<b>'+tr("Tugma faol bo‘lmasa")+':</b><ol><li>'+tr("Manzil qatoridagi «Ilova mavjud — o‘rnatish» belgisini bosing yoki … → «Ilovalar» → «Bu saytni ilova sifatida o‘rnatish».")+'</li><li>'+tr("O‘rnatgandan keyin chiqadigan oynada «Ish stolida yorliq yaratish» belgisini qo‘ying.")+'</li><li>'+tr("Ilova allaqachon o‘rnatilgan bo‘lsa: manzil qatoriga")+' <code>edge://apps</code> '+tr("yozing → «")+esc(a)+tr("» → o‘ng tugma → «Ярлык на рабочем столе».")+'</li></ol>';
  return '<b>'+tr("Bu brauzerda ish stoliga o‘rnatish ishlamaydi")+' ('+({yandex:"Yandex",opera:"Opera",firefox:"Firefox"}[b]||tr("noma’lum brauzer"))+').</b> '+tr("Saytni Google Chrome yoki Microsoft Edge’da oching (shu akkaunt bilan kiring), «Yuklab olish»ni bosing, so‘ng «Ish stoliga o‘rnatish»ni bosing. Yoki pastdagi yorliq faylidan foydalaning.")}
-function offlineM(){var M=U.modal(tr("Internetsiz ishlash"),'<div class="offm"><p>'+(SJ.offText||tr("Darslikni kompyuterga bir marta yuklab oling — keyin 8, 9, 10-sinf fizika mavzulari, simulyatorlar, multfilmlar va testlar internetsiz ham ochiladi."))+'</p>'+
+function offlineM(){var M=U.modal(tr("Internetsiz ishlash"),'<div class="offm"><p>'+(SJ.offText&&tr(SJ.offText)||tr("Darslikni kompyuterga bir marta yuklab oling — keyin 8, 9, 10-sinf fizika mavzulari, simulyatorlar, multfilmlar va testlar internetsiz ham ochiladi."))+'</p>'+
   '<div class="offbar"><i id="offFill"></i></div><p class="offst" id="offSt">'+tr("Tekshirilmoqda…")+'</p>'+
   '<button class="pbtn" id="offGo" disabled>'+ic("down")+'<span>'+tr("Yuklab olish")+'</span></button>'+
   '<div class="offinst"><b>'+tr("Ish stoliga o‘rnatish")+'</b><p id="instSt">'+(isApp()?tr("Darslik ilova sifatida ochilgan — ikonka ish stolida bor"):nm("Bitta tugma — ish stolida «Fizika» ikonkasi paydo bo‘ladi. Istalgan brauzerda ishlaydi, xohlagancha qayta o‘rnatish mumkin."))+'</p>'+
@@ -483,7 +483,11 @@ function myCourses(){var g=(PH.user&&PH.user.grades)||[];return PH_ORDER.filter(
 function pickCourse(){var mine=myCourses(),st=U.store(CKEY);if(st&&mine.indexOf(st)>=0)return PH_COURSES[st];
  return PH_COURSES[mine.indexOf("f10")>=0?"f10":(mine[0]||PH_ORDER[0])]}
 function switchCourse(id){if(COURSE&&COURSE.id===id)return;U.store(CKEY,id);location.hash="";location.reload()}
-function start(user){PH.user=user;COURSE=pickCourse();document.documentElement.setAttribute("data-course",COURSE.id);
+function start(user){PH.user=user;COURSE=pickCourse();
+ var wl=COURSE.lang||(SJ.langs.indexOf(PL.lang)>=0?PL.lang:SJ.langs[0]),lf=0;try{lf=+sessionStorage.getItem("ph-lfix")||0}catch(e){}
+ if(wl!==PL.lang&&lf<2){try{sessionStorage.setItem("ph-lfix",lf+1)}catch(e){}U.store(CKEY,COURSE.id);location.reload();return}
+ try{sessionStorage.removeItem("ph-lfix")}catch(e){}
+ document.documentElement.setAttribute("data-course",COURSE.id);
  var th=U.store("ph-theme");if(th)document.documentElement.setAttribute("data-theme",th);
  $("#pLoading").hidden=true;$("#papp").hidden=false;tools();U.teams.draw();
  loadScript(COURSE.dir+"/nb.js").catch(function(){}).then(route);

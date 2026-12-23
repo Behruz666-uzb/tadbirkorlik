@@ -56,7 +56,7 @@ function writeOfflineList() {
     tarix: ["tarix.html", "tarix.webmanifest"].concat(common, tarixCss, walk("img").filter((f) => /tarix-/.test(f)), walk("js/tarix"), ["js/jahon/geo.js"],
       ...["t6", "t7", "t8", "t10", "t11"].map((d) => walk("js/" + d))),
     jahon: ["jahon.html", "jahon.webmanifest", "css/jahon.css"].concat(common, tarixCss, walk("img").filter((f) => /jahon-/.test(f)), walk("js/jahon"),
-      ["js/tarix/widgets.js", "js/tarix/films.js", "js/tarix/films7.js", "js/tarix/filmsT8.js", "js/tarix/filmsT10.js"], walk("js/j8"), walk("js/j10"), walk("js/j11")),
+      ["js/tarix/widgets.js", "js/tarix/films.js", "js/tarix/films7.js", "js/tarix/filmsT8.js", "js/tarix/filmsT10.js"], walk("js/j7"), walk("js/j8"), walk("js/j10"), walk("js/j11")),
   };
   for (const k in packs) packs[k] = [...new Set(packs[k].filter(ok))];
   const list = [...new Set(Object.values(packs).flat())];

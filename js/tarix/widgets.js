@@ -9,7 +9,7 @@
    ========================================================= */
 (function(){
 "use strict";
-var U=PU,$=U.$,$$=U.$$,S=PH.SIMS,esc=U.esc;
+var U=PU,$=U.$,$$=U.$$,S=PH.SIMS,esc=U.esc,T=function(x){return window.PL?PL.tr(x):x};
 function css(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim()||"#f0a64a"}
 function shell(host,side,id,vb){host.innerHTML='<div class="sim tx"><div class="sim-stage"><svg id="'+id+'" viewBox="'+(vb||"0 0 1000 700")+'" preserveAspectRatio="xMidYMid meet"></svg></div><div class="sim-side">'+side+'</div></div>';return $("#"+id,host)}
 function chips(name,list,cur){return '<div class="chips">'+list.map(function(x,i){return '<button data-'+name+'="'+i+'"'+(i===cur?' class="on"':'')+'>'+x+'</button>'}).join("")+'</div>'}
@@ -25,7 +25,7 @@ var GOLD="#d9a441",TER="#38c3d3",SKY="#38bdf8",GRN="#4ade80",VIO="#a78bfa",RED="
    ========================================================= */
 S.timeline=function(host,cfg){
  var E=cfg.events,cur=0,mode=0,q=null,score=[0,0];
- var sv=shell(host,chips("tm",["Voqealar","Sanani top"],0)+'<div id="tlSide"></div>',"tlsv","0 0 1000 520");
+ var sv=shell(host,chips("tm",[T("Voqealar"),T("Sanani top")],0)+'<div id="tlSide"></div>',"tlsv","0 0 1000 520");
  var n=E.length,x0=70,x1=930,Y=230;
  function X(i){return n<2?500:x0+(x1-x0)*i/(n-1)}
  function draw(){var c=css("--c")||GOLD,h='<defs><linearGradient id="tlg" x1="0" x2="1"><stop offset="0" stop-color="'+TER+'"/><stop offset="1" stop-color="'+GOLD+'"/></linearGradient></defs>';
@@ -47,16 +47,16 @@ S.timeline=function(host,cfg){
  function side(){var s=$("#tlSide",host);
   if(mode===0){var e=E[cur];
    s.innerHTML='<div class="tl-card"><div class="tl-d">'+esc(e[0])+'</div><h3>'+e[1]+'</h3><p>'+e[2]+'</p></div>'+
-    '<div class="tl-nav"><button class="pbtn ghost" id="tlP"'+(cur?'':' disabled')+'>‹ Oldingi</button><span>'+(cur+1)+' / '+n+'</span><button class="pbtn" id="tlN"'+(cur<n-1?'':' disabled')+'>Keyingi ›</button></div>'+
+    '<div class="tl-nav"><button class="pbtn ghost" id="tlP"'+(cur?'':' disabled')+'>‹ '+T("Oldingi")+'</button><span>'+(cur+1)+' / '+n+'</span><button class="pbtn" id="tlN"'+(cur<n-1?'':' disabled')+'>'+T("Keyingi")+' ›</button></div>'+
     (cfg.note?'<p class="note">'+cfg.note+'</p>':'');
    $("#tlP",host).onclick=function(){if(cur>0){cur--;U.flip();draw();side()}};
    $("#tlN",host).onclick=function(){if(cur<n-1){cur++;U.flip();draw();side()}}}
   else{if(!q)newQ();
-   s.innerHTML='<div class="tl-card"><div class="tl-d">Savol</div><h3>«'+E[q.i][1]+'» qachon bo‘lgan?</h3></div><div class="tl-opts">'+q.o.map(function(k){return '<button class="pbtn ghost" data-qo="'+k+'">'+esc(E[k][0])+'</button>'}).join("")+'</div>'+
-    '<div class="rd-i hl"><span>To‘g‘ri javoblar</span><b>'+score[0]+' / '+score[1]+'</b></div><p class="note" id="tlFb"></p>';
+   s.innerHTML='<div class="tl-card"><div class="tl-d">'+T("Savol")+'</div><h3>'+(window.PL&&PL.ru?'Когда произошло событие «'+E[q.i][1]+'»?':'«'+E[q.i][1]+'» qachon bo‘lgan?')+'</h3></div><div class="tl-opts">'+q.o.map(function(k){return '<button class="pbtn ghost" data-qo="'+k+'">'+esc(E[k][0])+'</button>'}).join("")+'</div>'+
+    '<div class="rd-i hl"><span>'+T("To‘g‘ri javoblar")+'</span><b>'+score[0]+' / '+score[1]+'</b></div><p class="note" id="tlFb"></p>';
    $$("[data-qo]",host).forEach(function(b){b.onclick=function(){if(q.done)return;q.done=true;var k=+b.getAttribute("data-qo"),ok=k===q.i;score[1]++;if(ok){score[0]++;U.ok()}else U.no();
     $$("[data-qo]",host).forEach(function(x){var kk=+x.getAttribute("data-qo");x.classList.add(kk===q.i?"good":(kk===k?"bad":"dim"))});
-    $("#tlFb",host).innerHTML=(ok?"<b>To‘g‘ri!</b> ":"<b>Aslida:</b> ")+esc(E[q.i][0])+" — "+E[q.i][2]+'<br><button class="pbtn" id="tlQn" style="margin-top:.6rem">Keyingi savol ›</button>';
+    $("#tlFb",host).innerHTML=(ok?"<b>"+T("To‘g‘ri!")+"</b> ":"<b>"+T("Aslida:")+"</b> ")+esc(E[q.i][0])+" — "+E[q.i][2]+'<br><button class="pbtn" id="tlQn" style="margin-top:.6rem">'+T("Keyingi savol")+' ›</button>';
     $(".rd-i b",host).textContent=score[0]+" / "+score[1];
     $("#tlQn",host).onclick=function(){newQ();draw();side()};draw()}})}}
  function newQ(){var i=Math.floor(Math.random()*n),o=[i];while(o.length<Math.min(4,n)){var k=Math.floor(Math.random()*n);if(o.indexOf(k)<0&&E[k][0]!==E[i][0])o.push(k)}q={i:i,o:U.shuffle(o),done:false}}
@@ -190,9 +190,9 @@ S.cards=function(host,cfg){
     (it[3]?txt(x+18,y+34,esc(it[3]),{s:20,w:800,c:on?"#1a120c":c,f:"var(--f-m)"}):txt(x+18,y+38,String(i+1),{s:30,w:900,c:on?"#1a120c":c,f:"var(--f-h)"}))+
     (seen[i]&&!on?'<path d="M'+(x+W-34)+' '+(y+26)+'l7 7 13-14" stroke="'+GRN+'" stroke-width="4" fill="none" stroke-linecap="round"/>':'')+
     L.map(function(l,k){return txt(x+W/2,y+H/2+14+(k-(L.length-1)/2)*26,esc(l),{a:"middle",s:21,w:800,c:on?"#1a120c":css("--text")})}).join("")+'</g>'});
-  var done=Object.keys(seen).length;h+=txt(500,605,done<n?"Ochilgan: "+done+" / "+n:"Barcha kartalar ochildi ✓",{a:"middle",s:20,w:700,c:done<n?css("--muted"):GRN});
+  var done=Object.keys(seen).length;h+=txt(500,605,done<n?T("Ochilgan:")+" "+done+" / "+n:T("Barcha kartalar ochildi")+" ✓",{a:"middle",s:20,w:700,c:done<n?css("--muted"):GRN});
   sv.innerHTML=h;$$("[data-cd]",sv).forEach(function(g){g.onclick=function(){cur=+g.getAttribute("data-cd");if(!seen[cur]){seen[cur]=1;if(Object.keys(seen).length===n)U.ok();else U.flip()}draw();side()}})}
- function side(){$("#cdS",host).innerHTML=cur<0?'<p class="note">'+(cfg.hint||"Kartalarni birma-bir bosing va har birining mazmunini o‘qing.")+'</p>':
+ function side(){$("#cdS",host).innerHTML=cur<0?'<p class="note">'+(cfg.hint||T("Kartalarni birma-bir bosing va har birining mazmunini o‘qing."))+'</p>':
   '<div class="tl-card">'+(I[cur][3]?'<div class="tl-d">'+esc(I[cur][3])+'</div>':'')+'<h3>'+I[cur][0]+'</h3><p><b>'+I[cur][1]+'</b></p>'+(I[cur][2]?'<p>'+I[cur][2]+'</p>':'')+'</div>'}
  draw();side();return function(){}};
 
