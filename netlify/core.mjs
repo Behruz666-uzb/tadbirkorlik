@@ -24,6 +24,10 @@ const DEFAULT_GRADES = ["11"]; // sinflar joriy qilinishidan oldin qo‘shilganl
 /* ruxsat berilgan sinflar ro‘yxatini tozalash: faqat ma’lum sinflar, takrorsiz, tartibli */
 function normGrades(g) { const a = Array.isArray(g) ? g.map(String) : []; return GRADES.filter((x) => a.includes(x)); }
 function gradesOf(u) { return u && Array.isArray(u.grades) ? normGrades(u.grades) : DEFAULT_GRADES.slice(); }
+/* ikki tilli kurslar: admin har biriga faqat bitta tilni (uz yoki ru) ochishi mumkin; yozilmasa — ikkala til */
+export const BILANG = ["f8", "f9", "f10"];
+function normGlang(m, grades) { const o = {}; if (m && typeof m === "object") for (const k of Object.keys(m)) if (BILANG.includes(k) && grades.includes(k) && (m[k] === "uz" || m[k] === "ru")) o[k] = m[k]; return o; }
+function glangOf(u) { return normGlang(u && u.glang, gradesOf(u)); }
 function videoGrade(key) { const m = /^g([a-z]*\d+)-/.exec(key); return m ? m[1] : "11"; }
 
 const json = (status, data) => new Response(JSON.stringify(data), { status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" } });
@@ -71,13 +75,13 @@ async function auth(req, store, env, need) {
     if (p.e !== adminEmail) return null;
     const a = await readJSON(store, "admin", ADMIN_DEFAULT);
     if ((a.v || 0) !== p.v) return null;
-    return { email: p.e, role: "admin", grades: GRADES.slice() };
+    return { email: p.e, role: "admin", grades: GRADES.slice(), glang: {} };
   }
   if (need === "admin") return null;
   const users = await readJSON(store, "users", {});
   const u = users[p.e];
   if (!u || (u.v || 0) !== p.v) return null;
-  return { email: p.e, role: "user", grades: gradesOf(u) };
+  return { email: p.e, role: "user", grades: gradesOf(u), glang: glangOf(u) };
 }
 
 export async function handle(req, store, env = {}) {
@@ -106,7 +110,7 @@ export async function handle(req, store, env = {}) {
       u.lastLogin = new Date().toISOString(); users[email] = u; await store.setJSON("users", users);
       const grades = gradesOf(u);
       if (!grades.length) return err(403, "not_allowed", "Bu email uchun birorta sinf ochilmagan");
-      return json(200, { token: sign({ e: email, r: "user", v: u.v || 0, x: Math.floor(Date.now() / 1000) + USER_TTL }, secret), email, role: "user", grades });
+      return json(200, { token: sign({ e: email, r: "user", v: u.v || 0, x: Math.floor(Date.now() / 1000) + USER_TTL }, secret), email, role: "user", grades, glang: glangOf(u) });
     }
     if (path === "/me" && m === "GET") { const who = await auth(req, store, env); return who ? json(200, who) : err(401, "unauthorized", "Qayta kiring"); }
     if (path === "/videos" && m === "GET") { const who = await auth(req, store, env); if (!who) return err(401, "unauthorized", "Qayta kiring"); const v = await readJSON(store, "videos", {}), out = {};
@@ -128,7 +132,7 @@ export async function handle(req, store, env = {}) {
       if (path === "/admin/me" && m === "GET") { const a = await readJSON(store, "admin", ADMIN_DEFAULT); return json(200, { email: who.email, defaultPassword: !a.changed }); }
       if (path === "/admin/users" && m === "GET") {
         const users = await readJSON(store, "users", {});
-        const list = Object.keys(users).map((e) => ({ email: e, note: users[e].note || "", grades: gradesOf(users[e]), addedAt: users[e].addedAt || "", lastLogin: users[e].lastLogin || "" }));
+        const list = Object.keys(users).map((e) => ({ email: e, note: users[e].note || "", grades: gradesOf(users[e]), glang: glangOf(users[e]), addedAt: users[e].addedAt || "", lastLogin: users[e].lastLogin || "" }));
         list.sort((x, y) => (y.addedAt || "").localeCompare(x.addedAt || ""));
         return json(200, list);
       }
@@ -141,9 +145,10 @@ export async function handle(req, store, env = {}) {
         const users = await readJSON(store, "users", {});
         if (users[email]) return err(409, "exists", "Bu email ro‘yxatda bor");
         const code = genCode(), sec = newSecret(normCode(code));
-        users[email] = { note, grades, salt: sec.salt, hash: sec.hash, v: 0, addedAt: new Date().toISOString() };
+        const glang = normGlang(b.glang, grades);
+        users[email] = { note, grades, glang, salt: sec.salt, hash: sec.hash, v: 0, addedAt: new Date().toISOString() };
         await store.setJSON("users", users);
-        return json(201, { email, note, grades, code, addedAt: users[email].addedAt });
+        return json(201, { email, note, grades, glang, code, addedAt: users[email].addedAt });
       }
       if (path === "/admin/users/reset" && m === "POST") {
         const b = await body(req), email = normEmail(b.email), users = await readJSON(store, "users", {});
@@ -158,8 +163,9 @@ export async function handle(req, store, env = {}) {
         if (!users[email]) return err(404, "not_found", "Topilmadi");
         const grades = normGrades(b.grades);
         if (!grades.length) return err(400, "no_grades", "Kamida bitta sinfni belgilang");
-        users[email].grades = grades; await store.setJSON("users", users);
-        return json(200, { email, grades });
+        const glang = normGlang(b.glang, grades);
+        users[email].grades = grades; users[email].glang = glang; await store.setJSON("users", users);
+        return json(200, { email, grades, glang });
       }
       if (path === "/admin/users" && m === "DELETE") {
         const email = normEmail(url.searchParams.get("email")), users = await readJSON(store, "users", {});

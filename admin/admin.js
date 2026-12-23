@@ -34,7 +34,7 @@ var RU={"Boshqaruv":"Управление","Admin panelga kirish":"Вход в �
  "Xavfsizlik: admin parolini almashtirish":"Безопасность: смена пароля администратора","Parolni almashtirish":"Сменить пароль","Joriy parol":"Текущий пароль","Yangi parol (kamida 8 belgi)":"Новый пароль (не меньше 8 символов)","Yangi parolni takrorlang":"Повторите новый пароль",
  "Yangi parollar mos emas":"Новые пароли не совпадают","Parol almashtirildi":"Пароль изменён","Eski kod bekor qilindi. Yangi kod:":"Старый код отменён. Новый код:",
  "Sayt manzili":"Адрес сайта","Demo rejimda parol tekshirilmaydi.":"В демо-режиме пароль не проверяется.",
- "Ochiladigan sinflar:":"Открыть классы:","Ochiladigan fan va sinflar:":"Открыть предметы и классы:","Kamida bitta sinfni belgilang":"Отметьте хотя бы один класс","Barcha sinflar":"Все классы","Barcha fan va sinflar":"Все предметы и классы","Sinflar yangilandi":"Классы обновлены",
+ "Ochiladigan sinflar:":"Открыть классы:","O‘zbek tilida":"на узбекском","Rus tilida":"на русском","Ochiladigan fan va sinflar:":"Открыть предметы и классы:","Kamida bitta sinfni belgilang":"Отметьте хотя бы один класс","Barcha sinflar":"Все классы","Barcha fan va sinflar":"Все предметы и классы","Sinflar yangilandi":"Классы обновлены",
  "Interaktiv darsliklar":"Интерактивные учебники","O‘qituvchilar":"Учителя","Videolar":"Видео","Xavfsizlik":"Безопасность","Saytga kirgan":"Входили на сайт","Hali kirmagan":"Ещё не входили","Qo‘shimcha videolar":"Свои видео",
  "Yangi o‘qituvchi":"Новый учитель","Email qo‘shilganda shaxsiy kirish kodi yaratiladi. O‘qituvchi saytga email va shu kod bilan kiradi.":"При добавлении создаётся личный код. Учитель входит на сайт по email и этому коду.","Izoh":"Примечание","Ochiladigan fan va sinflar":"Открываемые предметы и классы","Qo‘shish va kod olish":"Добавить и получить код",
  "Hammasi":"Все","Hech biri":"Ни одного","Kirgan":"Входили","Kirmagan":"Не входили","Masalan: 7-A sinf tarix o‘qituvchisi":"Например: учитель истории 7-А","Email yoki izoh…":"Email или примечание…","Mavzu nomi…":"Название темы…",
@@ -57,16 +57,26 @@ function gsOfSubj(sid){return GR.filter(function(g){return gSubj(g)===sid})}
 function usedSubj(){return SUBJ.filter(function(s){return gsOfSubj(s.id).length})}
 function gName(id){var g=GR.filter(function(x){return x.id===id})[0];return g?(lang==="ru"?g.ru:g.uz):id}
 function gBook(g){return g.book?(lang==="ru"?g.book.ru:g.book.uz):""}
-var addSel={};GR.forEach(function(g){addSel[g.id]=false});
+/* til bo‘yicha: g.lang — "uz"/"ru" (faqat shu tildagi darslik) yoki "both" (bitta kurs, ikki til — har biri alohida ochiladi) */
+function gL(g){return g.lang||null}
+function keysOf(g){return gL(g)==="both"?[g.id+"@uz",g.id+"@ru"]:[g.id]}
+function keyOn(sel,g,l){return gL(g)==="both"?!!sel[g.id+"@"+l]:!!sel[g.id]}
+function anyOn(sel,g){return keysOf(g).some(function(k){return sel[k]})}
+function toSel(grades,glang){var o={};glang=glang||{};GR.forEach(function(g){if((grades||[]).indexOf(g.id)<0)return;if(gL(g)==="both"){var l=glang[g.id];if(l!=="ru")o[g.id+"@uz"]=true;if(l!=="uz")o[g.id+"@ru"]=true}else o[g.id]=true});return o}
+function fromSel(sel){var gs=[],gl={};GR.forEach(function(g){if(!anyOn(sel,g))return;gs.push(g.id);if(gL(g)==="both"){var u=!!sel[g.id+"@uz"],r=!!sel[g.id+"@ru"];if(u!==r)gl[g.id]=u?"uz":"ru"}});return {grades:gs,glang:gl}}
+var addSel={};
 /* guruhlangan tanlagich: sel — {id:bool} */
-function pickerHTML(sel,pfx){return usedSubj().map(function(s){var gs=gsOfSubj(s.id),n=gs.filter(function(g){return sel[g.id]}).length;
- return '<div class="a-gg'+(n?" some":"")+'"><div class="a-ggh"><b><i style="background:'+s.c+'"></i>'+esc(sName(s))+'</b><button type="button" class="a-gall" data-'+pfx+'all="'+s.id+'">'+(n===gs.length?t("Hech biri"):t("Hammasi"))+'</button></div><div class="a-gch">'+
-  gs.map(function(g){return '<button type="button" class="a-gc'+(sel[g.id]?" on":"")+'" data-'+pfx+'g="'+g.id+'" title="'+esc(gBook(g))+'" aria-pressed="'+!!sel[g.id]+'">'+esc(gShort(g))+'</button>'}).join("")+'</div></div>'}).join("")}
+function chip(sel,pfx,g,key){var on=!!sel[key];return '<button type="button" class="a-gc'+(on?" on":"")+'" data-'+pfx+'g="'+key+'" title="'+esc(gBook(g))+'" aria-pressed="'+on+'">'+esc(gShort(g))+'</button>'}
+function pickerHTML(sel,pfx){return usedSubj().map(function(s){var gs=gsOfSubj(s.id),keys=[].concat.apply([],gs.map(keysOf)),n=keys.filter(function(k){return sel[k]}).length,byLang=gs.some(gL);
+ var head='<div class="a-gg'+(n?" some":"")+'"><div class="a-ggh"><b><i style="background:'+s.c+'"></i>'+esc(sName(s))+'</b><button type="button" class="a-gall" data-'+pfx+'all="'+s.id+'">'+(n===keys.length?t("Hech biri"):t("Hammasi"))+'</button></div>';
+ if(!byLang)return head+'<div class="a-gch">'+gs.map(function(g){return chip(sel,pfx,g,g.id)}).join("")+'</div></div>';
+ return head+[["uz","O‘zbek tilida","UZ"],["ru","Rus tilida","RU"]].map(function(L){var my=gs.filter(function(g){return gL(g)===L[0]||gL(g)==="both"});if(!my.length)return "";
+  return '<div class="a-glr"><span class="a-gl">'+L[2]+'<small>'+t(L[1])+'</small></span><div class="a-gch">'+my.map(function(g){return chip(sel,pfx,g,gL(g)==="both"?g.id+"@"+L[0]:g.id)}).join("")+'</div></div>'}).join("")+'</div>'}).join("")}
 function bindPicker(box,sel,pfx,redraw){
  $$("[data-"+pfx+"g]",box).forEach(function(b){b.onclick=function(){var id=b.getAttribute("data-"+pfx+"g");sel[id]=!sel[id];redraw()}});
- $$("[data-"+pfx+"all]",box).forEach(function(b){b.onclick=function(){var gs=gsOfSubj(b.getAttribute("data-"+pfx+"all")),all=gs.every(function(g){return sel[g.id]});gs.forEach(function(g){sel[g.id]=!all});redraw()}})}
+ $$("[data-"+pfx+"all]",box).forEach(function(b){b.onclick=function(){var keys=[].concat.apply([],gsOfSubj(b.getAttribute("data-"+pfx+"all")).map(keysOf)),all=keys.every(function(k){return sel[k]});keys.forEach(function(k){sel[k]=!all});redraw()}})}
 function drawAddGrades(){var box=$("#addG");if(!box)return;box.innerHTML=pickerHTML(addSel,"a");bindPicker(box,addSel,"a",drawAddGrades)}
-function selGrades(){return GR.map(function(g){return g.id}).filter(function(id){return addSel[id]})}
+function selGrades(){return fromSel(addSel).grades}
 document.addEventListener("click",function(e){var b=e.target.closest("[data-lang]");if(b){lang=b.dataset.lang;ls("tb-lang",lang);applyLang()}});
 var th=ls("tb-theme");if(th)document.documentElement.setAttribute("data-theme",th);
 
@@ -83,8 +93,8 @@ function req(path,opt){opt=opt||{};var h={"content-type":"application/json"},tok
   return r.json().catch(function(){return {}}).then(function(d){if(!r.ok){var e=new Error(d.message||("HTTP "+r.status));e.status=r.status;e.code=d.error;if(r.status===401&&path!=="/admin/login"&&path!=="/admin/password"){ss("tb-admin-token",null);gate("aLogin",t("Sessiya tugadi. Qayta kiring."))}throw e}return d})})}
 var serverApi={
  list:function(){return req("/admin/users")},
- add:function(email,note,grades){return req("/admin/users",{method:"POST",body:{email:email,note:note,grades:grades}})},
- setGrades:function(email,grades){return req("/admin/users/grades",{method:"PUT",body:{email:email,grades:grades}})},
+ add:function(email,note,grades,glang){return req("/admin/users",{method:"POST",body:{email:email,note:note,grades:grades,glang:glang||{}}})},
+ setGrades:function(email,grades,glang){return req("/admin/users/grades",{method:"PUT",body:{email:email,grades:grades,glang:glang||{}}})},
  reset:function(email){return req("/admin/users/reset",{method:"POST",body:{email:email}})},
  remove:function(email){return req("/admin/users?email="+encodeURIComponent(email),{method:"DELETE"})},
  videos:function(){return req("/admin/videos")},
@@ -98,8 +108,8 @@ function wr(k,v){var s=JSON.stringify(v);MEM[k]=s;try{localStorage.setItem(k,s)}
 function demoCode(){var A="ABCDEFGHJKMNPQRSTUVWXYZ23456789",s="";for(var i=0;i<8;i++)s+=A[Math.floor(Math.random()*A.length)];return s.slice(0,4)+"-"+s.slice(4)}
 var demoApi={
  list:function(){return Promise.resolve(rd("tb-demo-allowed","[]"))},
- add:function(email,note,grades){var l=rd("tb-demo-allowed","[]"),rec={email:email,note:note,grades:grades,addedAt:new Date().toISOString(),code:demoCode()};l.unshift({email:email,note:note,grades:grades,addedAt:rec.addedAt});wr("tb-demo-allowed",l);return Promise.resolve(rec)},
- setGrades:function(email,grades){var l=rd("tb-demo-allowed","[]");l.forEach(function(x){if(x.email===email)x.grades=grades});wr("tb-demo-allowed",l);return Promise.resolve({email:email,grades:grades})},
+ add:function(email,note,grades,glang){var l=rd("tb-demo-allowed","[]"),rec={email:email,note:note,grades:grades,glang:glang||{},addedAt:new Date().toISOString(),code:demoCode()};l.unshift({email:email,note:note,grades:grades,glang:glang||{},addedAt:rec.addedAt});wr("tb-demo-allowed",l);return Promise.resolve(rec)},
+ setGrades:function(email,grades,glang){var l=rd("tb-demo-allowed","[]");l.forEach(function(x){if(x.email===email){x.grades=grades;x.glang=glang||{}}});wr("tb-demo-allowed",l);return Promise.resolve({email:email,grades:grades,glang:glang||{}})},
  reset:function(email){return Promise.resolve({email:email,code:demoCode()})},
  remove:function(email){wr("tb-demo-allowed",rd("tb-demo-allowed","[]").filter(function(x){return x.email!==email}));return Promise.resolve({ok:true})},
  videos:function(){return Promise.resolve(rd("tb-demo-videos","{}"))},
@@ -142,9 +152,9 @@ function start(api,email,opts){A=api;opts=opts||{};gate(null);$("#aWho").textCon
  $("#addF").onsubmit=function(e){e.preventDefault();var em=$("#addE").value.trim().toLowerCase(),note=$("#addN").value.trim();
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){toast(t("Email noto‘g‘ri"),1);return}
   if((S.list||[]).some(function(x){return x.email===em})||ADM.indexOf(em)>=0){toast(t("Bu email ro‘yxatda bor"),1);return}
-  var gs=selGrades();if(!gs.length){toast(t("Kamida bitta sinfni belgilang"),1);return}
+  var fs=fromSel(addSel),gs=fs.grades;if(!gs.length){toast(t("Kamida bitta sinfni belgilang"),1);return}
   var btn=$("#addGo");btn.disabled=true;
-  A.add(em,note,gs).then(function(rec){btn.disabled=false;S.list.unshift({email:rec.email,note:rec.note,grades:rec.grades||gs,addedAt:rec.addedAt});$("#addE").value="";$("#addN").value="";GR.forEach(function(g){addSel[g.id]=false});drawAddGrades();draw();showCode(rec.email,rec.code)}).catch(function(e){btn.disabled=false;err(e)})};
+  A.add(em,note,gs,fs.glang).then(function(rec){btn.disabled=false;S.list.unshift({email:rec.email,note:rec.note,grades:rec.grades||gs,glang:rec.glang||fs.glang,addedAt:rec.addedAt});$("#addE").value="";$("#addN").value="";Object.keys(addSel).forEach(function(k){delete addSel[k]});drawAddGrades();draw();showCode(rec.email,rec.code)}).catch(function(e){btn.disabled=false;err(e)})};
  $("#pwNew").oninput=pwMeter;
  $("#pwShow").onchange=function(){var tp=this.checked?"text":"password";["#pwOld","#pwNew","#pwNew2"].forEach(function(i){$(i).type=tp})};
  $("#pwF").onsubmit=function(e){e.preventDefault();var o=$("#pwOld").value,n=$("#pwNew").value,n2=$("#pwNew2").value;if(n!==n2){toast(t("Yangi parollar mos emas"),1);return}
@@ -158,7 +168,7 @@ function pwMeter(){var v=$("#pwNew").value||"",sc=0;if(v.length>=8)sc++;if(v.len
 function vStat(){$("#sVids").textContent=Object.keys(S.videos||{}).length}
 function badges(x){if(x.admin)return '<div class="a-badges"><span class="a-bd"><b>★</b>'+t("Barcha fan va sinflar")+'</span></div>';var gs=x.grades||["11"];
  return '<div class="a-badges">'+usedSubj().map(function(s){var my=gsOfSubj(s.id).filter(function(g){return gs.indexOf(g.id)>=0});if(!my.length)return "";
-  return '<span class="a-bd"><i style="background:'+s.c+'"></i><b>'+esc(sName(s))+':</b>'+my.map(function(g){return esc(String(g.id).replace(/\D/g,""))}).join(", ")+'</span>'}).join("")+'</div>'}
+  return '<span class="a-bd"><i style="background:'+s.c+'"></i><b>'+esc(sName(s))+':</b>'+my.map(function(g){var n=String(g.id).replace(/\D/g,""),l=gL(g)==="both"?((x.glang||{})[g.id]||""):(gL(g)==="ru"?"ru":"");return esc(n)+(l?' <em class="a-lt">'+l.toUpperCase()+'</em>':"")}).join(", ")+'</span>'}).join("")+'</div>'}
 function draw(){var q=($("#eQ").value||"").toLowerCase(),all=S.list||[];
  var act=all.filter(function(x){return x.lastLogin}).length;
  $("#sUsers").textContent=all.length;$("#nUsers").textContent=all.length;$("#sActive").textContent=act;$("#sIdle").textContent=all.length-act;
@@ -175,11 +185,11 @@ function draw(){var q=($("#eQ").value||"").toLowerCase(),all=S.list||[];
   return '<div class="a-row'+(x.admin?" admin":"")+'"><div class="a-rt"><span class="a-av" style="background:'+c+'">'+esc(x.email.charAt(0).toUpperCase())+'</span><div style="min-width:0"><div class="a-em" title="'+e+'">'+e+'</div><div class="a-meta">'+meta+'</div></div><div class="a-ra">'+acts+'</div></div>'+(S.edit===x.email?"":badges(x))+extra+'</div>'}).join("");
  var pk=$("[data-pick]");if(pk){var rb=function(){pk.innerHTML=pickerHTML(S.editSel,"e");bindPicker(pk,S.editSel,"e",rb)};bindPicker(pk,S.editSel,"e",rb)}
  $$("[data-edit]").forEach(function(b){b.onclick=function(){var u=(S.list||[]).filter(function(x){return x.email===b.dataset.edit})[0];if(!u)return;S.confirm=null;
-  if(S.edit===u.email){S.edit=null;draw();return}S.edit=u.email;S.editSel={};(u.grades||["11"]).forEach(function(g){S.editSel[g]=true});draw()}});
+  if(S.edit===u.email){S.edit=null;draw();return}S.edit=u.email;S.editSel=toSel(u.grades||["11"],u.glang);draw()}});
  $$("[data-ecancel]").forEach(function(b){b.onclick=function(){S.edit=null;draw()}});
- $$("[data-esave]").forEach(function(b){b.onclick=function(){var em=b.dataset.esave,u=(S.list||[]).filter(function(x){return x.email===em})[0];var cur=GR.map(function(g){return g.id}).filter(function(id){return S.editSel[id]});
+ $$("[data-esave]").forEach(function(b){b.onclick=function(){var em=b.dataset.esave,u=(S.list||[]).filter(function(x){return x.email===em})[0];var fs=fromSel(S.editSel),cur=fs.grades;
   if(!cur.length){toast(t("Kamida bitta sinfni belgilang"),1);return}b.disabled=true;
-  A.setGrades(em,cur).then(function(r){u.grades=r.grades||cur;S.edit=null;draw();toast(t("Sinflar yangilandi"))}).catch(function(e){b.disabled=false;err(e)})}});
+  A.setGrades(em,cur,fs.glang).then(function(r){u.grades=r.grades||cur;u.glang=r.glang||fs.glang;S.edit=null;draw();toast(t("Sinflar yangilandi"))}).catch(function(e){b.disabled=false;err(e)})}});
  $$("[data-ask]").forEach(function(b){b.onclick=function(){S.edit=null;S.confirm=b.dataset.ask;draw()}});
  $$("[data-cancel]").forEach(function(b){b.onclick=function(){S.confirm=null;draw()}});
  $$("[data-reset]").forEach(function(b){b.onclick=function(){b.disabled=true;A.reset(b.dataset.reset).then(function(r){b.disabled=false;showCode(r.email,r.code,t("Eski kod bekor qilindi. Yangi kod:"))}).catch(function(e){b.disabled=false;err(e)})}});

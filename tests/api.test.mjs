@@ -34,6 +34,9 @@ let [s,r]=await call("POST","/admin/login",{email:"dilfuzamavlanova446@gmail.com
 [s,r]=await call("GET","/videos",null,t9); ok(r.t03&&r["g9-t05"],"videos for both grades");
 [s,r]=await call("PUT","/admin/users/grades",{email:"t9@gmail.com",grades:[]},at); ok(s===400,"cannot clear all grades");
 [s,r]=await call("PUT","/admin/videos",{key:"g8-t07",url:"https://youtu.be/bbbbbbbbbbb"},at); ok(s===200&&r["g8-t07"],"set grade-8 video");
+[s,r]=await call("PUT","/admin/users/grades",{email:"t9@gmail.com",grades:["f8","t5r","t7"],glang:{f8:"ru",t7:"ru",f9:"uz",x:"ru"}},at); ok(s===200&&JSON.stringify(r.glang)==='{"f8":"ru"}',"per-course language only for bilingual granted courses");
+[s,r]=await call("GET","/me",null,t9); ok(r.glang&&r.glang.f8==="ru","user sees course language");
+[s,r]=await call("GET","/admin/users",null,at); ok(r.find(x=>x.email==="t9@gmail.com").glang.f8==="ru","admin list has glang");
 [s,r]=await call("PUT","/admin/users/grades",{email:"t9@gmail.com",grades:["8"]},at); ok(s===200&&r.grades.join()==="8","grade 8 access");
 [s,r]=await call("GET","/videos",null,t9); ok(r["g8-t07"]&&!r["g9-t05"]&&!r.t03,"grade-8 user sees only grade-8 videos");
 [s,r]=await call("PUT","/admin/videos",{key:"gf10-t59",url:"https://youtu.be/ccccccccccc"},at); ok(s===200&&r["gf10-t59"],"physics video key up to t59");

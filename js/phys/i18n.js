@@ -8,7 +8,7 @@ var lang="uz";try{lang=localStorage.getItem("tb-lang")||"uz"}catch(e){}
 var qm=/[?&]lang=(uz|ru)/.exec(location.search);if(qm)lang=qm[1];
 if(lang!=="ru")lang="uz";
 /* kurs o‘z tiliga ega bo‘lsa (masalan, Jahon tarixi 7-sinf — ruscha), shu til majburiy; tb-lang o‘zgarmaydi */
-var CL=null;try{if(window.PH_SUBJ&&window.PH_COURSES){var ck=localStorage.getItem(PH_SUBJ.id==="fizika"?"ph-course":"ph-course-"+PH_SUBJ.id),cc=PH_COURSES[ck];CL=cc&&cc.lang||null}}catch(e){}
+var CL=null;try{if(window.PH_COURSES){var sid=(window.PH_SUBJ&&PH_SUBJ.id)||"fizika",ck=localStorage.getItem(sid==="fizika"?"ph-course":"ph-course-"+sid),cc=PH_COURSES[ck],gl=(JSON.parse(localStorage.getItem("ph-user")||"null")||{}).glang||{};CL=cc&&(cc.lang||((gl[ck]==="uz"||gl[ck]==="ru")?gl[ck]:null))||null}}catch(e){}
 if(CL)lang=CL;else if(window.PH_SUBJ&&PH_SUBJ.langs&&PH_SUBJ.langs.indexOf(lang)<0)lang=PH_SUBJ.langs[0];
 var RU={
 "Dars rejasi":"План урока","dars":"урок","daqiqa":"минут","darsni boshlash":"начать урок","davomi":"продолжение","slaydlar":"слайды","1-dars yakuni":"Итоги 1-го урока","45 daqiqalik dars":"Урок на 45 минут","Darsni boshlash (45 daqiqa)":"Начать урок (45 минут)","Taymer ishlamoqda":"Таймер запущен","daq.":"мин","Tashkiliy qism va kirish":"Оргмомент и вступление","Yangi mavzu bayoni":"Объяснение новой темы","Interaktiv mashg‘ulot":"Интерактивное занятие","Mustahkamlash: savollar":"Закрепление: задания","O‘yin orqali mustahkamlash":"Закрепление в игре","Baholash: yakuniy test":"Оценивание: итоговый тест","Yakun va uyga vazifa":"Итоги и домашнее задание","Dars vaqti tugadi":"Время урока истекло","To‘xtatish uchun yana bosing":"Нажмите ещё раз, чтобы остановить",

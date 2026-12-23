@@ -342,7 +342,7 @@ window.addEventListener("hashchange",route);
    ========================================================= */
 var TM={left:180,total:180,run:false,iv:null};
 function tools(){var el=$("#ptools");el.hidden=false;el.className="ptools pfab";
- var T=[["lib","lib","Kutubxona"],["pen","pen","Chizish"],["timer","timer","Taymer"],["dice","dice","Kim javob beradi?"],["teams","teams","Jamoalar"],["sound",U.muted()?"mute":"sound","Ovoz"],["full","full","To‘liq ekran"],["lang",null,"Til"],["theme","theme","Rang"]].filter(function(x){return x[0]!=="lang"||(langMode()?!!otherLangCourse():SJ.langs.length>1)});
+ var T=[["lib","lib","Kutubxona"],["pen","pen","Chizish"],["timer","timer","Taymer"],["dice","dice","Kim javob beradi?"],["teams","teams","Jamoalar"],["sound",U.muted()?"mute":"sound","Ovoz"],["full","full","To‘liq ekran"],["lang",null,"Til"],["theme","theme","Rang"]].filter(function(x){return x[0]!=="lang"||(langMode()?!!otherLangCourse():SJ.langs.length>1&&!gLang(COURSE))});
  if(!PH.user.demo)T.push(["out","out","Chiqish"]);
  el.innerHTML='<div class="fab-ring" aria-hidden="true"></div>'+T.map(function(x,k){return '<button class="fab-it" data-tl="'+x[0]+'" style="--i:'+k+'" aria-label="'+tr(x[2])+'">'+(x[1]?ic(x[1]):'<span class="tl-lang">'+(RU?"UZ":"RU")+'</span>')+'<span class="fab-l">'+tr(x[2])+'</span></button>'}).join("")+
   '<button class="fab-ball" id="fabBall" aria-label="'+tr("Asboblar")+'">'+ic("plus")+'<span class="tl-timer" id="miniT" hidden></span></button>';
@@ -482,6 +482,8 @@ function api(path){var h={},tok=U.store("tb-token");if(tok)h.authorization="Bear
 function myCourses(){var g=(PH.user&&PH.user.grades)||[];return PH_ORDER.filter(function(id){return g.indexOf(id)>=0})}
 /* ruscha va o‘zbekcha darsliklar alohida kurs: til tugmasi faqat ikkala tilga ruxsat bo‘lsa ko‘rinadi */
 function cLang(c){return (c&&c.lang)||"uz"}
+/* admin ikki tilli kursga (fizika) faqat bitta tilni ochgan bo‘lsa — shu til majburiy */
+function gLang(c){var m=(PH.user&&PH.user.glang)||{};return c&&!c.lang&&(m[c.id]==="uz"||m[c.id]==="ru")?m[c.id]:null}
 function langMode(){return PH_ORDER.some(function(id){return PH_COURSES[id]&&PH_COURSES[id].lang})}
 function langCourses(){if(!langMode()||!COURSE)return myCourses();var L=cLang(COURSE);return myCourses().filter(function(id){return cLang(PH_COURSES[id])===L})}
 function otherLangCourse(){if(!langMode()||!COURSE)return null;var L=cLang(COURSE),m=myCourses().filter(function(id){return cLang(PH_COURSES[id])!==L});if(!m.length)return null;var s=m.filter(function(id){return PH_COURSES[id].grade===COURSE.grade});return s[0]||m[0]}
@@ -489,7 +491,7 @@ function pickCourse(){var mine=myCourses(),st=U.store(CKEY);if(st&&mine.indexOf(
  return PH_COURSES[mine.indexOf("f10")>=0?"f10":(mine[0]||PH_ORDER[0])]}
 function switchCourse(id){if(COURSE&&COURSE.id===id)return;U.store(CKEY,id);location.hash="";location.reload()}
 function start(user){PH.user=user;COURSE=pickCourse();
- var wl=COURSE.lang||(SJ.langs.indexOf(PL.lang)>=0?PL.lang:SJ.langs[0]),lf=0;try{lf=+sessionStorage.getItem("ph-lfix")||0}catch(e){}
+ var wl=COURSE.lang||gLang(COURSE)||(SJ.langs.indexOf(PL.lang)>=0?PL.lang:SJ.langs[0]),lf=0;try{lf=+sessionStorage.getItem("ph-lfix")||0}catch(e){}
  if(wl!==PL.lang&&lf<2){try{sessionStorage.setItem("ph-lfix",lf+1)}catch(e){}U.store(CKEY,COURSE.id);location.reload();return}
  try{sessionStorage.removeItem("ph-lfix")}catch(e){}
  document.documentElement.setAttribute("data-course",COURSE.id);
@@ -513,7 +515,7 @@ fetch(API+"/health",{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;
  if(!U.store("tb-token")){location.replace("index.html");return}
  api("/me").then(function(me){var g=me.grades||[],admin=me.role==="admin";
   if(!admin&&!g.some(function(x){return PH_COURSES[x]})){U.store("ph-user",null);location.replace("index.html");return}
-  var u={email:me.email,admin:admin,grades:admin?Object.keys(PH_COURSES).concat(["8","9","11"]):g};
+  var u={email:me.email,admin:admin,grades:admin?Object.keys(PH_COURSES).concat(["8","9","11"]):g,glang:admin?{}:(me.glang||{})};
   U.store("ph-user",JSON.stringify(u));start(u)})
  .catch(function(e){if(e.status===401||e.status===403){U.store("tb-token",null);U.store("ph-user",null);location.replace("index.html")}else offlineStart()})
 }).catch(offlineStart);
