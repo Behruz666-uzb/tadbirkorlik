@@ -128,7 +128,7 @@ var SECDEF=[
  {id:"theory",t:"Nazariya",ic:"theory",has:function(t){return t.theory&&t.theory.length}},
  {id:"sim",t:SJ.sec.sim||"Simulyator",ic:SJ.sec.simIc||"sim",has:function(t){return t.sims&&t.sims.length}},
  {id:"film",t:"Multfilm",ic:"film",has:function(t){return t.film&&PH.FILMS[t.film.art]}},
- {id:"video",t:"Video dars",ic:"video",has:function(){return true}},
+ {id:"video",t:"Video dars",ic:"video",has:function(t){return SJ.id!=="ozbek"||!!t.video}},
  {id:"problems",t:SJ.sec.problems||"Masalalar",ic:SJ.sec.probIc||"calc",has:function(t){return t.problems&&t.problems.length}},
  {id:"games",t:"O‘yinlar",ic:"game",has:function(t){return t.games&&t.games.length}},
  {id:"test",t:"Yakuniy test",ic:"test",has:function(t){return t.test&&t.test.length}}
