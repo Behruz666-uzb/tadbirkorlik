@@ -105,3 +105,14 @@
 @media (max-height:820px) and (min-width:861px){.ru-os{padding:1rem 0 .8rem}.ru-st{margin:.7rem auto;padding:1.2rem 1.8rem 1.8rem}.ru-sx{padding:.7rem 0 .4rem;font-size:clamp(1.4rem,2.4vw,2.3rem)}}
 .oz:has(.ru-sx):not(:has(.pt.cur)) .oz-opts.sx{display:none}
 @media (max-height:820px) and (min-width:861px){.oz:has(.ru-os),.oz:has(.ru-st),.oz:has(.ru-sx){gap:.5rem;padding:.8rem 1.1rem}.ru-key{margin:.1rem 0}.oz-opts.st5{margin-top:1rem}.oz-opts.st5 button{padding:.45rem 1.1rem}}
+
+/* 8 класс: связь слов, знаки препинания, обособленные обороты */
+.ru-sv{position:relative;display:flex;flex-wrap:nowrap;justify-content:center;align-items:flex-end;gap:2.4rem;padding:4.6rem 0 1rem;font-size:clamp(1.8rem,3.6vw,3.7rem);font-weight:800}.ru-sv svg{position:absolute;inset:0;pointer-events:none}.ru-sv path{fill:none;stroke:var(--amber);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1600;stroke-dashoffset:1600}.ru-sv.d path{stroke-dashoffset:0;transition:stroke-dashoffset 1.1s}
+.ru-sv em{position:absolute;font-style:normal;color:var(--amber);font-size:.8em;line-height:1;opacity:0}.ru-sv.d em{opacity:1}
+.ru-sv button{padding:.18em .55em;border-radius:.35em;border:3px solid var(--line2);background:var(--panel2);color:var(--text);font:inherit}.ru-sv .m{border-color:var(--amber);background:color-mix(in srgb,var(--amber) 18%,transparent)}.ru-sv .no{background:#c23a31;color:#fff}
+.sv3 small{display:block;font-size:.72em;font-weight:600;opacity:.8}.sv3 button:disabled:not(.ok){opacity:.45}
+.ru-pk{padding:1.8rem 1rem 1.4rem;text-align:center;font-size:clamp(1.6rem,3.1vw,3.2rem);font-weight:800;line-height:1.75}.ru-pk .sg{display:inline-block;min-width:1.35em;margin:0 .12em;padding:0 .2em;border-radius:.28em;border:3px dashed var(--line2);font-style:normal;text-align:center;line-height:1.25;color:transparent;transition:.3s}.ru-pk .cur{border-color:var(--amber);background:color-mix(in srgb,var(--amber) 22%,transparent);color:var(--amber)}
+.ru-pk .d{min-width:0;margin:0;padding:0 .06em;border-color:transparent;color:var(--amber)}.ru-pk .d.sp{margin:0 0 0 .22em}.ru-pk .z{padding:0;border:0}
+.oz:has(.ru-sv.z) .sv3{display:none}.oz-opts.pk button{--k:var(--line2);min-width:5rem;font-size:clamp(1.6rem,2.5vw,2.6rem);font-weight:900;line-height:1.2;border-color:var(--line2)}.oz-opts.pk .nz{font-size:clamp(1.1rem,1.6vw,1.6rem)}
+.ru-ob .in{background:color-mix(in srgb,var(--tq) 26%,transparent)}.ru-ob u{text-decoration:none;color:var(--amber);font-weight:900}
+@media (max-height:820px) and (min-width:861px){.oz:has(.ru-sv),.oz:has(.ru-pk){gap:.5rem;padding:.8rem 1.1rem}.ru-sv{padding:3.6rem 0 .5rem;font-size:clamp(1.6rem,3vw,3rem)}.ru-pk{padding:.6rem .6rem .4rem;font-size:clamp(1.4rem,2.5vw,2.5rem)}}

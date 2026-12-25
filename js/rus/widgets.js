@@ -9,6 +9,7 @@
      vybor — выбор ответа с пояснением; redaktor — найти ошибку в тексте; chleny — члены предложения; znakbsp — знак между частями
      slitno — слитно / раздельно / через дефис; fishing — опасные сообщения; dokument — собрать деловой документ
      skhema — главная и придаточная части; osnovy — найти подлежащее и сказуемое; stil — стиль речи
+     svyaz — связь слов в словосочетании; punkt — поставить знаки; oborot — найти обособленный оборот
    ========================================================= */
 (function(){
 "use strict";
@@ -176,6 +177,41 @@ S.stil=function(host,cfg){var Q=cfg.items,i=0,ok=0,Z=[["н","научный","#3
   host.innerHTML='<div class="oz">'+bar(i,Q.length,ok)+'<div class="ru-st" id="oP"><p>'+q[0]+'</p><em></em></div><div class="oz-opts st5">'+Z.map(function(z){return '<button data-z="'+z[0]+'" style="--k:'+z[2]+'">'+z[1]+'</button>'}).join("")+'</div><div class="ru-hint" id="oH"></div><div class="oz-nx" id="oX"></div></div>';
   $$("[data-z]",host).forEach(function(b){b.onclick=function(){if(b.dataset.z===q[1]){var z=Z.filter(function(y){return y[0]===q[1]})[0];b.classList.add("ok");if(!miss){ok++;U.teams.add(undefined,1)}U.ok();var p=$("#oP",host);p.style.setProperty("--k",z[2]);p.classList.add("d");$("em",p).textContent=z[1];$$("[data-z]",host).forEach(function(y){y.disabled=true});$("#oH",host).innerHTML=ic("bulb")+'<span>'+q[2]+'</span>';next(host,function(){i++;show()},i===Q.length-1)}
    else{miss=true;b.classList.add("no");b.disabled=true;U.no();$("#oH",host).innerHTML=ic("bulb")+'<span>Где так говорят? Кому? Зачем?</span>'}}})}
+ show();return function(){}};
+
+/* ---------- 17) Связь слов: "загадочные каньоны=|с|вопрос" (= главное слово; с|у|п) — найти главное слово, затем вид связи ---------- */
+S.svyaz=function(host,cfg){var Q=cfg.items,i=0,ok=0,vid=/\|[игн]\|/.test(Q[0]),Z=vid?[["и","именное","главное — имя","#3d7fd9"],["г","глагольное","главное — глагол","#c2540c"],["н","наречное","главное — наречие","#17804f"]]:[["с","согласование","какой? чей?","#3d7fd9"],["у","управление","кого? чего? чем?","#c2540c"],["п","примыкание","как? где? когда?","#17804f"]];
+ function show(){if(i>=Q.length)return done(host,ok,Q.length,function(){i=ok=0;show()});
+  var z=Q[i].split("|"),w=z[0].split(" "),g=w.filter(function(x){return /=/.test(x)})[0],first=w[0]===g,G=g.replace("=",""),D=w.filter(function(x){return x!==g}).join(" "),miss=false,st=0;
+  var a='<button data-k="g" class="cw">'+G+'</button>',b='<button data-k="d" class="cw">'+D+'</button>';
+  host.innerHTML='<div class="oz">'+bar(i,Q.length,ok)+'<div class="ru-sv" id="oP"><svg aria-hidden="true"><path/></svg><em id="oE"></em>'+(first?a+b:b+a)+'</div><div class="ru-ask" id="oA">Нажмите на <b>главное</b> слово</div><div class="oz-opts st5 sv3">'+Z.map(function(q){return '<button data-z="'+q[0]+'" disabled style="--k:'+q[3]+'">'+q[1]+'<small>'+q[2]+'</small></button>'}).join("")+'</div><div class="ru-hint" id="oH"></div><div class="oz-nx" id="oX"></div></div>';
+  function bad(e,t){miss=true;U.no();e.classList.remove("no");void e.offsetWidth;e.classList.add("no");setTimeout(function(){e.classList.remove("no")},500);$("#oH",host).innerHTML=ic("bulb")+'<span>'+t+'</span>'}
+  function arrow(){var p=$("#oP",host),x=$("[data-k=g]",host),y=$("[data-k=d]",host),X=x.offsetLeft+x.offsetWidth/2,Y=y.offsetLeft+y.offsetWidth/2,T=x.offsetTop-6,s=$("svg",p),h=T-34;s.setAttribute("width",p.clientWidth);s.setAttribute("height",p.clientHeight);$("path",s).setAttribute("d","M"+X+" "+T+"V"+h+"H"+Y+"V"+T+"m-11 -15l11 15l11 -15");p.classList.add("d");var e=$("#oE",host);e.textContent="×";e.style.left=(X+16)+"px";e.style.top=(T-40)+"px"}
+  $$("[data-k]",host).forEach(function(e){e.onclick=function(){if(st)return;if(e.dataset.k==="g"){st=1;e.classList.add("m");U.ok();arrow();$("#oA",host).innerHTML=vid?'Какое это <b>словосочетание</b>?':'Какой <b>вид связи</b>?';$("#oH",host).innerHTML="";$$("[data-z]",host).forEach(function(q){q.disabled=false})}else bad(e,"От главного слова задаём вопрос к зависимому.")}});
+  $$("[data-z]",host).forEach(function(e){e.onclick=function(){if(st!==1)return;if(e.dataset.z===z[1]){st=2;e.classList.add("ok");if(!miss){ok++;U.teams.add(undefined,1)}U.ok();$$("[data-z]",host).forEach(function(q){q.disabled=true});$("#oA",host).innerHTML="Верно: <b>"+Z.filter(function(q){return q[0]===z[1]})[0][1]+"</b>";$("#oP",host).classList.add("z");$("#oH",host).innerHTML=ic("bulb")+'<span>'+z[2]+'</span>';next(host,function(){i++;show()},i===Q.length-1)}
+   else bad(e,vid?"Какая часть речи главное слово?":"Измените главное слово. Меняется ли зависимое? Требует ли главное падежа?")}})}
+ show();return function(){}};
+
+/* ---------- 18) Поставьте знаки: "Всё{:} и лес{,} и река {—} спит.#пояснение" ("_" — знака нет) ---------- */
+S.punkt=function(host,cfg){var Q=cfg.items,i=0,ok=0,tot=0;
+ function show(){if(i>=Q.length)return done(host,ok,tot,function(){i=ok=tot=0;show()});
+  var z=Q[i].split("#"),V=[],j=0,miss=false,h=z[0].replace(/( ?)\{([^}]*)\}/g,function(m,sp,v){V.push(v);return '<i class="sg'+(sp&&v!=="_"?" sp":"")+'">?</i>'});tot+=V.length;
+  var O=[];V.concat([",","—",":","_"]).forEach(function(v){if(O.indexOf(v)<0&&(V.indexOf(v)>=0||O.length<4))O.push(v)});O=U.shuffle(O);
+  host.innerHTML='<div class="oz">'+bar(i,Q.length,ok)+'<div class="ru-pk" id="oS">'+h+'</div><div class="ru-ask" id="oA"></div><div class="oz-opts st5 pk">'+O.map(function(v){return '<button data-z="'+O.indexOf(v)+'"'+(v==="_"?' class="nz"':'')+'>'+(v==="_"?"знак не нужен":v)+'</button>'}).join("")+'</div><div class="ru-hint" id="oH"></div><div class="oz-nx" id="oX"></div></div>';
+  function ask(){$$(".sg",host).forEach(function(e,k){e.classList.toggle("cur",k===j)});$("#oA",host).textContent=j<V.length?"Какой знак здесь нужен?":"Все знаки на месте!"}ask();
+  $$("[data-z]",host).forEach(function(b){b.onclick=function(){if(j>=V.length)return;var v=O[+b.dataset.z];if(v===V[j]){if(!miss)ok++;miss=false;U.ok();var e=$$(".sg",host)[j];e.classList.add("d");e.textContent=v==="_"?"":v;if(v==="_")e.classList.add("z");j++;ask();if(j>=V.length){U.teams.add(undefined,1);$$("[data-z]",host).forEach(function(y){y.disabled=true});$("#oH",host).innerHTML=ic("bulb")+'<span>'+(z[1]||"Верно!")+'</span>';next(host,function(){i++;show()},i===Q.length-1)}}
+   else{miss=true;U.no();b.classList.remove("no");void b.offsetWidth;b.classList.add("no");setTimeout(function(){b.classList.remove("no")},500);$("#oH",host).innerHTML=ic("bulb")+'<span>Прочитайте вслух: где пауза и какой у голоса тон?</span>'}}})}
+ show();return function(){}};
+
+/* ---------- 19) Найдите оборот: "Река, [сверкая на солнце], текла.#пояснение" — нажать первое и последнее слово ---------- */
+S.oborot=function(host,cfg){var Q=cfg.items,i=0,ok=0;
+ function show(){if(i>=Q.length)return done(host,ok,Q.length,function(){i=ok=0;show()});
+  var z=Q[i].split("#"),t=z[0],s=-1,e=-1,W=t.replace(/, \[/g," [").replace(/\],/g,"]").split(" ").map(function(x,k){if(/\[/.test(x))s=k;if(/\]/.test(x))e=k;return x.replace(/[\[\]]/g,"")}),pre=/, \[/.test(t),post=/\],/.test(t),st=0,er=0;
+  host.innerHTML='<div class="oz">'+bar(i,Q.length,ok)+'<div class="ru-os ru-ob">'+W.map(function(x,k){return '<button data-w="'+k+'">'+x+'</button>'}).join(" ")+'</div><div class="ru-ask" id="oA">Нажмите на <b>первое</b> слово, которое нужно выделить</div><div class="ru-hint" id="oH"></div><div class="oz-nx" id="oX"></div></div>';
+  var B=$$("[data-w]",host);
+  function fin(){B.forEach(function(b,k){b.disabled=true;if(k>=s&&k<=e)b.classList.add("in")});if(pre)B[s-1].insertAdjacentHTML("beforeend",'<u>,</u>');if(post)B[e].insertAdjacentHTML("beforeend",'<u>,</u>');if(er<2){ok++;U.teams.add(undefined,1)}$("#oA",host).innerHTML="Оборот найден, запятые на месте!";$("#oH",host).innerHTML=ic("check")+'<span>'+(z[1]||"Верно!")+'</span>';next(host,function(){i++;show()},i===Q.length-1)}
+  B.forEach(function(b,k){b.onclick=function(){if(k===(st?e:s)){U.ok();b.classList.add("in");if(!st&&s!==e){st=1;$("#oA",host).innerHTML='Теперь нажмите на <b>последнее</b> слово';return}fin()}
+   else{er++;U.no();b.classList.remove("no");void b.offsetWidth;b.classList.add("no");setTimeout(function(){b.classList.remove("no")},500);if(er>1)$("#oH",host).innerHTML=ic("bulb")+'<span>Прочитайте вслух: какую часть можно убрать, и предложение останется понятным?</span>'}}})}
  show();return function(){}};
 
 /* ---------- рисунок на главной: школьная доска, раскрытая тетрадь, буквы ---------- */
