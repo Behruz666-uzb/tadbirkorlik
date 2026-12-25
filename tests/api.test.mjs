@@ -59,7 +59,7 @@ let [s,r]=await call("POST","/admin/login",{email:"dilfuzamavlanova446@gmail.com
 [s,r]=await call("GET","/admin/users",null,at); ok(r.find(x=>x.email==="teacher@gmail.com").grades.join()==="11","default grade 11");
 mem.set("users",JSON.stringify(Object.assign(JSON.parse(mem.get("users")),{"old@gmail.com":{note:"",salt:"aa",hash:"bb",v:0}})));
 [s,r]=await call("GET","/admin/users",null,at); ok(r.find(x=>x.email==="old@gmail.com").grades.join()==="11","legacy user without grades → 11");
-[s,r]=await call("POST","/login",{email:"dilfuzamavlanova446@gmail.com",code:PW}); ok(r.grades&&r.grades.join()==="8,9,11,f8,f9,f10,t5r,t6,t7,t7r,t8,t10,t11,j7,j8,j10,j11,o8,r7","admin gets all grades");
+[s,r]=await call("POST","/login",{email:"dilfuzamavlanova446@gmail.com",code:PW}); ok(r.grades&&r.grades.join()==="8,9,11,f8,f9,f10,t5r,t6,t7,t7r,t8,t10,t11,j7,j8,j10,j11,o8,r7,r11","admin gets all grades");
 [s,r]=await call("DELETE","/admin/users?email=teacher@gmail.com",null,at); ok(s===200,"delete");
 [s,r]=await call("POST","/admin/password",{old:PW,new:"short"},at); ok(s===400,"weak pw");
 [s,r]=await call("POST","/admin/password",{old:PW,new:"NewPass12345"},at); ok(s===200&&r.token,"change pw"); const at2=r.token;

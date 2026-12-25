@@ -6,6 +6,7 @@
      obraz   — конструктор: [глагол, форма-основа, основа, суффикс, окончание, [ложные], пояснение]
      razbor  — морфологический разбор по шагам: [предложение, [[признак, верно, ложно…]…]]
      cepochka — пары карточек
+     vybor — выбор ответа с пояснением; redaktor — найти ошибку в тексте; chleny — члены предложения; znakbsp — знак между частями
    ========================================================= */
 (function(){
 "use strict";
@@ -79,6 +80,44 @@ S.cepochka=function(host,cfg){var I=cfg.items;
   $$("[data-a]",host).forEach(function(b){b.onclick=function(){$$("[data-a]",host).forEach(function(x){x.classList.remove("on")});b.classList.add("on");sel=b;U.flip()}});
   $$("[data-b]",host).forEach(function(b){b.onclick=function(){if(!sel)return;if(sel.dataset.a===b.dataset.b){[sel,b].forEach(function(x){x.classList.add("ok");x.classList.remove("on");x.disabled=true});sel=null;left--;U.ok();if(!left)setTimeout(function(){if(host.isConnected)done(host,Math.max(0,I.length-sh),I.length,draw)},700)}else{sh++;U.no();b.classList.remove("no");void b.offsetWidth;b.classList.add("no");setTimeout(function(){b.classList.remove("no")},450)}}})})();
  return function(){}};
+
+/* ---------- 7) Выбор ответа с объяснением: [вопрос, верно, неверно, неверно, пояснение] ---------- */
+S.vybor=function(host,cfg){var Q=cfg.items,i=0,ok=0;
+ function show(){if(i>=Q.length)return done(host,ok,Q.length,function(){i=ok=0;show()});
+  var q=Q[i],o=U.shuffle([1,2,3]),miss=false,sh=q.slice(1,4).join("").length<66;
+  host.innerHTML='<div class="oz">'+bar(i,Q.length,ok)+'<div class="ru-vq">'+q[0]+'</div><div class="oz-opts '+(sh?"three":"one")+'">'+o.map(function(k){return '<button data-o="'+k+'">'+q[k]+'</button>'}).join("")+'</div><div class="ru-hint" id="oH"></div><div class="oz-nx" id="oX"></div></div>';
+  $$("[data-o]",host).forEach(function(b){b.onclick=function(){if(b.dataset.o==="1"){b.classList.add("ok");if(!miss){ok++;U.teams.add(undefined,1)}U.ok();$$("[data-o]",host).forEach(function(y){y.disabled=true});$("#oH",host).innerHTML=q[4]?ic("bulb")+'<span>'+q[4]+'</span>':ic("check")+'<span>Верно!</span>';next(host,function(){i++;show()},i===Q.length-1)}else{miss=true;b.classList.add("no");b.disabled=true;U.no();$("#oH",host).innerHTML=ic("reset")+'<span>Подумайте ещё раз</span>'}}})}
+ show();return function(){}};
+
+/* ---------- 8) Редактор: найти ошибку в предложении. "текст {верно|ошибка} текст#пояснение" ---------- */
+S.redaktor=function(host,cfg){var Q=cfg.items,i=0,ok=0;
+ function show(){if(i>=Q.length)return done(host,ok,Q.length,function(){i=ok=0;show()});
+  var q=Q[i].split("#"),m=/^(.*?)\{([^|}]*)\|([^}]*)\}(.*)$/.exec(q[0]),tr=0,fin=false;
+  function W(s,e){return s.split(/\s+/).filter(Boolean).map(function(w){return /^[.,!?:;—–-]+$/.test(w)?'<i>'+w+'</i>':'<button'+(e?' class="e"':'')+'>'+w+'</button>'}).join(" ")}
+  host.innerHTML='<div class="oz">'+bar(i,Q.length,ok)+'<div class="ru-red"><div class="ru-pen">'+ic("pen")+'<span>'+(cfg.hint||'Нажмите на слово с ошибкой')+'</span></div><p>'+W(m[1])+' <span class="bad" id="oE"><em>'+m[2]+'</em>'+W(m[3],1)+'</span> '+W(m[4])+'</p></div><div class="ru-hint" id="oH"></div><div class="oz-nx" id="oX"></div></div>';
+  $$(".ru-red button",host).forEach(function(b){b.onclick=function(){if(fin)return;if(b.classList.contains("e")){fin=true;if(!tr){ok++;U.teams.add(undefined,1)}U.ok();$("#oE",host).classList.add("fix");$("#oH",host).innerHTML=ic("check")+'<span>'+(q[1]||"Верно!")+'</span>';$$(".ru-red button",host).forEach(function(y){y.disabled=true});next(host,function(){i++;show()},i===Q.length-1)}
+   else{tr++;U.no();b.classList.add("mis");setTimeout(function(){b.classList.remove("mis")},500);if(tr>1){$("#oH",host).innerHTML=ic("bulb")+'<span>Подсказка: '+(q[1]||"")+'</span>'}if(tr>2)$("#oE",host).classList.add("hot")}}})}
+ show();return function(){}};
+
+/* ---------- 9) Члены предложения: "p:дом s:стоит o:… d:… b:…" ("_" внутри — пробел) ---------- */
+var CH={p:["подлежащее","#3d9be0"],s:["сказуемое","#e2574c"],d:["дополнение","#e5a52f"],o:["определение","#8a5fd0"],b:["обстоятельство","#35b27a"]};
+S.chleny=function(host,cfg){var Q=cfg.items,i=0,ok=0,tot=0;
+ function show(){if(i>=Q.length)return done(host,ok,tot,function(){i=ok=tot=0;show()});
+  var P=Q[i].split(" ").map(function(x){return [x.charAt(0),x.slice(2).replace(/_/g," ")]}),j=0,miss=false,ord=P.map(function(_,k){return k}).sort(function(x,y){var r={p:0,s:1};x=[r[P[x][0]]==null?2:r[P[x][0]],x];y=[r[P[y][0]]==null?2:r[P[y][0]],y];return x[0]-y[0]||x[1]-y[1]});tot+=P.length;
+  host.innerHTML='<div class="oz">'+bar(i,Q.length,ok)+'<div class="ru-ch">'+P.map(function(p){return '<span class="cw"><b>'+p[1]+'</b><i></i></span>'}).join("")+'</div><div class="ru-ask" id="oA"></div><div class="oz-opts five">'+["p","s","d","o","b"].map(function(k){return '<button data-k="'+k+'" style="--k:'+CH[k][1]+'">'+CH[k][0]+'<i class="ln '+k+'"></i></button>'}).join("")+'</div><div class="oz-nx" id="oX"></div></div>';
+  function ask(){$$(".cw",host).forEach(function(e,k){e.classList.toggle("cur",j<P.length&&k===ord[j])});$("#oA",host).innerHTML=j<P.length?'Чем является <b>«'+P[ord[j]][1]+'»</b>?':'Готово! Предложение разобрано.'}
+  ask();
+  $$("[data-k]",host).forEach(function(b){b.onclick=function(){if(j>=P.length)return;var p=P[ord[j]];if(b.dataset.k===p[0]){if(!miss)ok++;miss=false;U.ok();var e=$$(".cw",host)[ord[j]];e.classList.add("d");e.style.setProperty("--k",CH[p[0]][1]);$("i",e).className="ln "+p[0];j++;ask();if(j>=P.length){U.teams.add(undefined,1);$$("[data-k]",host).forEach(function(y){y.disabled=true});next(host,function(){i++;show()},i===Q.length-1)}}
+   else{miss=true;U.no();b.classList.remove("no");void b.offsetWidth;b.classList.add("no");setTimeout(function(){b.classList.remove("no")},500)}}})}
+ show();return function(){}};
+
+/* ---------- 10) Знак между частями сложного предложения: [часть, часть, знак, пояснение] ---------- */
+S.znakbsp=function(host,cfg){var Q=cfg.items,i=0,ok=0,Z=[",",";",":","—"],N={",":"запятая",";":"точка с запятой",":":"двоеточие","—":"тире"};
+ function show(){if(i>=Q.length)return done(host,ok,Q.length,function(){i=ok=0;show()});
+  var q=Q[i],miss=false;
+  host.innerHTML='<div class="oz">'+bar(i,Q.length,ok)+'<div class="ru-bsp" id="oP"><b>'+q[0]+'</b><em>?</em><b>'+q[1]+'</b></div><div class="oz-opts four zn">'+Z.map(function(z){return '<button data-z="'+z+'" style="--k:var(--pk)"><u>'+z+'</u><small>'+N[z]+'</small></button>'}).join("")+'</div><div class="ru-hint" id="oH"></div><div class="oz-nx" id="oX"></div></div>';
+  $$("[data-z]",host).forEach(function(b){b.onclick=function(){if(b.dataset.z===q[2]){b.classList.add("ok");if(!miss){ok++;U.teams.add(undefined,1)}U.ok();$("#oP em",host).textContent=q[2];$("#oP",host).classList.add("done");$$("[data-z]",host).forEach(function(y){y.disabled=true});$("#oH",host).innerHTML=ic("check")+'<span>'+q[3]+'</span>';next(host,function(){i++;show()},i===Q.length-1)}else{miss=true;b.classList.add("no");b.disabled=true;U.no();$("#oH",host).innerHTML=ic("bulb")+'<span>Какой союз можно вставить: и, а, если, потому что, поэтому?</span>'}}})}
+ show();return function(){}};
 
 /* ---------- рисунок на главной: школьная доска, раскрытая тетрадь, буквы ---------- */
 if(window.PH_SUBJ)PH_SUBJ.hero=function(){var L=[["Щ",70,78,"#ffd75e",-8],["Ы",148,52,"#ff7a6b",6],["Ъ",404,54,"#7cc4ff",-6],["Ж",462,96,"#8fe3a8",9],["Ё",58,164,"#8fe3a8",7],["Э",470,184,"#ffd75e",-9]],i,h='<svg class="hero-art" viewBox="0 0 520 300" aria-hidden="true"><defs><clipPath id="ruc"><rect x="8" y="4" width="504" height="292" rx="26"/></clipPath><linearGradient id="rub" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d4a3a"/><stop offset="1" stop-color="#0d261e"/></linearGradient></defs><g clip-path="url(#ruc)"><rect width="520" height="300" fill="url(#rub)"/>';
