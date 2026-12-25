@@ -33,7 +33,7 @@ window.TBAuth={
 };
 var ECON=["8","9","11"];
 /* boshqa fanlar: sahifa va unga tegishli sinflar */
-var SUBJ_PAGES={fizika:{href:"fizika.html",g:["f8","f9","f10"]},tarix:{href:"tarix.html",g:["t5r","t6","t7","t7r","t8","t10","t11"]},jahon:{href:"jahon.html",g:["j7","j8","j10","j11"]},ozbek:{href:"ozbek.html",g:["o8"]},rus:{href:"rus.html",g:["r6","r7","r8","r9","r10","r11"]},lit:{href:"lit.html",g:["l10","l11"]}};
+var SUBJ_PAGES={fizika:{href:"fizika.html",g:["f8","f9","f10"]},tarix:{href:"tarix.html",g:["t5r","t6","t7","t7r","t8","t10","t11"]},jahon:{href:"jahon.html",g:["j7","j8","j10","j11"]},ozbek:{href:"ozbek.html",g:["o8"]},rus:{href:"rus.html",g:["r6","r7","r8","r9","r10","r11"]},lit:{href:"lit.html",g:["l9","l10","l11"]}};
 function subjOf(me){var all=me.grades||[],admin=me.role==="admin";return Object.keys(SUBJ_PAGES).filter(function(k){return admin||SUBJ_PAGES[k].g.some(function(x){return all.indexOf(x)>=0})})}
 function subjGate(me,econ){TB.gate("none");var g=$("gSubject");g.hidden=false;var mine=subjOf(me),hasEcon=me.role==="admin"||(me.grades||[]).some(function(x){return ECON.indexOf(x)>=0});
  Array.prototype.forEach.call(g.querySelectorAll("[data-subj]"),function(b){var s=b.getAttribute("data-subj"),sm=b.querySelector("small"),own=s==="iqtisod"?ECON:SUBJ_PAGES[s].g;
