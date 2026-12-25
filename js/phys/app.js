@@ -128,7 +128,7 @@ var SECDEF=[
  {id:"theory",t:"Nazariya",ic:"theory",has:function(t){return t.theory&&t.theory.length}},
  {id:"sim",t:SJ.sec.sim||"Simulyator",ic:SJ.sec.simIc||"sim",has:function(t){return t.sims&&t.sims.length}},
  {id:"film",t:"Multfilm",ic:"film",has:function(t){return t.film&&PH.FILMS[t.film.art]}},
- {id:"video",t:"Video dars",ic:"video",has:function(t){return SJ.id!=="ozbek"||!!t.video}},
+ {id:"video",t:"Video dars",ic:"video",has:function(t){return (SJ.id!=="ozbek"&&SJ.id!=="rus")||!!t.video}},
  {id:"problems",t:SJ.sec.problems||"Masalalar",ic:SJ.sec.probIc||"calc",has:function(t){return t.problems&&t.problems.length}},
  {id:"games",t:"O‘yinlar",ic:"game",has:function(t){return t.games&&t.games.length}},
  {id:"test",t:"Yakuniy test",ic:"test",has:function(t){return t.test&&t.test.length}}
@@ -427,10 +427,10 @@ function teamsM(){var M=U.modal(tr("Jamoalar"),'<div class="tmm"><label class="t
  $("#tmOn").onchange=function(){U.teams.toggle(this.checked)};$("#tnA").oninput=function(){U.teams.rename(0,this.value)};$("#tnB").oninput=function(){U.teams.rename(1,this.value)};$("#tmZ").onclick=function(){U.teams.reset()}}
 
 /* ---------- fan tanlash ---------- */
-var SUBJ=[{id:"iqtisod",t:"Iqtisodiyot",grades:["8","9","11"],href:"index.html",ic:"lib",c:"#f4b73f"},{id:"fizika",t:"Fizika",grades:["f8","f9","f10"],href:"fizika.html",ic:"atom",c:"#22d3ee"},{id:"tarix",t:"O‘zbekiston tarixi",grades:["t5r","t6","t7","t7r","t8","t10","t11"],href:"tarix.html",ic:"scroll",c:"#e8794a"},{id:"jahon",t:"Jahon tarixi",grades:["j7","j8","j10","j11"],href:"jahon.html",ic:"globe",c:"#38c3d3"},{id:"ozbek",t:"O‘zbek tili",grades:["o8"],href:"ozbek.html",ic:"book",c:"#e0559a"}];
+var SUBJ=[{id:"iqtisod",t:"Iqtisodiyot",grades:["8","9","11"],href:"index.html",ic:"lib",c:"#f4b73f"},{id:"fizika",t:"Fizika",grades:["f8","f9","f10"],href:"fizika.html",ic:"atom",c:"#22d3ee"},{id:"tarix",t:"O‘zbekiston tarixi",grades:["t5r","t6","t7","t7r","t8","t10","t11"],href:"tarix.html",ic:"scroll",c:"#e8794a"},{id:"jahon",t:"Jahon tarixi",grades:["j7","j8","j10","j11"],href:"jahon.html",ic:"globe",c:"#38c3d3"},{id:"ozbek",t:"O‘zbek tili",grades:["o8"],href:"ozbek.html",ic:"book",c:"#e0559a"},{id:"rus",t:"Rus tili",grades:["r7"],href:"rus.html",ic:"pen",c:"#5fcf8e"}];
 function subjects(){var u=PH.user||{},g=u.grades||[];if(window.PH_PAKET)return [];return SUBJ.filter(function(s){return u.demo||u.admin||s.grades.some(function(x){return g.indexOf(x)>=0})})}
 function pickSubject(){var M=U.modal(tr("Fan tanlang"),'<div class="subj">'+subjects().map(function(s){return '<a class="subj-c" href="'+s.href+'" style="--c:'+s.c+'">'+ic(s.ic,"big")+'<b>'+tr(s.t)+'</b></a>'}).join("")+'</div>');
- $$(".subj-c",M.el).forEach(function(a){a.addEventListener("click",function(){try{sessionStorage.setItem("tb-subj",{"fizika.html":"fizika","tarix.html":"tarix","jahon.html":"jahon","ozbek.html":"ozbek"}[a.getAttribute("href")]||"iqtisod")}catch(e){}})})}
+ $$(".subj-c",M.el).forEach(function(a){a.addEventListener("click",function(){try{sessionStorage.setItem("tb-subj",{"fizika.html":"fizika","tarix.html":"tarix","jahon.html":"jahon","ozbek.html":"ozbek","rus.html":"rus"}[a.getAttribute("href")]||"iqtisod")}catch(e){}})})}
 
 /* =========================================================
    OFLAYN REJIM (internetsiz ishlash) — sw.js bilan MessageChannel orqali

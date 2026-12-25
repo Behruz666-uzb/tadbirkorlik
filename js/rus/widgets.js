@@ -1,0 +1,92 @@
+/* =========================================================
+   Русский язык — тренажёры (PH.SIMS, раздел «Практика») и рисунок на главной
+     propusk — вставить букву / выбрать написание: "чита{ют|ят}#подсказка" ("_" — буквы нет)
+     znaki   — расставить запятые: предложение с верными запятыми
+     morfem  — разбор по составу: "п:про к:чит с:а с:вш о:ий" ("_" — нулевое окончание)
+     obraz   — конструктор: [глагол, форма-основа, основа, суффикс, окончание, [ложные], пояснение]
+     razbor  — морфологический разбор по шагам: [предложение, [[признак, верно, ложно…]…]]
+     cepochka — пары карточек
+   ========================================================= */
+(function(){
+"use strict";
+var U=PU,$=U.$,$$=U.$$,S=PH.SIMS,ic=U.ic;
+function done(host,ok,n,again){host.innerHTML='<div class="g-end">'+ic("star","big")+'<h3>'+(ok/n>=.85?"Отлично!":ok/n>=.6?"Хороший результат!":"Потренируемся ещё!")+'</h3><div class="big-n">'+ok+' / '+n+'</div><button class="pbtn gold big" id="oAg">'+ic("reset")+'Ещё раз</button></div>';$("#oAg",host).onclick=again;if(ok/n>=.6){U.win();U.confetti()}}
+function bar(i,n,ok){return '<div class="oz-top"><span>'+(i+1)+' / '+n+'</span><div class="oz-bar"><i style="width:'+(i/n*100)+'%"></i></div><span class="oz-ok">✓ '+ok+'</span></div>'}
+function next(host,f,last){var x=$("#oX",host);x.innerHTML='<button class="pbtn gold" id="oNx">'+(last?"Результат":"Дальше")+ic("next")+'</button>';$("#oNx",x).onclick=function(){U.teams.next();f()}}
+
+/* ---------- 1) Вставьте верно ---------- */
+S.propusk=function(host,cfg){var Q=cfg.items,i=0,ok=0;
+ function lab(s,o){return s===""||s==="_"?(o==="ь"?"без ь":"ничего не писать"):s.replace(/^_/,"").replace(/^ ?— /,"— ")}
+ function show(){if(i>=Q.length)return done(host,ok,Q.length,function(){i=ok=0;show()});
+  var q=Q[i].split("#"),m=/\{([^|}]*)\|([^}]*)\}/.exec(q[0]),A=m[1],B=m[2],miss=false,o=U.shuffle([0,1]);
+  var one=(A+B).length<8&&!/ /.test(A+B);
+  function txt(f){return q[0].replace(/\{[^}]*\}/g,f)}
+  host.innerHTML='<div class="oz">'+bar(i,Q.length,ok)+'<div class="oz-sent" id="oS">'+txt('<span class="oz-gap'+(one?" s":"")+'">?</span>')+'</div><div class="oz-opts two">'+o.map(function(k){return '<button data-o="'+k+'">'+lab(k?B:A,k?A:B)+'</button>'}).join("")+'</div><div class="ru-hint" id="oH"></div><div class="oz-nx" id="oX"></div></div>';
+  $$("[data-o]",host).forEach(function(b){b.onclick=function(){if(b.dataset.o==="0"){b.classList.add("ok");if(!miss){ok++;U.teams.add(undefined,1)}U.ok();$("#oS",host).innerHTML=txt('<b class="ru-in">'+A.replace("_","")+'</b>');$$("[data-o]",host).forEach(function(y){y.disabled=true});if(q[1])$("#oH",host).innerHTML=ic("bulb")+'<span>'+q[1]+'</span>';next(host,function(){i++;show()},i===Q.length-1)}
+   else{miss=true;b.classList.add("no");b.disabled=true;U.no();if(q[1])$("#oH",host).innerHTML=ic("bulb")+'<span>'+q[1]+'</span>'}}})}
+ show();return function(){}};
+
+/* ---------- 2) Расставьте запятые ---------- */
+S.znaki=function(host,cfg){var Q=cfg.items,i=0,ok=0;
+ function show(){if(i>=Q.length)return done(host,ok,Q.length,function(){i=ok=0;show()});
+  var W=Q[i].split(" "),need=W.map(function(w){return /,$/.test(w)}),put=W.map(function(){return false}),n=need.filter(Boolean).length,tries=0;
+  host.innerHTML='<div class="oz">'+bar(i,Q.length,ok)+'<div class="ru-zn">'+W.map(function(w,k){return '<span class="w">'+w.replace(/,$/,"")+'</span>'+(k<W.length-1?'<button class="z" data-z="'+k+'" aria-label="запятая"></button>':'')}).join("")+'</div><div class="ru-hint" id="oH"></div><div class="oz-nx" id="oX"><button class="pbtn gold" id="oC">'+ic("check")+'Проверить</button></div></div>';
+  $$("[data-z]",host).forEach(function(b){b.onclick=function(){var k=+b.dataset.z;put[k]=!put[k];b.classList.toggle("on",put[k]);b.classList.remove("bad","mis");b.textContent=put[k]?",":"";U.flip()}});
+  $("#oC",host).onclick=function(){var bad=0,mis=0;$$("[data-z]",host).forEach(function(b){var k=+b.dataset.z;b.classList.remove("bad","mis");if(put[k]&&!need[k]){bad++;b.classList.add("bad")}if(!put[k]&&need[k])mis++});
+   if(!bad&&!mis){if(!tries){ok++;U.teams.add(undefined,1)}U.ok();$$("[data-z]",host).forEach(function(b){b.disabled=true;if(put[+b.dataset.z])b.classList.add("good")});$("#oH",host).innerHTML=ic("check")+'<span>'+(n?"Верно! Запятых: "+n:"Верно! Запятые здесь не нужны")+'</span>';next(host,function(){i++;show()},i===Q.length-1);return}
+   tries++;U.no();$("#oH",host).innerHTML=ic("bulb")+'<span>'+(bad?"Лишних запятых: "+bad+". ":"")+(mis?"Не хватает запятых: "+mis+".":"")+'</span>';
+   if(tries>1&&mis)$$("[data-z]",host).forEach(function(b){var k=+b.dataset.z;if(!put[k]&&need[k])b.classList.add("mis")})}}
+ show();return function(){}};
+
+/* ---------- 3) Разбор по составу ---------- */
+var MF={"п":["приставка","#3d9be0"],"к":["корень","#e2574c"],"с":["суффикс","#e5a52f"],"о":["окончание","#35b27a"]};
+function sign(k,w){var h=34,c=MF[k][1],p=k==="п"?"M3 30V9H"+(w-3):k==="к"?"M3 28Q"+(w/2)+" -10 "+(w-3)+" 28":k==="с"?"M4 28L"+(w/2)+" 6L"+(w-4)+" 28":"";return p?'<svg viewBox="0 0 '+w+' '+h+'" width="'+w+'" height="'+h+'"><path d="'+(k==="п"?"M3 9H"+(w-3)+"V30":p)+'" fill="none" stroke="'+c+'" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg>':""}
+S.morfem=function(host,cfg){var Q=cfg.items,i=0,ok=0,tot=0;
+ function show(){if(i>=Q.length)return done(host,ok,tot,function(){i=ok=tot=0;show()});
+  var P=Q[i].split(" ").map(function(x){return [x.charAt(0),x.slice(2)==="_"?"":x.slice(2)]}),j=0,miss=false;tot+=P.length;
+  host.innerHTML='<div class="oz">'+bar(i,Q.length,ok)+'<div class="ru-mf">'+P.map(function(p,k){return '<span class="mp" data-p="'+k+'"><i></i><b>'+(p[1]||"&nbsp;")+'</b></span>'}).join("")+'</div><div class="ru-ask" id="oA"></div><div class="oz-opts four">'+["п","к","с","о"].map(function(k){return '<button data-k="'+k+'" style="--k:'+MF[k][1]+'">'+MF[k][0]+'</button>'}).join("")+'</div><div class="oz-nx" id="oX"></div></div>';
+  function ask(){$$(".mp",host).forEach(function(e,k){e.classList.toggle("cur",k===j)});$("#oA",host).innerHTML=j<P.length?(P[j][1]?'Что такое <b>-'+P[j][1]+'-</b> ?':'Пустая клетка в конце слова — это нулевое…'):'Готово! Слово разобрано.'}
+  ask();
+  $$("[data-k]",host).forEach(function(b){b.onclick=function(){if(j>=P.length)return;if(b.dataset.k===P[j][0]){if(!miss)ok++;miss=false;U.ok();var e=$$(".mp",host)[j],w=Math.max(34,Math.round(e.getBoundingClientRect().width));e.classList.add("d",{"п":"pr","к":"ko","с":"su","о":"en"}[P[j][0]]);$("i",e).innerHTML=sign(P[j][0],w);j++;ask();if(j>=P.length){U.teams.add(undefined,1);$$("[data-k]",host).forEach(function(y){y.disabled=true});next(host,function(){i++;show()},i===Q.length-1)}}
+   else{miss=true;U.no();b.classList.remove("no");void b.offsetWidth;b.classList.add("no");setTimeout(function(){b.classList.remove("no")},500)}}})}
+ show();return function(){}};
+
+/* ---------- 4) Конструктор причастия / деепричастия ---------- */
+S.obraz=function(host,cfg){var Q=cfg.items,i=0,ok=0;
+ function show(){if(i>=Q.length)return done(host,ok,Q.length,function(){i=ok=0;show()});
+  var q=Q[i],o=U.shuffle([q[3]].concat(q[5])),miss=false,tail=q[4];
+  host.innerHTML='<div class="oz">'+bar(i,Q.length,ok)+'<div class="ru-ob"><div class="st"><small>глагол</small><b>'+q[0]+'</b></div><em>→</em><div class="st"><small>форма</small><b>'+q[1].replace("-",'<u>-</u>')+'</b></div><em>→</em><div class="st"><small>основа</small><b class="os">'+q[2]+'</b></div></div>'+
+   '<div class="ru-bl" id="oB"><span class="os">'+q[2]+'</span><span class="su">?</span>'+(tail?'<span class="en">'+tail+'</span>':'')+'</div><div class="oz-opts '+(o.length>2?"three":"two")+'">'+o.map(function(x,k){return '<button data-o="'+k+'">-'+x+'-</button>'}).join("")+'</div><div class="ru-hint" id="oH"></div><div class="oz-nx" id="oX"></div></div>';
+  $$("[data-o]",host).forEach(function(b){b.onclick=function(){if(o[+b.dataset.o]===q[3]){b.classList.add("ok");if(!miss){ok++;U.teams.add(undefined,1)}U.ok();$(".su",$("#oB",host)).textContent=q[3];$("#oB",host).classList.add("done");$$("[data-o]",host).forEach(function(y){y.disabled=true});$("#oH",host).innerHTML=ic("check")+'<span><b>'+q[2]+q[3]+tail+'</b> — '+q[6]+'</span>';next(host,function(){i++;show()},i===Q.length-1)}
+   else{miss=true;b.classList.add("no");b.disabled=true;U.no();$("#oH",host).innerHTML=ic("bulb")+'<span>Подсказка: '+q[6]+'</span>'}}})}
+ show();return function(){}};
+
+/* ---------- 5) Морфологический разбор ---------- */
+S.razbor=function(host,cfg){var Q=cfg.items,i=0,ok=0,tot=0;
+ function show(){if(i>=Q.length)return done(host,ok,tot,function(){i=ok=tot=0;show()});
+  var q=Q[i],R=q[1],j=0;tot+=R.length;
+  host.innerHTML='<div class="oz">'+bar(i,Q.length,ok)+'<div class="ru-rs">'+q[0]+'</div><div class="ru-rz"><ol id="oL">'+R.map(function(r){return '<li><span>'+r[0]+'</span><b></b></li>'}).join("")+'</ol><div class="ru-rq" id="oQ"></div></div><div class="oz-nx" id="oX"></div></div>';
+  function step(){var B=$("#oQ",host),L=$$("#oL li",host);L.forEach(function(l,k){l.classList.toggle("cur",k===j)});if(j>=R.length){B.innerHTML='<div class="ru-fin">'+ic("star","big")+'<b>Разбор готов!</b><p>Прочитайте его вслух.</p></div>';next(host,function(){i++;show()},i===Q.length-1);return}
+   var r=R[j],o=U.shuffle(r.slice(1)),miss=false;B.innerHTML='<h4>'+r[0]+'?</h4><div class="oz-opts one">'+o.map(function(x,k){return '<button data-o="'+k+'">'+x+'</button>'}).join("")+'</div>';
+   $$("[data-o]",B).forEach(function(b){b.onclick=function(){if(o[+b.dataset.o]===r[1]){if(!miss)ok++;U.ok();L[j].classList.add("d");$("b",L[j]).textContent=r[1];j++;step()}else{miss=true;b.classList.add("no");b.disabled=true;U.no()}}})}
+  step()}
+ show();return function(){}};
+
+/* ---------- 6) Пары ---------- */
+S.cepochka=function(host,cfg){var I=cfg.items;
+ (function draw(){var sel=null,left=I.length,A=U.shuffle(I.map(function(_,k){return k})),B=U.shuffle(I.map(function(_,k){return k})),sh=0;
+  host.innerHTML='<div class="oz"><div class="ru-pr"><div>'+A.map(function(k){return '<button data-a="'+k+'">'+I[k][0]+'</button>'}).join("")+'</div><div>'+B.map(function(k){return '<button data-b="'+k+'">'+I[k][1]+'</button>'}).join("")+'</div></div></div>';
+  $$("[data-a]",host).forEach(function(b){b.onclick=function(){$$("[data-a]",host).forEach(function(x){x.classList.remove("on")});b.classList.add("on");sel=b;U.flip()}});
+  $$("[data-b]",host).forEach(function(b){b.onclick=function(){if(!sel)return;if(sel.dataset.a===b.dataset.b){[sel,b].forEach(function(x){x.classList.add("ok");x.classList.remove("on");x.disabled=true});sel=null;left--;U.ok();if(!left)setTimeout(function(){if(host.isConnected)done(host,Math.max(0,I.length-sh),I.length,draw)},700)}else{sh++;U.no();b.classList.remove("no");void b.offsetWidth;b.classList.add("no");setTimeout(function(){b.classList.remove("no")},450)}}})})();
+ return function(){}};
+
+/* ---------- рисунок на главной: школьная доска, раскрытая тетрадь, буквы ---------- */
+if(window.PH_SUBJ)PH_SUBJ.hero=function(){var L=[["Щ",70,78,"#ffd75e",-8],["Ы",148,52,"#ff7a6b",6],["Ъ",404,54,"#7cc4ff",-6],["Ж",462,96,"#8fe3a8",9],["Ё",58,164,"#8fe3a8",7],["Э",470,184,"#ffd75e",-9]],i,h='<svg class="hero-art" viewBox="0 0 520 300" aria-hidden="true"><defs><clipPath id="ruc"><rect x="8" y="4" width="504" height="292" rx="26"/></clipPath><linearGradient id="rub" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d4a3a"/><stop offset="1" stop-color="#0d261e"/></linearGradient></defs><g clip-path="url(#ruc)"><rect width="520" height="300" fill="url(#rub)"/>';
+ for(i=0;i<26;i++)h+='<path d="M'+(i*23-20)+' '+(20+i*37%260)+'q40-14 90-4" stroke="#fff" stroke-width="9" opacity=".018" fill="none" stroke-linecap="round"/>';
+ h+='<text x="262" y="70" text-anchor="middle" fill="#f6fff8" opacity=".95" style="font:900 34px var(--f-h)">чита<tspan fill="#ffd75e">ющ</tspan><tspan fill="#8fe3a8">ий</tspan></text><path class="ru-dr" pathLength="1" d="M206 40q24-22 48 0" stroke="#ff7a6b" stroke-width="4" fill="none" stroke-linecap="round" transform="translate(-14 2)"/><path class="ru-dr b" pathLength="1" d="M262 42l22-17 22 17" stroke="#ffd75e" stroke-width="4" fill="none" stroke-linecap="round"/><rect class="ru-dr c" pathLength="1" x="312" y="42" width="42" height="37" fill="none" stroke="#8fe3a8" stroke-width="4" rx="3"/>'+
+ '<g transform="translate(260 262)"><path d="M-172 8C-120-8-50-8 0 14 50-8 120-8 172 8v-130C120-138 50-138 0-114-50-138-120-138-172-122z" fill="#0a1c16" opacity=".45" transform="translate(4 10)"/><path d="M0 8C-50-14-120-14-172 0v-124c52-14 122-14 172 10z" fill="#fdfcf4"/><path d="M0 8C50-14 120-14 172 0v-124c-52-14-122-14-172 10z" fill="#f3f0e2"/>';
+ for(i=0;i<6;i++)h+='<path d="M-164 '+(-104+i*17)+'q80-14 158 '+6+'M6 '+(-98+i*17)+'q78-20 158-6" stroke="#8fb8e8" stroke-width="1.6" fill="none"/>';
+ h+='<path d="M-140-127V-7M140-127V-7" stroke="#e2574c" stroke-width="2"/><path d="M0 8v-122" stroke="#c8c2a8" stroke-width="3"/><path class="ru-dr" pathLength="1" d="M-128-92q8-14 12 0t12 0 12 0 14 0 12 0 14 1M-128-58q8-14 12 0t12 0 12 0 14 0M22-90q8-14 12 0t12-1 12-1 14-1 12-1M22-56q8-14 12 0t12-1 12-1" stroke="#2f62c8" stroke-width="4" fill="none" stroke-linecap="round"/><g class="oz-fl"><g transform="translate(112 -44) rotate(38)"><path d="M-8-96h16V0L0 20-8 0z" fill="#e2574c"/><path d="M-8 0h16L0 20z" fill="#ffe0b0"/><path d="M-3 12h6L0 20z" fill="#2a2a3a"/><path d="M-8-96h16v-12h-16z" fill="#ffd75e"/></g></g></g>';
+ L.forEach(function(t,k){h+='<g class="oz-fl" style="animation-delay:'+(-k*.7)+'s"><text x="'+t[1]+'" y="'+t[2]+'" transform="rotate('+t[4]+' '+t[1]+' '+t[2]+')" text-anchor="middle" fill="'+t[3]+'" style="font:900 46px var(--f-h)">'+t[0]+'</text></g>'});
+ return h+'</g><rect x="8" y="4" width="504" height="292" rx="26" fill="none" stroke="#b9824a" stroke-width="7"/></svg>'};
+})();

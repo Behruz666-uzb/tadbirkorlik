@@ -1,0 +1,37 @@
+{
+  "name": "Русский язык — интерактивный учебник",
+  "short_name": "Русский язык",
+  "description": "Русский язык: правила, тренажёры, мультфильмы, игры и тесты (работает и без интернета)",
+  "id": "rus.html",
+  "start_url": "rus.html",
+  "scope": "rus.html",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#0c211a",
+  "theme_color": "#0c211a",
+  "lang": "ru",
+  "icons": [
+    {
+      "src": "img/rus-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "img/rus-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "img/rus-mask-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "related_applications": [
+    {
+      "platform": "webapp",
+      "url": "/rus.webmanifest"
+    }
+  ]
+}

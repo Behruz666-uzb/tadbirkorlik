@@ -9,10 +9,10 @@
 var FILES="phys-files",META="phys-meta",BASE=self.registration.scope;
 try{importScripts("js/phys/offline.js")}catch(e){}
 var LIST=(self.PH_OFFLINE&&self.PH_OFFLINE.files)||{};
-/* fanlar bo‘yicha paketlar: fizika, tarix, jahon, ozbek (Iqtisod kirmaydi) */
+/* fanlar bo‘yicha paketlar: fizika, tarix, jahon, ozbek, rus (Iqtisod kirmaydi) */
 var PACKS=(self.PH_OFFLINE&&self.PH_OFFLINE.packs)||{fizika:Object.keys(LIST)};
-var PAGES={fizika:"fizika.html",tarix:"tarix.html",jahon:"jahon.html",ozbek:"ozbek.html"};
-var CORE=["fizika.html","fizika.webmanifest","tarix.html","tarix.webmanifest","jahon.html","jahon.webmanifest","ozbek.html","ozbek.webmanifest","css/phys.css","css/fonts.css","js/config.js","js/phys/offline.js"];
+var PAGES={fizika:"fizika.html",tarix:"tarix.html",jahon:"jahon.html",ozbek:"ozbek.html",rus:"rus.html"};
+var CORE=["fizika.html","fizika.webmanifest","tarix.html","tarix.webmanifest","jahon.html","jahon.webmanifest","ozbek.html","ozbek.webmanifest","rus.html","rus.webmanifest","css/phys.css","css/fonts.css","js/config.js","js/phys/offline.js"];
 function packOf(d){return PACKS[d&&d.pack]?d.pack:"fizika"}
 function onKey(pk){return BASE+(pk==="fizika"?"__offline_on":"__offline_on_"+pk)}
 
@@ -45,9 +45,9 @@ self.addEventListener("fetch",function(e){var r=e.request;if(r.method!=="GET")re
  var u=new URL(r.url),p=rel(u);
  /* Internetsiz bosh sahifani ochishga urinilsa — fizika sahifasi ko‘rsatiladi */
  if(r.mode==="navigate"&&(p===""||p==="index.html")){
-  e.respondWith(fetch(r).catch(function(){return caches.open(FILES).then(function(c){return c.match(keyOf("fizika.html")).then(function(m){return m||c.match(keyOf("tarix.html"))}).then(function(m){return m||c.match(keyOf("jahon.html"))}).then(function(m){return m||c.match(keyOf("ozbek.html"))})}).then(function(m){return m||Response.error()})}));return}
+  e.respondWith(fetch(r).catch(function(){return caches.open(FILES).then(function(c){return c.match(keyOf("fizika.html")).then(function(m){return m||c.match(keyOf("tarix.html"))}).then(function(m){return m||c.match(keyOf("jahon.html"))}).then(function(m){return m||c.match(keyOf("ozbek.html"))}).then(function(m){return m||c.match(keyOf("rus.html"))})}).then(function(m){return m||Response.error()})}));return}
  if(!mine(p))return;
- if(p==="js/phys/offline.js"||/^(fizika|tarix|jahon|ozbek)\.html$/.test(p)){
+ if(p==="js/phys/offline.js"||/^(fizika|tarix|jahon|ozbek|rus)\.html$/.test(p)){
   /* ro‘yxat va sahifa: avval tarmoq (tez yangilanishi uchun), internet bo‘lmasa — kesh */
   e.respondWith(caches.open(FILES).then(function(c){
    var net=fetch(BASE+p,{cache:"no-cache"}).then(function(res){if(res.ok)c.put(keyOf(p),res.clone());return res});
