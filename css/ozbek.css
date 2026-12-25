@@ -68,3 +68,4 @@ body{--ikat:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%
 .slide .case{padding:1.9rem 1.3rem}.slide .kon{font-size:clamp(1.15rem,1.7vw,2rem)}
 .slide .sl-in>p{font-size:clamp(1.2rem,1.8vw,2.1rem)}
 .slide .ot{font-size:clamp(1.15rem,1.75vw,2rem)}
+.slides{overflow-x:clip}
