@@ -180,6 +180,7 @@ function shOdet(){return one(1,function(){var E=snov();return function(c,t,p){E(
   var u=sm(1.6,2.8,t),v=sm(3,4.2,t);shap(c,lerp(640,X,u),lerp(560,366,u)-sin(u*PI)*120,1.12,"#d9503f");if(v>0){c.save();c.globalAlpha=v;c.strokeStyle="#2fa36b";c.lineWidth=30;c.beginPath();c.moveTo(X-66,466);c.quadraticCurveTo(X,496,X+66,466);c.stroke();c.beginPath();c.moveTo(X+44,480);c.quadraticCurveTo(X+70,540,X+52+sin(t*2)*6,590);c.stroke();c.restore()}
   kid(c,560,800,1.95,{pose:"give",col:"#3d86d9",hat:"fur",hatC:"#7a4a2a"});row(c,[["одеть","g",.6],["КОГО?","a",4],["снеговика","p",4.8]],224,t,58);T(c,"другого",400,400,54,{a:a(t,6),f:"s",c:"#ffffff",st:"rgba(30,50,100,.75)"});R.snowf(c,t,120);fin(c,t)}})}
 
+K.rl11={wd:wd,robot:robot,heart:heart,book:book,quote:quote,stall:stall,bgT:bgT,klass:klass,sea:sea,shap:shap,snov:snov};
 def("r11bazar",function(){return [S("Базар просыпается",[shUtro()]),S("Товары со всего света",[shTovar()]),S("Сравнение",[shKoleso()])]});
 def("r11svyaz",function(){return [S("Согласование",[shSogl()]),S("Управление",[shUpr()]),S("Примыкание",[shPrim()])]});
 def("r11dom",function(){return [S("Гость за дастарханом",[shPriyom()]),S("Завтра — сын",[shSyn()])]});

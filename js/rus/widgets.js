@@ -7,6 +7,7 @@
      razbor  — морфологический разбор по шагам: [предложение, [[признак, верно, ложно…]…]]
      cepochka — пары карточек
      vybor — выбор ответа с пояснением; redaktor — найти ошибку в тексте; chleny — члены предложения; znakbsp — знак между частями
+     slitno — слитно / раздельно / через дефис; fishing — опасные сообщения; dokument — собрать деловой документ
    ========================================================= */
 (function(){
 "use strict";
@@ -118,6 +119,33 @@ S.znakbsp=function(host,cfg){var Q=cfg.items,i=0,ok=0,Z=[",",";",":","—"],N={"
   host.innerHTML='<div class="oz">'+bar(i,Q.length,ok)+'<div class="ru-bsp" id="oP"><b>'+q[0]+'</b><em>?</em><b>'+q[1]+'</b></div><div class="oz-opts four zn">'+Z.map(function(z){return '<button data-z="'+z+'" style="--k:var(--pk)"><u>'+z+'</u><small>'+N[z]+'</small></button>'}).join("")+'</div><div class="ru-hint" id="oH"></div><div class="oz-nx" id="oX"></div></div>';
   $$("[data-z]",host).forEach(function(b){b.onclick=function(){if(b.dataset.z===q[2]){b.classList.add("ok");if(!miss){ok++;U.teams.add(undefined,1)}U.ok();$("#oP em",host).textContent=q[2];$("#oP",host).classList.add("done");$$("[data-z]",host).forEach(function(y){y.disabled=true});$("#oH",host).innerHTML=ic("check")+'<span>'+q[3]+'</span>';next(host,function(){i++;show()},i===Q.length-1)}else{miss=true;b.classList.add("no");b.disabled=true;U.no();$("#oH",host).innerHTML=ic("bulb")+'<span>Какой союз можно вставить: и, а, если, потому что, поэтому?</span>'}}})}
  show();return function(){}};
+
+/* ---------- 11) Слитно, раздельно или через дефис: "текст {часть|часть} текст=с#пояснение" (с, р, д) ---------- */
+S.slitno=function(host,cfg){var Q=cfg.items,i=0,ok=0,M={"с":["слитно",""],"р":["раздельно"," "],"д":["через дефис","-"]};
+ function show(){if(i>=Q.length)return done(host,ok,Q.length,function(){i=ok=0;show()});
+  var m=/^(.*?)\{([^|]+)\|([^}]+)\}(.*)=([срд])#(.*)$/.exec(Q[i]),miss=false,k=m[5];
+  host.innerHTML='<div class="oz">'+bar(i,Q.length,ok)+'<div class="ru-sl">'+m[1]+'<span class="pr" id="oP"><b>'+m[2]+'</b><i></i><b>'+m[3]+'</b></span>'+m[4]+'</div><div class="oz-opts three">'+["с","д","р"].map(function(z){return '<button data-z="'+z+'"><span class="sl-ic '+(z==="с"?"a":z==="д"?"b":"c")+'"><u></u><i></i><u></u></span>'+M[z][0]+'</button>'}).join("")+'</div><div class="ru-hint" id="oH"></div><div class="oz-nx" id="oX"></div></div>';
+  $$("[data-z]",host).forEach(function(b){b.onclick=function(){if(b.dataset.z===k){b.classList.add("ok");if(!miss){ok++;U.teams.add(undefined,1)}U.ok();$("#oP",host).className="pr dn "+(k==="с"?"a":k==="д"?"b":"c");$("#oP i",host).textContent=k==="д"?"-":"";$$("[data-z]",host).forEach(function(y){y.disabled=true});$("#oH",host).innerHTML=ic("check")+'<span>'+m[6]+'</span>';next(host,function(){i++;show()},i===Q.length-1)}
+   else{miss=true;b.classList.add("no");b.disabled=true;U.no();$("#oH",host).innerHTML=ic("bulb")+'<span>Подсказка: '+m[6]+'</span>'}}})}
+ show();return function(){}};
+
+/* ---------- 12) Безопасно или опасно: сообщения в телефоне [от кого, текст, 1 — опасно, почему] ---------- */
+S.fishing=function(host,cfg){var Q=cfg.items,i=0,ok=0;
+ function show(){if(i>=Q.length)return done(host,ok,Q.length,function(){i=ok=0;show()});
+  var q=Q[i],miss=false;
+  host.innerHTML='<div class="oz">'+bar(i,Q.length,ok)+'<div class="ru-ph"><div class="tel" id="oT"><div class="top"><span class="av">'+q[0].replace(/[«»(]/g,"").charAt(0).toUpperCase()+'</span><b>'+q[0]+'</b></div><div class="msg">'+q[1]+'</div><div class="st" id="oS"></div></div><div class="sd"><h4>Что вы сделаете?</h4><button class="ok1" data-z="0">'+ic("check")+'<span>Безопасно<small>можно ответить</small></span></button><button class="no1" data-z="1">'+ic("lock")+'<span>Опасно!<small>не нажимать, удалить</small></span></button><div class="ru-hint" id="oH"></div><div class="oz-nx" id="oX"></div></div></div></div>';
+  $$("[data-z]",host).forEach(function(b){b.onclick=function(){var r=+b.dataset.z===q[2];if(r){if(!miss){ok++;U.teams.add(undefined,1)}U.ok();$("#oT",host).classList.add(q[2]?"bad":"good");$("#oS",host).textContent=q[2]?"УДАЛЕНО":"ПРОВЕРЕНО";$$("[data-z]",host).forEach(function(y){y.disabled=true});$("#oH",host).innerHTML=ic("bulb")+'<span>'+(q[3]||"Верно!")+'</span>';next(host,function(){i++;show()},i===Q.length-1)}
+   else{miss=true;U.no();b.disabled=true;$("#oH",host).innerHTML=ic("bulb")+'<span>'+(q[2]?"Осторожно! Перечитайте: чего от вас хотят?":"Здесь никто не просит ни кодов, ни денег.")+'</span>'}}})}
+ show();return function(){}};
+
+/* ---------- 13) Соберите документ: [место r|c|l|bl|br, текст, что это] — части ставят на лист по порядку ---------- */
+S.dokument=function(host,cfg){var I=cfg.items;
+ (function draw(){var j=0,er=0,o=U.shuffle(I.map(function(_,k){return k}));
+  host.innerHTML='<div class="oz"><div class="ru-dk"><div class="sheet">'+I.map(function(x,k){return '<div class="sl p-'+x[0].replace(/\d/,"")+(k?"":" cur")+'" data-s="'+k+'"><em>'+x[2]+'</em></div>'}).join("")+'</div><div class="pool"><h4 id="oA"></h4>'+o.map(function(k){return '<button data-k="'+k+'">'+I[k][1]+'</button>'}).join("")+'</div></div></div>';
+  function ask(){$("#oA",host).innerHTML=j<I.length?'Найдите: <b>'+I[j][2].toLowerCase()+'</b>':'Документ готов!';$$(".sl",host).forEach(function(e,k){e.classList.toggle("cur",k===j)})}ask();
+  $$("[data-k]",host).forEach(function(b){b.onclick=function(){if(+b.dataset.k===j){var s=$$(".sl",host)[j];s.classList.add("d");s.innerHTML='<span>'+I[j][1]+'</span>';b.remove();U.ok();j++;ask();if(j===I.length){U.teams.add(undefined,1);setTimeout(function(){if(host.isConnected){var p=$(".pool",host);p.innerHTML='<div class="g-end">'+ic("star","big")+'<h3>'+(er?"Документ готов!":"Отлично! Ни одной ошибки")+'</h3><p>Прочитайте его вслух: всё ли точно и вежливо?</p><button class="pbtn gold big" id="oAg">'+ic("reset")+'Ещё раз</button></div>';$("#oAg",host).onclick=draw;U.win();U.confetti()}},500)}}
+   else{er++;U.no();b.classList.remove("no");void b.offsetWidth;b.classList.add("no");setTimeout(function(){b.classList.remove("no")},500)}}})})();
+ return function(){}};
 
 /* ---------- рисунок на главной: школьная доска, раскрытая тетрадь, буквы ---------- */
 if(window.PH_SUBJ)PH_SUBJ.hero=function(){var L=[["Щ",70,78,"#ffd75e",-8],["Ы",148,52,"#ff7a6b",6],["Ъ",404,54,"#7cc4ff",-6],["Ж",462,96,"#8fe3a8",9],["Ё",58,164,"#8fe3a8",7],["Э",470,184,"#ffd75e",-9]],i,h='<svg class="hero-art" viewBox="0 0 520 300" aria-hidden="true"><defs><clipPath id="ruc"><rect x="8" y="4" width="504" height="292" rx="26"/></clipPath><linearGradient id="rub" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d4a3a"/><stop offset="1" stop-color="#0d261e"/></linearGradient></defs><g clip-path="url(#ruc)"><rect width="520" height="300" fill="url(#rub)"/>';
