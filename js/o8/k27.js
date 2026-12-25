@@ -1,0 +1,1 @@
+(window.PH=window.PH||{}).KON=PH.KON||{};PH.KON[27]={"uz":[["Yangi so‘zlar","<p><b>bahslashmoq</b> — спорить</p><p><b>oshkor qilmoq</b> — раскрывать</p><p><b>ishonch</b> — доверие</p><p><b>muomala</b> — обращение</p>"],["Uyga vazifa","<p>Ijtimoiy tarmoqdagi muloqotning 5 ta ijobiy va 5 ta salbiy tomonini yozing (10 gap).</p>"]]};

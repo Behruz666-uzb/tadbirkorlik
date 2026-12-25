@@ -273,6 +273,8 @@ var mEft=function(d){return mapS([44,25,88,48],function(c,M,t){K.terr(c,M,R.eft,
  mX=function(k,box,name,cs,from,lb){return mapS(box,function(c,M,t){if(k!=="xr1")K.terr(c,M,R.xr1,"#2f6fe0",1);K.terr(c,M,R[k],"#2f6fe0",a(t,.5,2.4),{from:from});cs.forEach(function(q,i){ct(c,M,q[0],a(t,1+i*.5),q[1])});ct(c,M,"gur",1,k==="xr3"||k==="xr4"?"r":"t",{s:1.4,z:34,c:"#ffe08a"});if(name)K.lab(c,M,lb,name,46,a(t,1.8))},{d:.9})};
 
 /* =============== FILMLAR =============== */
+/* boshqa fanlar multfilmlari ham shu sahnalardan foydalanadi (js/ozbek/films.js) */
+K.lib={set:set,fin:fin,room:room,star:star,candle:candle,table:table,parch:parch,troop:troop,crowd:crowd,mapS:mapS,ct:ct,SILK:SILK,TUR:TUR,SOM:SOM,shRide:shRide,shCaravan:shCaravan,shCity:shCity,shCourt:shCourt,shMaus:shMaus};
 function def(name,fn){F[name]=function(host,fd){return K.play(host,fn(),fd,name)}}
 def("k7eftal",function(){return [
  {title:L("Eftaliylar davlati","Государство эфталитов"),shots:[shRide(EFT,"e"),mEft(),shClash(EFT,SAS,"es",{d:.9})]},

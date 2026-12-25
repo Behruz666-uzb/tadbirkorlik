@@ -1,0 +1,1 @@
+(window.PH=window.PH||{}).KON=PH.KON||{};PH.KON[4]={"uz":[["Yangi so‘zlar","<p><b>shogird</b> — ученик</p><p><b>osh damlamoq</b> — готовить плов</p><p><b>mahorat</b> — мастерство</p>"],["Uyga vazifa","<p>Milliy taomlar haqida yaqinlaringizdan intervyu oling va oilangiz uchun haftalik taomnoma tuzing.</p>"]]};

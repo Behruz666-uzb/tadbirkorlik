@@ -1,0 +1,37 @@
+{
+  "name": "O‘zbek tili — interaktiv darslik",
+  "short_name": "O‘zbek tili",
+  "description": "O‘zbek tili 8-sinf: lug‘at, mashqlar, multfilmlar, o‘yinlar va testlar (internetsiz ham ishlaydi)",
+  "id": "ozbek.html",
+  "start_url": "ozbek.html",
+  "scope": "ozbek.html",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#150f28",
+  "theme_color": "#150f28",
+  "lang": "uz",
+  "icons": [
+    {
+      "src": "img/ozbek-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "img/ozbek-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "img/ozbek-mask-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "related_applications": [
+    {
+      "platform": "webapp",
+      "url": "/ozbek.webmanifest"
+    }
+  ]
+}

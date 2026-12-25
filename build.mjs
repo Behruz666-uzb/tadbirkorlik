@@ -29,10 +29,11 @@ if (isAdmin) {
   cpSync("fizika.html", "dist/fizika.html");
   cpSync("tarix.html", "dist/tarix.html");
   cpSync("jahon.html", "dist/jahon.html");
+  cpSync("ozbek.html", "dist/ozbek.html");
   cpSync("sw.js", "dist/sw.js");
   cpSync("css", "dist/css", { recursive: true });
   cpSync("js", "dist/js", { recursive: true });
-  for (const m of ["fizika", "tarix", "jahon"]) cpSync(m + ".webmanifest", "dist/" + m + ".webmanifest");
+  for (const m of ["fizika", "tarix", "jahon", "ozbek"]) cpSync(m + ".webmanifest", "dist/" + m + ".webmanifest");
   cpSync("img", "dist/img", { recursive: true });
   const packs = writeOfflineList();
   makeInstallPackages(packs);
@@ -57,6 +58,7 @@ function writeOfflineList() {
       ...["t5r", "t6", "t7", "t7r", "t8", "t10", "t11"].map((d) => walk("js/" + d))),
     jahon: ["jahon.html", "jahon.webmanifest", "css/jahon.css"].concat(common, tarixCss, walk("img").filter((f) => /jahon-/.test(f)), walk("js/jahon"),
       ["js/tarix/widgets.js", "js/tarix/films.js", "js/tarix/films7.js", "js/tarix/filmsT8.js", "js/tarix/filmsT10.js"], walk("js/j7"), walk("js/j8"), walk("js/j10"), walk("js/j11")),
+    ozbek: ["ozbek.html", "ozbek.webmanifest", "css/ozbek.css"].concat(common, tarixCss, walk("img").filter((f) => /ozbek-/.test(f)), walk("js/ozbek"), ["js/jahon/geo.js", "js/tarix/kino.js", "js/tarix/filmsK7.js"], walk("js/o8")),
   };
   for (const k in packs) packs[k] = [...new Set(packs[k].filter(ok))];
   const list = [...new Set(Object.values(packs).flat())];
@@ -104,7 +106,7 @@ function pngToIco(png) { /* Vista+ ICO ichida PNG */
   h.writeUInt32LE(png.length, 14); h.writeUInt32LE(22, 18); return Buffer.concat([h, png]);
 }
 function makeInstallPackages(packs) {
-  const META = { fizika: { title: "Fizika", img: "phys" }, tarix: { title: "O'zbekiston tarixi", img: "tarix" }, jahon: { title: "Jahon tarixi", img: "jahon" } };
+  const META = { fizika: { title: "Fizika", img: "phys" }, tarix: { title: "O'zbekiston tarixi", img: "tarix" }, jahon: { title: "Jahon tarixi", img: "jahon" }, ozbek: { title: "O'zbek tili", img: "ozbek" } };
   mkdirSync("dist/paket", { recursive: true });
   for (const k in packs) {
     const m = META[k], html = k + ".html", ico = "img/" + m.img + ".ico";
