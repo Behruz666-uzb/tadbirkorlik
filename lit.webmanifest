@@ -1,0 +1,37 @@
+{
+  "name": "Литература — интерактивный учебник",
+  "short_name": "Литература",
+  "description": "Литература: книги, герои, тренажёры, мультфильмы, игры и тесты (работает и без интернета)",
+  "id": "lit.html",
+  "start_url": "lit.html",
+  "scope": "lit.html",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#1a0f18",
+  "theme_color": "#1a0f18",
+  "lang": "ru",
+  "icons": [
+    {
+      "src": "img/lit-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "img/lit-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "img/lit-mask-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "related_applications": [
+    {
+      "platform": "webapp",
+      "url": "/lit.webmanifest"
+    }
+  ]
+}

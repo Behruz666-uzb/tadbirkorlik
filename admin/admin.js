@@ -48,7 +48,7 @@ function applyLang(){document.documentElement.lang=lang;$$("[data-t]").forEach(f
  $("#aLang").textContent=lang==="ru"?"UZ":"RU";document.title=t("Admin panel")+" · "+t("Interaktiv darsliklar");drawAddGrades()}
 var GR=window.ADM_GRADES||[{id:"11",uz:"11-sinf",ru:"11 класс"}];
 /* fanlar bo‘yicha guruhlash */
-var SUBJ=[{id:"iqtisod",uz:"Iqtisodiyot",ru:"Экономика",c:"#f4b73f"},{id:"fizika",uz:"Fizika",ru:"Физика",c:"#5ec9ff"},{id:"tarix",uz:"Tarix",ru:"История",c:"#e0884a"},{id:"jahon",uz:"Jahon tarixi",ru:"Всемирная история",c:"#a98bff"},{id:"ozbek",uz:"O‘zbek tili",ru:"Узбекский язык",c:"#e0559a"},{id:"rus",uz:"Rus tili",ru:"Русский язык",c:"#5fcf8e"}];
+var SUBJ=[{id:"iqtisod",uz:"Iqtisodiyot",ru:"Экономика",c:"#f4b73f"},{id:"fizika",uz:"Fizika",ru:"Физика",c:"#5ec9ff"},{id:"tarix",uz:"Tarix",ru:"История",c:"#e0884a"},{id:"jahon",uz:"Jahon tarixi",ru:"Всемирная история",c:"#a98bff"},{id:"ozbek",uz:"O‘zbek tili",ru:"Узбекский язык",c:"#e0559a"},{id:"rus",uz:"Rus tili",ru:"Русский язык",c:"#5fcf8e"},{id:"lit",uz:"Literatura",ru:"Литература",c:"#d9698a"}];
 function gSubj(g){return g.subj||"iqtisod"}
 function subjOf(id){return SUBJ.filter(function(s){return s.id===id})[0]}
 function sName(s){return lang==="ru"?s.ru:s.uz}

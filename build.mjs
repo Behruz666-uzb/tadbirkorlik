@@ -31,10 +31,11 @@ if (isAdmin) {
   cpSync("jahon.html", "dist/jahon.html");
   cpSync("ozbek.html", "dist/ozbek.html");
   cpSync("rus.html", "dist/rus.html");
+  cpSync("lit.html", "dist/lit.html");
   cpSync("sw.js", "dist/sw.js");
   cpSync("css", "dist/css", { recursive: true });
   cpSync("js", "dist/js", { recursive: true });
-  for (const m of ["fizika", "tarix", "jahon", "ozbek", "rus"]) cpSync(m + ".webmanifest", "dist/" + m + ".webmanifest");
+  for (const m of ["fizika", "tarix", "jahon", "ozbek", "rus", "lit"]) cpSync(m + ".webmanifest", "dist/" + m + ".webmanifest");
   cpSync("img", "dist/img", { recursive: true });
   const packs = writeOfflineList();
   makeInstallPackages(packs);
@@ -61,6 +62,7 @@ function writeOfflineList() {
       ["js/tarix/widgets.js", "js/tarix/films.js", "js/tarix/films7.js", "js/tarix/filmsT8.js", "js/tarix/filmsT10.js"], walk("js/j7"), walk("js/j8"), walk("js/j10"), walk("js/j11")),
     ozbek: ["ozbek.html", "ozbek.webmanifest", "css/ozbek.css"].concat(common, tarixCss, walk("img").filter((f) => /ozbek-/.test(f)), walk("js/ozbek"), ["js/jahon/geo.js", "js/tarix/kino.js", "js/tarix/filmsK7.js"], walk("js/o8")),
     rus: ["rus.html", "rus.webmanifest", "css/ozbek.css", "css/rus.css"].concat(common, tarixCss, walk("img").filter((f) => /rus-/.test(f)), walk("js/rus"), ["js/jahon/geo.js", "js/tarix/kino.js", "js/tarix/filmsK7.js"], walk("js/r6"), walk("js/r7"), walk("js/r8"), walk("js/r9"), walk("js/r10"), walk("js/r11")),
+    lit: ["lit.html", "lit.webmanifest", "css/ozbek.css", "css/rus.css", "css/lit.css"].concat(common, tarixCss, walk("img").filter((f) => /lit-/.test(f)), walk("js/lit"), ["js/rus/widgets.js", "js/rus/films.js", "js/rus/films8.js", "js/rus/films10.js", "js/rus/films11.js", "js/jahon/geo.js", "js/tarix/kino.js", "js/tarix/filmsK7.js"], walk("js/l11")),
   };
   for (const k in packs) packs[k] = [...new Set(packs[k].filter(ok))];
   const list = [...new Set(Object.values(packs).flat())];
@@ -108,7 +110,7 @@ function pngToIco(png) { /* Vista+ ICO ichida PNG */
   h.writeUInt32LE(png.length, 14); h.writeUInt32LE(22, 18); return Buffer.concat([h, png]);
 }
 function makeInstallPackages(packs) {
-  const META = { fizika: { title: "Fizika", img: "phys" }, tarix: { title: "O'zbekiston tarixi", img: "tarix" }, jahon: { title: "Jahon tarixi", img: "jahon" }, ozbek: { title: "O'zbek tili", img: "ozbek" }, rus: { title: "Rus tili", img: "rus" } };
+  const META = { fizika: { title: "Fizika", img: "phys" }, tarix: { title: "O'zbekiston tarixi", img: "tarix" }, jahon: { title: "Jahon tarixi", img: "jahon" }, ozbek: { title: "O'zbek tili", img: "ozbek" }, rus: { title: "Rus tili", img: "rus" }, lit: { title: "Literatura", img: "lit" } };
   mkdirSync("dist/paket", { recursive: true });
   for (const k in packs) {
     const m = META[k], html = k + ".html", ico = "img/" + m.img + ".ico";
