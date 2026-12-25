@@ -155,4 +155,5 @@ def("r8luna",function(){return [S("Пушка на Луну",[shPush()]),S("Ме
 def("r8rech",function(){return [S("Попугай",[shPop()]),S("Пересказ",[shPer()])]});
 def("r8kompas",function(){return [S("Подарок отца",[shKomp()]),S("Верхом на луче",[shLuch()])]});
 def("r8ii",function(){return [S("Умная машина",[shUm()]),S("Что такое мечта?",[shMech()])]});
+K.rl8={slovo:slovo,shlyapa:shlyapa,zont:zont,popug:popug,luna:luna,fill:fill,poly:poly,zv:zv};
 })();

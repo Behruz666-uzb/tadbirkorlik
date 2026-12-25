@@ -10,6 +10,7 @@
      slitno — слитно / раздельно / через дефис; fishing — опасные сообщения; dokument — собрать деловой документ
      skhema — главная и придаточная части; osnovy — найти подлежащее и сказуемое; stil — стиль речи
      svyaz — связь слов в словосочетании; punkt — поставить знаки; oborot — найти обособленный оборот
+     lishnee — лишнее слово; sborka — собрать слово или число; udarenie — поставить ударение; spryag — спряжение по шагам
    ========================================================= */
 (function(){
 "use strict";
@@ -212,6 +213,48 @@ S.oborot=function(host,cfg){var Q=cfg.items,i=0,ok=0;
   function fin(){B.forEach(function(b,k){b.disabled=true;if(k>=s&&k<=e)b.classList.add("in")});if(pre)B[s-1].insertAdjacentHTML("beforeend",'<u>,</u>');if(post)B[e].insertAdjacentHTML("beforeend",'<u>,</u>');if(er<2){ok++;U.teams.add(undefined,1)}$("#oA",host).innerHTML="Оборот найден, запятые на месте!";$("#oH",host).innerHTML=ic("check")+'<span>'+(z[1]||"Верно!")+'</span>';next(host,function(){i++;show()},i===Q.length-1)}
   B.forEach(function(b,k){b.onclick=function(){if(k===(st?e:s)){U.ok();b.classList.add("in");if(!st&&s!==e){st=1;$("#oA",host).innerHTML='Теперь нажмите на <b>последнее</b> слово';return}fin()}
    else{er++;U.no();b.classList.remove("no");void b.offsetWidth;b.classList.add("no");setTimeout(function(){b.classList.remove("no")},500);if(er>1)$("#oH",host).innerHTML=ic("bulb")+'<span>Прочитайте вслух: какую часть можно убрать, и предложение останется понятным?</span>'}}})}
+ show();return function(){}};
+
+/* ---------- 20) Лишнее слово: "лес, лесник, *лестница, лесной#почему" ---------- */
+S.lishnee=function(host,cfg){var Q=cfg.items,i=0,ok=0;
+ function show(){if(i>=Q.length)return done(host,ok,Q.length,function(){i=ok=0;show()});
+  var z=Q[i].split("#"),W=U.shuffle(z[0].split(", ")),miss=false;
+  host.innerHTML='<div class="oz">'+bar(i,Q.length,ok)+'<div class="ru-ask">Одно слово здесь <b>лишнее</b>. Какое?</div><div class="ru-li">'+W.map(function(w){return '<button data-w="'+(w.charAt(0)==="*"?1:0)+'">'+w.replace("*","")+'</button>'}).join("")+'</div><div class="ru-hint" id="oH"></div><div class="oz-nx" id="oX"></div></div>';
+  $$("[data-w]",host).forEach(function(b){b.onclick=function(){if(b.dataset.w==="1"){U.ok();if(!miss){ok++;U.teams.add(undefined,1)}$$("[data-w]",host).forEach(function(y){y.disabled=true;y.classList.add(y===b?"out":"in")});$("#oH",host).innerHTML=ic("bulb")+'<span>'+z[1].charAt(0).toUpperCase()+z[1].slice(1)+'</span>';next(host,function(){i++;show()},i===Q.length-1)}
+   else{miss=true;U.no();b.classList.remove("no");void b.offsetWidth;b.classList.add("no");setTimeout(function(){b.classList.remove("no")},500);$("#oH",host).innerHTML=ic("bulb")+'<span>Это слово на месте. Что общего у трёх других?</span>'}}})}
+ show();return function(){}};
+
+/* ---------- 21) Соберите: "под+снеж+ник ~ при+ок#подсказка"; число: "143=сто+сорок+три ~ тридцать#…" ---------- */
+S.sborka=function(host,cfg){var Q=cfg.items,i=0,ok=0;
+ function show(){if(i>=Q.length)return done(host,ok,Q.length,function(){i=ok=0;show()});
+  var z=Q[i].split("#"),e=z[0].indexOf("="),num=e>0?z[0].slice(0,e):"",p=z[0].slice(e+1).split(" ~ "),A=p[0].split("+"),L=U.shuffle(A.concat(p[1].split("+"))),j=0,miss=false;
+  host.innerHTML='<div class="oz">'+bar(i,Q.length,ok)+'<div class="ru-ask">'+(num?'Запишите словами: <b class="ru-num">'+num+'</b>':'Соберите слово: <b>'+z[1]+'</b>')+'</div><div class="ru-sb'+(num?" w":"")+'" id="oS">'+A.map(function(){return '<i>?</i>'}).join("")+'</div><div class="ru-li sm">'+L.map(function(w,k){return '<button data-w="'+k+'">'+w+'</button>'}).join("")+'</div><div class="ru-hint" id="oH"></div><div class="oz-nx" id="oX"></div></div>';
+  var C=$$("#oS i",host);C[0].classList.add("cur");
+  $$("[data-w]",host).forEach(function(b){b.onclick=function(){if(j>=A.length)return;if(L[+b.dataset.w]===A[j]){U.ok();C[j].textContent=A[j];C[j].className="d";b.disabled=true;b.classList.add("used");j++;if(j<A.length){C[j].classList.add("cur");return}
+    if(!miss){ok++;U.teams.add(undefined,1)}$("#oS",host).classList.add("fin");$$("[data-w]",host).forEach(function(y){y.disabled=true});$("#oH",host).innerHTML=ic("check")+'<span>'+(num?z[1]:"<b>"+A.join("")+"</b> — "+z[1])+'</span>';next(host,function(){i++;show()},i===Q.length-1)}
+   else{miss=true;U.no();b.classList.remove("no");void b.offsetWidth;b.classList.add("no");setTimeout(function(){b.classList.remove("no")},500)}}})}
+ show();return function(){}};
+
+/* ---------- 22) Ударение: "звонИт" — нажать на ударный слог ---------- */
+S.udarenie=function(host,cfg){var Q=cfg.items,i=0,ok=0;
+ function show(){if(i>=Q.length)return done(host,ok,Q.length,function(){i=ok=0;show()});
+  var w=Q[i],miss=false,fin=false;
+  host.innerHTML='<div class="oz">'+bar(i,Q.length,ok)+'<div class="ru-ask">Нажмите на <b>ударную</b> гласную</div><div class="ru-ud">'+w.split("").map(function(l){var v=/[аеёиоуыэюя]/i.test(l);return v?'<button data-w="'+(l===l.toUpperCase()?1:0)+'">'+l.toLowerCase()+'</button>':'<span>'+l+'</span>'}).join("")+'</div><div class="ru-hint" id="oH"></div><div class="oz-nx" id="oX"></div></div>';
+  $$("[data-w]",host).forEach(function(b){b.onclick=function(){if(fin)return;if(b.dataset.w==="1"){fin=true;U.ok();if(!miss){ok++;U.teams.add(undefined,1)}b.classList.add("ok");$("#oH",host).innerHTML=ic("sound")+'<span>Повторите вслух три раза: <b>'+w.replace(/[А-ЯЁ]/,function(l){return l.toLowerCase()+(l==="Ё"?"":"\u0301")})+'</b></span>';next(host,function(){i++;show()},i===Q.length-1)}
+   else{miss=true;U.no();b.classList.remove("no");void b.offsetWidth;b.classList.add("no");setTimeout(function(){b.classList.remove("no")},500)}}})}
+ show();return function(){}};
+
+/* ---------- 23) Спряжение по шагам: [инфинитив, начало, верное окончание, ложное, группа i|x|b|o] ---------- */
+S.spryag=function(host,cfg){var Q=cfg.items,i=0,ok=0;
+ var WHY={i:"На -ить и не исключение — II спряжение",x:"Одно из 11 исключений — II спряжение",b:"Брить, стелить — исключения I спряжения",o:"Не на -ить и не исключение — I спряжение"};
+ function show(){if(i>=Q.length)return done(host,ok,Q.length,function(){i=ok=0;show()});
+  var q=Q[i],g=q[4],st=0,miss=false,it=g==="i"||g==="b",ex=g==="x"||g==="b",two=g==="i"||g==="x";
+  host.innerHTML='<div class="oz">'+bar(i,Q.length,ok)+'<div class="ru-sp"><div class="wd"><small>что делать?</small><b>'+q[0]+'</b></div><div class="st"><span>1. На <b>-ить</b>?</span><span>2. Исключение?</span><span>3. Спряжение</span><span>4. Окончание</span></div><div class="wd r"><b>'+q[1]+'<i id="oE">..</i></b></div></div><div class="ru-ask" id="oA"></div><div class="oz-opts two" id="oB"></div><div class="ru-hint" id="oH"></div><div class="oz-nx" id="oX"></div></div>';
+  var P=[["Глагол заканчивается на <b>-ить</b>?","да","нет",it],[it?"Это <b>брить</b> или <b>стелить</b>?":"Это одно из <b>11 исключений</b>?","да, исключение","нет",ex],["Какое это <b>спряжение</b>?","I спряжение","II спряжение",!two],["Какое <b>окончание</b> напишем?",q[2],q[3],true]];
+  function ask(){var a=P[st],o=st===3?U.shuffle([1,0]):[1,0];$$(".st span",host).forEach(function(e,k){e.className=k<st?"d":k===st?"cur":""});$("#oA",host).innerHTML=a[0];$("#oB",host).innerHTML=o.map(function(k){return '<button data-z="'+k+'">'+(st===3?"-":"")+(k?a[1]:a[2])+'</button>'}).join("");
+   $$("[data-z]",host).forEach(function(b){b.onclick=function(){if((b.dataset.z==="1")===a[3]){U.ok();$$(".st span",host)[st].innerHTML=st===3?"✓ -"+q[2]:(st===2?"✓ "+(two?"II":"I")+" спряжение":(st+1)+". "+(st?"исключение":"на -ить")+": "+(a[3]?"да":"нет"));$("#oH",host).innerHTML="";st++;if(st<4)return ask();$$(".st span",host).forEach(function(e){e.className="d"});$$("[data-z]",host).forEach(function(y){y.disabled=true});b.classList.add("ok");$("#oE",host).textContent=q[2];$("#oE",host).className="d";if(!miss){ok++;U.teams.add(undefined,1)}$("#oA",host).innerHTML="Готово!";$("#oH",host).innerHTML=ic("bulb")+'<span>'+WHY[g]+'</span>';next(host,function(){i++;show()},i===Q.length-1)}
+    else{miss=true;U.no();b.classList.add("no");b.disabled=true;$("#oH",host).innerHTML=ic("bulb")+'<span>'+(st===1&&!it?"Гнать, держать, дышать, слышать; смотреть, видеть, ненавидеть, обидеть, зависеть, терпеть, вертеть":st===0?"Посмотрите на конец инфинитива":st===1?"Только два глагола на -ить относятся к I спряжению":WHY[g])+'</span>'}}})}
+  ask()}
  show();return function(){}};
 
 /* ---------- рисунок на главной: школьная доска, раскрытая тетрадь, буквы ---------- */

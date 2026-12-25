@@ -60,7 +60,7 @@ function writeOfflineList() {
     jahon: ["jahon.html", "jahon.webmanifest", "css/jahon.css"].concat(common, tarixCss, walk("img").filter((f) => /jahon-/.test(f)), walk("js/jahon"),
       ["js/tarix/widgets.js", "js/tarix/films.js", "js/tarix/films7.js", "js/tarix/filmsT8.js", "js/tarix/filmsT10.js"], walk("js/j7"), walk("js/j8"), walk("js/j10"), walk("js/j11")),
     ozbek: ["ozbek.html", "ozbek.webmanifest", "css/ozbek.css"].concat(common, tarixCss, walk("img").filter((f) => /ozbek-/.test(f)), walk("js/ozbek"), ["js/jahon/geo.js", "js/tarix/kino.js", "js/tarix/filmsK7.js"], walk("js/o8")),
-    rus: ["rus.html", "rus.webmanifest", "css/ozbek.css", "css/rus.css"].concat(common, tarixCss, walk("img").filter((f) => /rus-/.test(f)), walk("js/rus"), ["js/jahon/geo.js", "js/tarix/kino.js", "js/tarix/filmsK7.js"], walk("js/r7"), walk("js/r8"), walk("js/r9"), walk("js/r10"), walk("js/r11")),
+    rus: ["rus.html", "rus.webmanifest", "css/ozbek.css", "css/rus.css"].concat(common, tarixCss, walk("img").filter((f) => /rus-/.test(f)), walk("js/rus"), ["js/jahon/geo.js", "js/tarix/kino.js", "js/tarix/filmsK7.js"], walk("js/r6"), walk("js/r7"), walk("js/r8"), walk("js/r9"), walk("js/r10"), walk("js/r11")),
   };
   for (const k in packs) packs[k] = [...new Set(packs[k].filter(ok))];
   const list = [...new Set(Object.values(packs).flat())];
