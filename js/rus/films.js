@@ -218,7 +218,7 @@ function shZvuk(){return one(1.1,function(){var E=park(44),T=tree(46,LEAF);retur
 function def(n,fn){F[n]=function(host,fd){return K.play(host,fn(),fd,n)}}
 function S(title,shots){return {title:title,shots:shots}}
 /* общие детали для films11.js */
-K.rl={one:one,a:a,lin:lin,rad:rad,glow:glow,layer:layer,rr:rr,pop:pop,el:el,shd:shd,til:til,tw:tw,row:row,kid:kid,girl:girl,board:board,chalk:chalk,park:park,dt:dt,tree:tree,LEAF:LEAF,GOLDL:GOLDL,zoom:zoom,phone:phone,cat:cat,kitchen:kitchen,stol:stol,bub:bub,def:def,S:S,izba:izba,crane:crane,snowf:snowf,CO:CO,DAY:DAY,GOLD:GOLD,NIGHT:NIGHT,LANDS:LANDS};
+K.rl={one:one,a:a,lin:lin,rad:rad,glow:glow,layer:layer,rr:rr,pop:pop,el:el,shd:shd,til:til,tw:tw,row:row,kid:kid,girl:girl,board:board,chalk:chalk,park:park,dt:dt,tree:tree,LEAF:LEAF,GOLDL:GOLDL,zoom:zoom,phone:phone,cat:cat,kitchen:kitchen,stol:stol,bub:bub,def:def,S:S,izba:izba,crane:crane,snowf:snowf,CO:CO,DAY:DAY,GOLD:GOLD,NIGHT:NIGHT,LANDS:LANDS,loco:loco,wag:wag,rails:rails,comma:comma,note:note};
 def("r7yazyk",function(){return [S("Письмо на бересте",[shGram()]),S("Слова уходят",[shYam()]),S("Слова приходят",[shNov()]),S("Семья языков",[shRod()])]});
 def("r7baklushi",function(){return [S("Бить баклуши",[shTopor()]),S("Ложки",[shLozhki()]),S("Что это значит сегодня",[shLen()]),S("Водить за нос",[shNos()])]});
 def("r7prich",function(){return [S("Летящая птица",[shPtica()]),S("Подарки двух частей речи",[shDary()]),S("Мир причастий",[shTri()])]});
