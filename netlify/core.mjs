@@ -17,9 +17,9 @@ const CODE_ABC = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
 const USER_TTL = 30 * 24 * 3600, ADMIN_TTL = 12 * 3600;
 const MAX_FAIL = 8, LOCK_MS = 15 * 60 * 1000;
 /* video kalitlari: t01–t30 (11-sinf), g8-/g9- (iqtisod 8, 9), gf10- t01–t59, g<kurs>- t01–t79 (boshqa fanlar) */
-const VIDEO_KEY = /^((g[89]-)?t(0[1-9]|[12]\d|30)|gf10-t(0[1-9]|[1-5]\d)|g(f[89]|t(5r|6|7r?|8|10|11)|j(7|8|10|11)|o8|r6|r7|r8|r9|r10|r11|l6|l8|l9|l10|l11)-t(0[1-9]|[1-7]\d))$/;
+const VIDEO_KEY = /^((g[89]-)?t(0[1-9]|[12]\d|30)|gf10-t(0[1-9]|[1-5]\d)|g(f[89]|t(5r|6|7r?|8|10|11)|j(7|8|10|11)|o8|r6|r7|r8|r9|r10|r11|l6|l7|l8|l9|l10|l11)-t(0[1-9]|[1-7]\d))$/;
 /* «sinf»lar = kurslar: iqtisod (8, 9, 11) va fizika (f10). Yangi fan qo‘shilsa — shu yerga. */
-export const GRADES = ["8", "9", "11", "f8", "f9", "f10", "t5r", "t6", "t7", "t7r", "t8", "t10", "t11", "j7", "j8", "j10", "j11", "o8", "r6", "r7", "r8", "r9", "r10", "r11", "l6", "l8", "l9", "l10", "l11"];
+export const GRADES = ["8", "9", "11", "f8", "f9", "f10", "t5r", "t6", "t7", "t7r", "t8", "t10", "t11", "j7", "j8", "j10", "j11", "o8", "r6", "r7", "r8", "r9", "r10", "r11", "l6", "l7", "l8", "l9", "l10", "l11"];
 const DEFAULT_GRADES = ["11"]; // sinflar joriy qilinishidan oldin qo‘shilganlar 11-sinfga ega edi
 /* ruxsat berilgan sinflar ro‘yxatini tozalash: faqat ma’lum sinflar, takrorsiz, tartibli */
 function normGrades(g) { const a = Array.isArray(g) ? g.map(String) : []; return GRADES.filter((x) => a.includes(x)); }
